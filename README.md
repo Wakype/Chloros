@@ -20,10 +20,11 @@
 
 ## Fitur
 
-- **Scan daun:** ambil foto dengan kamera atau pilih dari galeri. Gambar dioptimasi lalu dikirim ke **Chloros API** untuk diklasifikasi.
+- **Kamera dalam aplikasi:** satu layar untuk memotret daun atau memilih foto dari galeri, lengkap dengan bingkai daun, senter, dan tips foto. Semua tombol scan (Beranda, tombol scan di tab bar, "Scan ulang") membuka layar ini.
+- **Scan daun:** foto dioptimasi (opsional, lebar 1024px JPEG) lalu dikirim ke **Chloros API** untuk diklasifikasi, dengan layar proses analisis bertahap.
 - **Hasil analisis:** status (sehat, terdeteksi penyakit, atau kurang yakin), tingkat keyakinan, distribusi probabilitas tiap kelas, serta deskripsi, gejala, penyebab, penanganan, dan pencegahan dari Knowledge Graph.
 - **Histori lokal:** setiap hasil tersimpan di perangkat (tanpa akun), bisa difilter per status dan dikelompokkan per hari.
-- **Katalog penyakit:** artikel panduan penyakit tanaman dengan pencarian dan filter kategori.
+- **Katalog penyakit:** artikel panduan penyakit tanaman dengan pencarian dan filter kategori (🌾 Padi, 🌽 Jagung, 🌶️ Cabai, 🥬 Sayuran).
 - **Pengaturan:** status server analisis, simpan otomatis, optimasi kualitas gambar, dan pembersihan data.
 - **Desain "Modern Minimalis":** satu sistem desain untuk semua layar, splash screen beranimasi, mendukung *Reduce Motion*, dengan teks seluruhnya berbahasa Indonesia.
 
@@ -35,7 +36,7 @@
 | Navigasi | [Expo Router](https://docs.expo.dev/router/introduction/) (rute berbasis file di `src/app/`) |
 | Animasi | React Native Reanimated 4 |
 | Penyimpanan | `expo-sqlite` (localStorage) dan `expo-file-system` untuk gambar |
-| Kamera & gambar | `expo-image-picker`, `expo-image-manipulator`, `expo-image` |
+| Kamera & gambar | `expo-camera` (kamera dalam aplikasi), `expo-image-picker` (galeri), `expo-image-manipulator`, `expo-image` |
 | Font | Plus Jakarta Sans (`@expo-google-fonts/plus-jakarta-sans`) |
 | Tes | `node:test` lewat `tsx` |
 
@@ -73,20 +74,27 @@ Endpoint yang dipakai: `POST /api/predict` (field `leaf_img`) dan `GET /api/heal
 
 > Versi web membutuhkan server yang mengizinkan CORS dari origin aplikasi. Aplikasi Android/iOS tidak terkena batasan ini.
 
+### Izin kamera & galeri
+
+Saat pertama kali membuka kamera, aplikasi meminta izin kamera. Jika ditolak, layar kamera menampilkan penjelasan, tombol untuk meminta izin lagi (atau membuka pengaturan perangkat), dan pilihan **Pilih dari galeri** sehingga scan tetap bisa dilakukan. Teks izin diatur di `app.json` lewat plugin `expo-camera` dan `expo-image-picker`.
+
+> `expo-camera` sudah tersedia di Expo Go. Di versi web, kamera memakai webcam browser.
+
 ## Struktur Proyek
 
 ```text
 src/
-├── app/            # rute Expo Router (_layout, index, scanning, result, settings)
-├── screens/        # layar: Home, Penyakit, Histori, Scanning, Result, Settings
+├── app/            # rute Expo Router (_layout, index, camera, scanning, result, settings)
+├── screens/        # layar: Home, Penyakit, Histori, Camera, Scanning, Result, Settings
 ├── components/
 │   ├── ui/         # komponen desain: AppText, Button, Card, Chip, PageHeader, ListRow, StatusLabel, …
 │   ├── HistoryRow.tsx
+│   ├── FrameCorners.tsx  # bingkai daun (kamera & pemindaian)
 │   ├── AnimatedSplash.tsx
 │   └── FloatingTabBar.tsx
 ├── constants/      # token desain (palette.ts, theme.ts)
 ├── services/       # klien Chloros API
-└── utils/          # histori, pengaturan, Knowledge Graph, pemilih gambar
+└── utils/          # histori, pengaturan, Knowledge Graph, pemilih gambar, alur scan (scanFlow)
 tests/              # unit test
 scripts/            # generate-brand-assets.py (ikon & splash dari logo daun)
 docs/               # spesifikasi desain & rencana implementasi
