@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -7,23 +6,12 @@ import { Palette } from '@/constants/theme';
 import { HistoriScreen } from '@/screens/HistoriScreen';
 import { HomeScreen } from '@/screens/HomeScreen';
 import { PenyakitScreen } from '@/screens/PenyakitScreen';
-import { captureLeafFromCamera } from '@/utils/imagePicker';
+import { startScan } from '@/utils/scanFlow';
 
 export default function MainAppRoute() {
   const [activeTab, setActiveTab] = useState<TabKey>('beranda');
 
-  const handleStartScan = async () => {
-    const picked = await captureLeafFromCamera();
-    if (!picked) return;
-
-    router.push({
-      pathname: '/scanning',
-      params: {
-        imageUri: encodeURIComponent(picked.finalUri),
-        originalUri: encodeURIComponent(picked.originalUri),
-      },
-    });
-  };
+  const handleStartScan = () => startScan('camera');
 
   return (
     <View style={styles.container}>

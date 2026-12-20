@@ -12,22 +12,30 @@ export interface ChipProps {
   label: string;
   active?: boolean;
   icon?: IoniconName;
+  /** Optional count shown after the label */
+  count?: number;
   onPress?: () => void;
 }
 
-export function Chip({ label, active = false, icon, onPress }: Readonly<ChipProps>) {
-  const fg = active ? Palette.white : Palette.inkSoft;
+/** Filter chip: white when idle, black when active. No borders. */
+export function Chip({ label, active = false, icon, count, onPress }: Readonly<ChipProps>) {
+  const fg = active ? Palette.white : Palette.ink;
   return (
     <PressableScale
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected: active }}
-      style={[styles.chip, active ? styles.active : styles.idle]}
+      style={[styles.chip, { backgroundColor: active ? Palette.ink : Palette.surface }]}
     >
-      {icon ? <Ionicons name={icon} size={14} color={active ? Palette.lime : Palette.muted} /> : null}
+      {icon ? <Ionicons name={icon} size={15} color={fg} /> : null}
       <AppText style={styles.text} color={fg}>
         {label}
       </AppText>
+      {count !== undefined ? (
+        <AppText style={styles.text} color={active ? 'rgba(255,255,255,0.55)' : Palette.muted}>
+          {count}
+        </AppText>
+      ) : null}
     </PressableScale>
   );
 }
@@ -37,21 +45,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    paddingHorizontal: 14,
-    height: 36,
+    paddingHorizontal: 16,
+    height: 40,
     borderRadius: Radius.pill,
-    borderWidth: 1,
-  },
-  idle: {
-    backgroundColor: Palette.surface,
-    borderColor: Palette.line,
-  },
-  active: {
-    backgroundColor: Palette.forest,
-    borderColor: Palette.forest,
   },
   text: {
-    fontFamily: Font.semibold,
-    fontSize: 13,
+    fontFamily: Font.medium,
+    fontSize: 13.5,
   },
 });

@@ -4,7 +4,7 @@
 import { Palette } from '@/constants/palette';
 
 import type { HistoryItem } from './historyStore';
-import { isHealthyLabel } from './knowledgeGraph';
+import { formatPredictionLabel, isHealthyLabel, parseKnowledgeGraph } from './knowledgeGraph';
 
 export type StatusTone = 'healthy' | 'danger' | 'warning' | 'neutral';
 
@@ -57,4 +57,49 @@ export function getHistoryStats(items: readonly HistoryItem[]): HistoryStats {
     else stats.detected += 1;
   }
   return stats;
+}
+
+export const STATUS_LABELS: Record<StatusTone, string> = {
+  healthy: 'Sehat',
+  danger: 'Terdeteksi',
+  warning: 'Kurang yakin',
+  neutral: 'Tidak diketahui',
+};
+
+export interface HistoryDisplay {
+  tone: StatusTone;
+  statusLabel: string;
+  title: string;
+  plantName: string | null;
+  /** 0..100, rounded */
+  confidencePct: number;
+}
+
+/** Everything a history row needs to render, derived in one place. */
+export function getHistoryDisplay(item: HistoryItem): HistoryDisplay {
+  const tone = getItemTone(item);
+  const confidencePct = Math.round(
+    Math.max(0, Math.min(1, Number.isFinite(item.confidence) ? item.confidence : 0)) * 100
+  );
+
+  if (tone === 'warning') {
+    const candidate = formatPredictionLabel(item.candidate_label);
+    return {
+      tone,
+      statusLabel: STATUS_LABELS.warning,
+      title: candidate ? `Dugaan: ${candidate}` : 'Tidak dikenali',
+      plantName: null,
+      confidencePct,
+    };
+  }
+
+  const kg = parseKnowledgeGraph(item.knowledge_graph);
+  const label = formatPredictionLabel(item.predicted_label);
+  return {
+    tone,
+    statusLabel: STATUS_LABELS[tone],
+    title: kg.diseaseName && tone === 'danger' ? kg.diseaseName : label || STATUS_LABELS[tone],
+    plantName: kg.plantName || null,
+    confidencePct,
+  };
 }

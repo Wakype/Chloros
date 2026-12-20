@@ -1,19 +1,16 @@
 import { StyleSheet, View, ViewProps } from 'react-native';
 
-import { Palette, Radius, Shadow, Space } from '@/constants/theme';
+import { Palette, Radius, Space } from '@/constants/theme';
 
 export interface CardProps extends ViewProps {
-  tone?: 'default' | 'muted' | 'forest';
+  /** default = white, muted = grey fill, lime = accent, ink = the one dark card a screen may have */
+  tone?: 'default' | 'muted' | 'lime' | 'ink';
   padded?: boolean;
 }
 
+/** Borderless, shadowless surface. Contrast with the grey background does the work. */
 export function Card({ tone = 'default', padded = true, style, ...rest }: Readonly<CardProps>) {
-  return (
-    <View
-      {...rest}
-      style={[styles.base, styles[tone], padded && styles.padded, style]}
-    />
-  );
+  return <View {...rest} style={[styles.base, styles[tone], padded && styles.padded, style]} />;
 }
 
 const styles = StyleSheet.create({
@@ -24,17 +21,8 @@ const styles = StyleSheet.create({
   padded: {
     padding: Space.lg,
   },
-  default: {
-    backgroundColor: Palette.surface,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: Palette.line,
-    ...Shadow.card,
-  },
-  muted: {
-    backgroundColor: Palette.surfaceMuted,
-  },
-  forest: {
-    backgroundColor: Palette.forest,
-    ...Shadow.float,
-  },
+  default: { backgroundColor: Palette.surface },
+  muted: { backgroundColor: Palette.surfaceMuted },
+  lime: { backgroundColor: Palette.lime },
+  ink: { backgroundColor: Palette.ink },
 });

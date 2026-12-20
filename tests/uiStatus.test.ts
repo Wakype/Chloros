@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import type { HistoryItem } from '../src/utils/historyStore';
-import { getGreeting, getHistoryStats, getItemTone, toneColors } from '../src/utils/uiStatus';
+import { getGreeting, getHistoryDisplay, getHistoryStats, getItemTone, toneColors } from '../src/utils/uiStatus';
 
 function at(hour: number): Date {
   const d = new Date(2026, 11, 20, hour, 15, 0);
@@ -67,5 +67,34 @@ describe('toneColors', () => {
       assert.match(c.bg, /^#/);
       assert.match(c.solid, /^#/);
     }
+  });
+});
+
+describe('getHistoryDisplay', () => {
+  it('formats a detected disease with plant name from the knowledge graph', () => {
+    const d = getHistoryDisplay(
+      item({ predicted_label: 'Bercak_Daun', confidence: 0.694, knowledge_graph: { penyakit: 'Bercak Daun', tanaman: 'Tomat' } })
+    );
+    assert.equal(d.tone, 'danger');
+    assert.equal(d.statusLabel, 'Terdeteksi');
+    assert.equal(d.title, 'Bercak Daun');
+    assert.equal(d.plantName, 'Tomat');
+    assert.equal(d.confidencePct, 69);
+  });
+
+  it('labels healthy and low-confidence items', () => {
+    assert.equal(getHistoryDisplay(item({ predicted_label: 'Sehat', confidence: 1 })).statusLabel, 'Sehat');
+    const low = getHistoryDisplay(
+      item({ status: 'low_confidence', predicted_label: null, candidate_label: 'Potato___Late_blight', confidence: 0.42 })
+    );
+    assert.equal(low.statusLabel, 'Kurang yakin');
+    assert.equal(low.title, 'Dugaan: Potato Late blight');
+    assert.equal(low.plantName, null);
+  });
+
+  it('falls back when labels are missing and clamps confidence', () => {
+    const d = getHistoryDisplay(item({ status: 'low_confidence', predicted_label: null, candidate_label: null, confidence: 7 }));
+    assert.equal(d.title, 'Tidak dikenali');
+    assert.equal(d.confidencePct, 100);
   });
 });

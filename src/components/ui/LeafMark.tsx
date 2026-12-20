@@ -51,7 +51,7 @@ const SEGMENTS = unitSegments();
 export function LeafMark({
   size,
   color = Palette.lime,
-  veinColor = Palette.forest,
+  veinColor = Palette.ink,
   showVeins,
   style,
 }: Readonly<LeafMarkProps>) {

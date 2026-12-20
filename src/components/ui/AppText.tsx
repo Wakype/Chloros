@@ -4,6 +4,7 @@ import { Font, Palette } from '@/constants/theme';
 
 export type TextVariant =
   | 'display'
+  | 'number'
   | 'title'
   | 'heading'
   | 'body'
@@ -16,28 +17,38 @@ export interface AppTextProps extends TextProps {
   color?: string;
 }
 
+/** The only text component screens should use. Weights stop at semibold. */
 export function AppText({ variant = 'body', color, style, ...rest }: Readonly<AppTextProps>) {
   return <Text {...rest} style={[styles[variant], color ? { color } : null, style]} />;
 }
 
 const styles = StyleSheet.create({
+  /** Page titles (two lines: ink + muted) */
   display: {
-    fontFamily: Font.extrabold,
+    fontFamily: Font.medium,
     fontSize: 30,
-    lineHeight: 37,
-    letterSpacing: -0.8,
+    lineHeight: 36,
+    letterSpacing: -1,
+    color: Palette.ink,
+  },
+  /** Hero figures: confidence %, counters */
+  number: {
+    fontFamily: Font.medium,
+    fontSize: 40,
+    lineHeight: 44,
+    letterSpacing: -1.6,
     color: Palette.ink,
   },
   title: {
-    fontFamily: Font.bold,
+    fontFamily: Font.medium,
     fontSize: 22,
     lineHeight: 28,
-    letterSpacing: -0.4,
+    letterSpacing: -0.6,
     color: Palette.ink,
   },
   heading: {
-    fontFamily: Font.bold,
-    fontSize: 16.5,
+    fontFamily: Font.semibold,
+    fontSize: 16,
     lineHeight: 22,
     letterSpacing: -0.2,
     color: Palette.ink,
@@ -49,23 +60,22 @@ const styles = StyleSheet.create({
     color: Palette.inkSoft,
   },
   bodyStrong: {
-    fontFamily: Font.semibold,
+    fontFamily: Font.medium,
     fontSize: 14.5,
     lineHeight: 21,
     color: Palette.ink,
   },
   caption: {
-    fontFamily: Font.medium,
+    fontFamily: Font.regular,
     fontSize: 12.5,
     lineHeight: 17,
     color: Palette.muted,
   },
+  /** Small muted labels above values ("Kemungkinan", section group names) */
   label: {
-    fontFamily: Font.bold,
-    fontSize: 11,
-    lineHeight: 14,
-    letterSpacing: 1,
-    textTransform: 'uppercase',
+    fontFamily: Font.medium,
+    fontSize: 12.5,
+    lineHeight: 16,
     color: Palette.muted,
   },
 });

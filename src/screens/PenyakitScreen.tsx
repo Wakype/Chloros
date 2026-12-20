@@ -1,6 +1,5 @@
 import { Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
-import { ReactNode, useState } from "react";
+import { useState } from "react";
 import { Modal, ScrollView, StyleSheet, TextInput, View } from "react-native";
 import Animated, { Easing, FadeInDown } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -12,21 +11,13 @@ import {
   Chip,
   EmptyState,
   IconButton,
-  LeafMark,
-  PressableScale,
-  ScreenHeader,
-  SectionTitle,
+  ListGroup,
+  ListRow,
+  PageHeader,
+  SectionHeader,
 } from "@/components/ui";
 import type { IoniconName } from "@/components/ui";
-import {
-  Font,
-  Palette,
-  Radius,
-  Shadow,
-  Space,
-  TabBarClearance,
-} from "@/constants/theme";
-import { toneColors } from "@/utils/uiStatus";
+import { Font, Palette, Radius, Space, TabBarClearance } from "@/constants/theme";
 
 export interface DiseaseArticle {
   id: string;
@@ -183,28 +174,8 @@ const ARTICLES_DATA: DiseaseArticle[] = [
 
 const CATEGORIES = ["Semua", "Padi", "Jagung", "Cabai", "Sayuran"];
 
-type Category = DiseaseArticle["category"];
-
-interface CategoryStyle {
-  fg: string;
-  bg: string;
-  icon: IoniconName;
-}
-
-/** Icon tile tint + glyph per plant category (presentation only). */
-const CATEGORY_STYLE: Record<Category, CategoryStyle> = {
-  Padi: { fg: Palette.green, bg: Palette.greenSoft, icon: "leaf" },
-  Jagung: { ...pickTone("warning"), icon: "sunny" },
-  Cabai: { ...pickTone("danger"), icon: "flame" },
-  Sayuran: { ...pickTone("healthy"), icon: "nutrition" },
-};
-
-function pickTone(tone: "healthy" | "danger" | "warning") {
-  const c = toneColors(tone);
-  return { fg: c.fg, bg: c.bg };
-}
-
-const CHIP_ICONS: Record<string, IoniconName> = {
+/** One outline glyph per category, shared by the filter chips and the article rows. */
+const CATEGORY_ICONS: Record<string, IoniconName> = {
   Semua: "apps-outline",
   Padi: "leaf-outline",
   Jagung: "sunny-outline",
@@ -213,12 +184,10 @@ const CHIP_ICONS: Record<string, IoniconName> = {
 };
 
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
-/** Staggered entrance builders, created once at module scope. */
-const ENTER = Array.from({ length: 9 }, (_, i) =>
-  FadeInDown.duration(300).delay(i * 50).easing(EASE_OUT),
+/** Staggered entrance for the top-level sections, created once at module scope. */
+const ENTER = [0, 1, 2, 3, 4].map((i) =>
+  FadeInDown.duration(320).delay(i * 60).easing(EASE_OUT),
 );
-/** Only the first few list cards get an entrance animation. */
-const ANIMATED_CARDS = 4;
 
 export function PenyakitScreen() {
   const [selectedCategory, setSelectedCategory] = useState("Semua");
@@ -241,42 +210,25 @@ export function PenyakitScreen() {
   const showFeatured =
     selectedCategory === "Semua" && searchQuery.trim() === "";
 
+  const resetFilters = () => {
+    setSearchQuery("");
+    setSelectedCategory("Semua");
+  };
+
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
+    <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        {/* Brand row + pengaturan */}
-        <Animated.View entering={ENTER[0]} style={styles.brandRow}>
-          <View style={styles.brand}>
-            <View style={styles.brandTile}>
-              <LeafMark size={22} color={Palette.lime} showVeins={false} />
-            </View>
-            <View>
-              <AppText variant="heading">DaunSehat</AppText>
-              <AppText variant="caption">Deteksi Penyakit Tanaman</AppText>
-            </View>
-          </View>
-          <IconButton
-            icon="settings-outline"
-            onPress={() => router.push("/settings")}
-            accessibilityLabel="Pengaturan Aplikasi"
-          />
-        </Animated.View>
-
-        <Animated.View entering={ENTER[1]}>
-          <ScreenHeader
-            eyebrow="Ensiklopedia"
-            title="Katalog Penyakit"
-            subtitle="Pelajari gejala, penyebab, dan solusi penanganan penyakit daun tanaman."
-          />
+        <Animated.View entering={ENTER[0]}>
+          <PageHeader title="Katalog" subtitle="Penyakit tanaman" />
         </Animated.View>
 
         {/* Pencarian */}
-        <Animated.View entering={ENTER[2]} style={styles.searchBox}>
-          <Ionicons name="search-outline" size={19} color={Palette.muted} />
+        <Animated.View entering={ENTER[1]} style={styles.search}>
+          <Ionicons name="search-outline" size={20} color={Palette.muted} />
           <TextInput
             placeholder="Cari penyakit, gejala, obat..."
             placeholderTextColor={Palette.muted}
@@ -286,20 +238,19 @@ export function PenyakitScreen() {
             returnKeyType="search"
             accessibilityLabel="Cari artikel penyakit"
           />
-          {searchQuery.length > 0 && (
-            <PressableScale
+          {searchQuery.length > 0 ? (
+            <IconButton
+              icon="close"
+              tone="muted"
+              size={28}
               onPress={() => setSearchQuery("")}
-              accessibilityRole="button"
               accessibilityLabel="Hapus pencarian"
-              style={styles.clearButton}
-            >
-              <Ionicons name="close" size={15} color={Palette.inkSoft} />
-            </PressableScale>
-          )}
+            />
+          ) : null}
         </Animated.View>
 
         {/* Filter kategori */}
-        <Animated.View entering={ENTER[3]}>
+        <Animated.View entering={ENTER[2]}>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -310,7 +261,7 @@ export function PenyakitScreen() {
               <Chip
                 key={cat}
                 label={cat}
-                icon={CHIP_ICONS[cat]}
+                icon={CATEGORY_ICONS[cat]}
                 active={selectedCategory === cat}
                 onPress={() => setSelectedCategory(cat)}
               />
@@ -318,64 +269,71 @@ export function PenyakitScreen() {
           </ScrollView>
         </Animated.View>
 
-        {/* Artikel unggulan */}
-        {showFeatured && (
-          <Animated.View entering={ENTER[4]}>
-            <FeaturedCard
-              article={featuredArticle}
-              onPress={() => setActiveArticle(featuredArticle)}
-            />
+        {/* Artikel pilihan */}
+        {showFeatured ? (
+          <Animated.View entering={ENTER[3]}>
+            <Card style={styles.featured}>
+              <AppText variant="label">
+                Pilihan · {featuredArticle.category} ·{" "}
+                {featuredArticle.readTime}
+              </AppText>
+              <AppText
+                variant="title"
+                numberOfLines={3}
+                style={styles.featuredTitle}
+              >
+                {featuredArticle.title}
+              </AppText>
+              <AppText variant="body" numberOfLines={2}>
+                {featuredArticle.excerpt}
+              </AppText>
+              <Button
+                label="Baca panduan"
+                icon="arrow-forward"
+                onPress={() => setActiveArticle(featuredArticle)}
+                accessibilityLabel={`Baca panduan: ${featuredArticle.title}`}
+                style={styles.featuredAction}
+              />
+            </Card>
           </Animated.View>
-        )}
+        ) : null}
 
         {/* Daftar artikel */}
-        <Animated.View entering={ENTER[showFeatured ? 5 : 4]}>
-          <SectionTitle title="Artikel Terbaru" />
-          <AppText variant="caption" style={styles.countLine}>
-            {filteredArticles.length} panduan tersedia
-          </AppText>
-        </Animated.View>
-
-        {filteredArticles.length === 0 ? (
-          <EmptyState
-            icon="search-outline"
-            title="Artikel tidak ditemukan"
-            body="Coba kata kunci lain atau pilih kategori tanaman yang berbeda."
-            actions={
-              <Button
-                label="Reset pencarian"
-                icon="refresh"
-                variant="outline"
-                onPress={() => {
-                  setSearchQuery("");
-                  setSelectedCategory("Semua");
-                }}
-              />
-            }
+        <Animated.View entering={ENTER[showFeatured ? 4 : 3]}>
+          <SectionHeader
+            title="Artikel"
+            meta={`${filteredArticles.length} panduan`}
           />
-        ) : (
-          <View style={styles.list}>
-            {filteredArticles.map((article, i) =>
-              i < ANIMATED_CARDS ? (
-                <Animated.View
-                  key={article.id}
-                  entering={ENTER[Math.min(i + 5, ENTER.length - 1)]}
-                >
-                  <ArticleCard
-                    article={article}
-                    onPress={() => setActiveArticle(article)}
-                  />
-                </Animated.View>
-              ) : (
-                <ArticleCard
-                  key={article.id}
-                  article={article}
-                  onPress={() => setActiveArticle(article)}
+          {filteredArticles.length === 0 ? (
+            <EmptyState
+              icon="search-outline"
+              title="Tidak ditemukan"
+              body="Coba kata kunci lain atau pilih kategori tanaman yang berbeda."
+              actions={
+                <Button
+                  label="Reset pencarian"
+                  icon="refresh"
+                  variant="secondary"
+                  onPress={resetFilters}
                 />
-              ),
-            )}
-          </View>
-        )}
+              }
+            />
+          ) : (
+            <ListGroup dividerInset={68}>
+              {filteredArticles.map((article) => (
+                <ListRow
+                  key={article.id}
+                  icon={CATEGORY_ICONS[article.category]}
+                  title={article.title}
+                  titleLines={2}
+                  subtitle={`${article.category} · ${article.readTime}`}
+                  onPress={() => setActiveArticle(article)}
+                  accessibilityLabel={`${article.title}. ${article.category}, ${article.readTime}`}
+                />
+              ))}
+            </ListGroup>
+          )}
+        </Animated.View>
       </ScrollView>
 
       {/* Detail artikel */}
@@ -397,182 +355,13 @@ export function PenyakitScreen() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Helper components                                                    */
+/* Detail                                                               */
 /* ------------------------------------------------------------------ */
 
-function CategoryTile({
-  category,
-  size = 48,
-}: Readonly<{ category: Category; size?: number }>) {
-  const s = CATEGORY_STYLE[category];
+function BulletRow({ text }: Readonly<{ text: string }>) {
   return (
-    <View
-      style={[
-        styles.tile,
-        {
-          width: size,
-          height: size,
-          borderRadius: size * 0.32,
-          backgroundColor: s.bg,
-        },
-      ]}
-    >
-      <Ionicons name={s.icon} size={size * 0.46} color={s.fg} />
-    </View>
-  );
-}
-
-function CategoryBadge({ category }: Readonly<{ category: Category }>) {
-  const s = CATEGORY_STYLE[category];
-  return (
-    <View style={[styles.badge, { backgroundColor: s.bg }]}>
-      <AppText style={styles.badgeText} color={s.fg}>
-        {category}
-      </AppText>
-    </View>
-  );
-}
-
-function FeaturedCard({
-  article,
-  onPress,
-}: Readonly<{ article: DiseaseArticle; onPress: () => void }>) {
-  return (
-    <PressableScale
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={`Artikel unggulan: ${article.title}`}
-      style={styles.featuredWrap}
-    >
-      <Card tone="forest" style={styles.featured}>
-        {/* Dekorasi organik */}
-        <View style={styles.ringLarge} />
-        <View style={styles.ringSmall} />
-        <LeafMark
-          size={110}
-          color="rgba(184, 224, 74, 0.16)"
-          veinColor="rgba(18, 61, 42, 0.5)"
-          style={styles.featuredLeaf}
-        />
-
-        <View style={styles.featuredTop}>
-          <View style={styles.featuredPill}>
-            <Ionicons name="star" size={11} color={Palette.forestDeep} />
-            <AppText style={styles.featuredPillText} color={Palette.forestDeep}>
-              Pilihan
-            </AppText>
-          </View>
-          <AppText variant="caption" color="rgba(255,255,255,0.7)">
-            {article.category} · {article.readTime}
-          </AppText>
-        </View>
-
-        <AppText
-          variant="title"
-          color={Palette.white}
-          numberOfLines={3}
-          style={styles.featuredTitle}
-        >
-          {article.title}
-        </AppText>
-        <AppText
-          variant="body"
-          color="rgba(255,255,255,0.78)"
-          numberOfLines={2}
-        >
-          {article.excerpt}
-        </AppText>
-
-        <View style={styles.featuredFooter}>
-          <AppText
-            variant="caption"
-            color="rgba(255,255,255,0.6)"
-            numberOfLines={1}
-            style={styles.flex}
-          >
-            {article.author}
-          </AppText>
-          <View style={styles.readMore}>
-            <AppText style={styles.readMoreText} color={Palette.forestDeep}>
-              Baca Panduan
-            </AppText>
-            <Ionicons
-              name="arrow-forward"
-              size={14}
-              color={Palette.forestDeep}
-            />
-          </View>
-        </View>
-      </Card>
-    </PressableScale>
-  );
-}
-
-function ArticleCard({
-  article,
-  onPress,
-}: Readonly<{ article: DiseaseArticle; onPress: () => void }>) {
-  return (
-    <PressableScale
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={`${article.title}. ${article.category}, ${article.readTime}`}
-    >
-      <Card style={styles.articleCard}>
-        <CategoryTile category={article.category} />
-        <View style={styles.articleBody}>
-          <View style={styles.metaRow}>
-            <CategoryBadge category={article.category} />
-            <AppText variant="caption" numberOfLines={1} style={styles.flex}>
-              {article.tag} · {article.readTime}
-            </AppText>
-          </View>
-          <AppText variant="heading" numberOfLines={2}>
-            {article.title}
-          </AppText>
-          <AppText variant="body" numberOfLines={2} style={styles.excerpt}>
-            {article.excerpt}
-          </AppText>
-          <View style={styles.articleFooter}>
-            <AppText variant="caption">{article.date}</AppText>
-            <View style={styles.readLink}>
-              <AppText style={styles.readLinkText} color={Palette.green}>
-                Baca selengkapnya
-              </AppText>
-              <Ionicons name="chevron-forward" size={14} color={Palette.green} />
-            </View>
-          </View>
-        </View>
-      </Card>
-    </PressableScale>
-  );
-}
-
-function DetailSection({
-  label,
-  icon,
-  children,
-}: Readonly<{ label: string; icon: IoniconName; children: ReactNode }>) {
-  return (
-    <View style={styles.section}>
-      <View style={styles.sectionHead}>
-        <Ionicons name={icon} size={14} color={Palette.green} />
-        <AppText variant="label" color={Palette.green}>
-          {label}
-        </AppText>
-      </View>
-      {children}
-    </View>
-  );
-}
-
-function BulletRow({
-  text,
-  dotColor,
-}: Readonly<{ text: string; dotColor: string }>) {
-  return (
-    <View style={styles.bulletRow}>
-      <View style={[styles.bulletDot, { backgroundColor: dotColor }]} />
+    <View style={styles.row}>
+      <View style={styles.dot} />
       <AppText variant="body" style={styles.flex}>
         {text}
       </AppText>
@@ -582,9 +371,9 @@ function BulletRow({
 
 function StepRow({ text, index }: Readonly<{ text: string; index: number }>) {
   return (
-    <View style={styles.bulletRow}>
-      <View style={styles.stepBadge}>
-        <AppText style={styles.stepText} color={Palette.green}>
+    <View style={styles.row}>
+      <View style={styles.step}>
+        <AppText variant="label" color={Palette.ink}>
           {index + 1}
         </AppText>
       </View>
@@ -599,450 +388,142 @@ function ArticleDetail({
   article,
   onClose,
 }: Readonly<{ article: DiseaseArticle; onClose: () => void }>) {
-  const s = CATEGORY_STYLE[article.category];
   return (
-    <SafeAreaView style={styles.modalSafeArea}>
-      <View style={styles.modalHeader}>
-        <IconButton
-          icon="close"
-          onPress={onClose}
-          accessibilityLabel="Tutup artikel"
-        />
-        <AppText variant="bodyStrong" accessibilityRole="header">
-          Artikel Penyakit
-        </AppText>
-        <View style={styles.modalHeaderSpacer} />
-      </View>
-
+    <SafeAreaView style={styles.safe}>
       <ScrollView
-        contentContainerStyle={styles.modalScrollContent}
+        contentContainerStyle={styles.detailContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Hero ilustrasi (tanpa gambar jaringan) */}
-        <View style={[styles.hero, { backgroundColor: s.bg }]}>
-          <View style={[styles.heroRing, { borderColor: s.fg }]} />
-          <LeafMark
-            size={150}
-            color="rgba(255,255,255,0.55)"
-            veinColor={s.bg}
-            style={styles.heroLeaf}
-          />
-          <View style={styles.heroIcon}>
-            <Ionicons name={s.icon} size={34} color={s.fg} />
-          </View>
-          <View style={styles.heroTag}>
-            <AppText style={styles.badgeText} color={s.fg}>
-              {article.tag}
-            </AppText>
-          </View>
-        </View>
+        <PageHeader
+          onBack={onClose}
+          backIcon="close"
+          title="Artikel"
+          subtitle={article.category}
+        />
 
-        <View style={styles.metaRow}>
-          <CategoryBadge category={article.category} />
-          <AppText variant="caption">
-            {article.date} · {article.readTime}
-          </AppText>
-        </View>
-
-        <AppText variant="title" style={styles.modalTitle}>
-          {article.title}
+        <AppText variant="title">{article.title}</AppText>
+        <AppText variant="caption" style={styles.byline}>
+          Ditulis oleh {article.author} · {article.date}
         </AppText>
-        <View style={styles.authorRow}>
-          <View style={styles.authorAvatar}>
-            <Ionicons name="person" size={13} color={Palette.green} />
-          </View>
-          <AppText variant="caption" style={styles.flex}>
-            Ditulis oleh {article.author}
-          </AppText>
-        </View>
 
-        <DetailSection label="Ringkasan" icon="document-text-outline">
+        <SectionHeader title="Ringkasan" />
+        <Card>
           <AppText variant="body">{article.excerpt}</AppText>
-        </DetailSection>
+        </Card>
 
-        <DetailSection label="Gejala khas pada daun" icon="eye-outline">
-          <Card style={styles.listCard}>
-            {article.symptoms.map((symptom, idx) => (
-              <BulletRow key={idx} text={symptom} dotColor={Palette.lime} />
-            ))}
-          </Card>
-        </DetailSection>
+        <SectionHeader title="Gejala" />
+        <Card style={styles.listCard}>
+          {article.symptoms.map((symptom, idx) => (
+            <BulletRow key={idx} text={symptom} />
+          ))}
+        </Card>
 
-        <DetailSection label="Penyebab & pemicu" icon="bug-outline">
+        <SectionHeader title="Penyebab" />
+        <Card>
           <AppText variant="body">{article.causes}</AppText>
-        </DetailSection>
+        </Card>
 
-        <DetailSection label="Penanganan" icon="medkit-outline">
-          <Card style={styles.listCard}>
-            {article.treatments.map((step, idx) => (
-              <StepRow key={idx} text={step} index={idx} />
-            ))}
-          </Card>
-        </DetailSection>
+        <SectionHeader title="Penanganan" />
+        <Card style={styles.listCard}>
+          {article.treatments.map((step, idx) => (
+            <StepRow key={idx} text={step} index={idx} />
+          ))}
+        </Card>
 
-        <DetailSection label="Pencegahan" icon="shield-checkmark-outline">
-          <View style={styles.prevention}>
-            <View style={styles.preventionIcon}>
-              <Ionicons
-                name="shield-checkmark"
-                size={20}
-                color={Palette.lime}
-              />
-            </View>
-            <AppText variant="bodyStrong" style={styles.flex}>
-              {article.prevention}
-            </AppText>
-          </View>
-        </DetailSection>
+        <SectionHeader title="Pencegahan" />
+        <Card tone="muted" style={styles.listCard}>
+          <BulletRow text={article.prevention} />
+        </Card>
       </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
+  safe: {
     flex: 1,
     backgroundColor: Palette.bg,
   },
-  scrollContent: {
-    paddingHorizontal: Space.xl,
-    paddingTop: Space.md,
+  content: {
+    paddingHorizontal: Space.screen,
     paddingBottom: TabBarClearance,
   },
   flex: {
     flex: 1,
   },
 
-  /* Brand row */
-  brandRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    marginBottom: Space.lg,
-  },
-  brand: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Space.md,
-  },
-  brandTile: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    borderCurve: "continuous",
-    backgroundColor: Palette.forest,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
   /* Search */
-  searchBox: {
+  search: {
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    height: 50,
+    height: 52,
     paddingLeft: 18,
-    paddingRight: 8,
+    paddingRight: 12,
     borderRadius: Radius.pill,
     backgroundColor: Palette.surface,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: Palette.line,
-    ...Shadow.card,
   },
   searchInput: {
     flex: 1,
     height: "100%",
-    fontFamily: Font.medium,
-    fontSize: 14.5,
+    fontFamily: Font.regular,
+    fontSize: 15,
     color: Palette.ink,
   },
-  clearButton: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: Palette.surfaceMuted,
-    alignItems: "center",
-    justifyContent: "center",
-  },
 
-  /* Chips */
+  /* Chips — bleed to the screen edges */
   chipScroller: {
-    marginHorizontal: -Space.xl,
-    marginTop: Space.lg,
-    marginBottom: Space.xl,
+    marginHorizontal: -Space.screen,
+    marginTop: Space.md,
   },
   chipRow: {
     gap: Space.sm,
-    paddingHorizontal: Space.xl,
+    paddingHorizontal: Space.screen,
   },
 
   /* Featured */
-  featuredWrap: {
-    marginBottom: Space.xxl,
-  },
   featured: {
-    overflow: "hidden",
+    marginTop: Space.lg,
     padding: Space.xl,
     borderRadius: Radius.xl,
   },
-  ringLarge: {
-    position: "absolute",
-    width: 240,
-    height: 240,
-    borderRadius: 120,
-    borderWidth: 1,
-    borderColor: "rgba(184, 224, 74, 0.14)",
-    top: -110,
-    right: -80,
-  },
-  ringSmall: {
-    position: "absolute",
-    width: 150,
-    height: 150,
-    borderRadius: 75,
-    borderWidth: 1,
-    borderColor: "rgba(184, 224, 74, 0.2)",
-    top: -60,
-    right: -30,
-  },
-  featuredLeaf: {
-    position: "absolute",
-    right: -14,
-    top: 10,
-  },
-  featuredTop: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Space.sm,
-    marginBottom: Space.md,
-  },
-  featuredPill: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-    paddingHorizontal: 9,
-    paddingVertical: 4,
-    borderRadius: Radius.pill,
-    backgroundColor: Palette.lime,
-  },
-  featuredPillText: {
-    fontFamily: Font.bold,
-    fontSize: 11.5,
-  },
   featuredTitle: {
-    marginBottom: 6,
-    paddingRight: Space.xl,
-  },
-  featuredFooter: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Space.md,
-    marginTop: Space.lg,
-  },
-  readMore: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    minHeight: 40,
-    paddingHorizontal: 14,
-    borderRadius: Radius.pill,
-    backgroundColor: Palette.lime,
-  },
-  readMoreText: {
-    fontFamily: Font.bold,
-    fontSize: 13,
-  },
-
-  /* List */
-  countLine: {
-    marginTop: -6,
-    marginBottom: Space.md,
-  },
-  list: {
-    gap: Space.md,
-  },
-  articleCard: {
-    flexDirection: "row",
-    alignItems: "flex-start",
-    gap: 14,
-  },
-  tile: {
-    alignItems: "center",
-    justifyContent: "center",
-    borderCurve: "continuous",
-  },
-  articleBody: {
-    flex: 1,
-    gap: 4,
-  },
-  metaRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Space.sm,
-  },
-  badge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: Radius.pill,
-  },
-  badgeText: {
-    fontFamily: Font.bold,
-    fontSize: 11,
-  },
-  excerpt: {
-    fontSize: 13.5,
-    lineHeight: 19,
-  },
-  articleFooter: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
     marginTop: 6,
+    marginBottom: 6,
   },
-  readLink: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 2,
-  },
-  readLinkText: {
-    fontFamily: Font.bold,
-    fontSize: 12.5,
-  },
-
-  /* Modal */
-  modalSafeArea: {
-    flex: 1,
-    backgroundColor: Palette.bg,
-  },
-  modalHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: Space.xl,
-    paddingVertical: Space.md,
-  },
-  modalHeaderSpacer: {
-    width: 44,
-  },
-  modalScrollContent: {
-    paddingHorizontal: Space.xl,
-    paddingBottom: 48,
-  },
-  hero: {
-    height: 170,
-    borderRadius: Radius.xl,
-    borderCurve: "continuous",
-    overflow: "hidden",
-    alignItems: "center",
-    justifyContent: "center",
-    marginBottom: Space.xl,
-  },
-  heroRing: {
-    position: "absolute",
-    width: 230,
-    height: 230,
-    borderRadius: 115,
-    borderWidth: 1,
-    opacity: 0.18,
-    left: -60,
-    bottom: -120,
-  },
-  heroLeaf: {
-    position: "absolute",
-    right: -20,
-    top: -24,
-  },
-  heroIcon: {
-    width: 72,
-    height: 72,
-    borderRadius: 24,
-    borderCurve: "continuous",
-    backgroundColor: Palette.surface,
-    alignItems: "center",
-    justifyContent: "center",
-    ...Shadow.card,
-  },
-  heroTag: {
-    position: "absolute",
-    left: Space.lg,
-    bottom: Space.lg,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: Radius.pill,
-    backgroundColor: "rgba(255,255,255,0.8)",
-  },
-  modalTitle: {
-    marginTop: Space.md,
-  },
-  authorRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Space.sm,
-    marginTop: Space.md,
-    paddingBottom: Space.lg,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: Palette.line,
-  },
-  authorAvatar: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    backgroundColor: Palette.greenSoft,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  section: {
+  featuredAction: {
+    alignSelf: "flex-start",
     marginTop: Space.xl,
   },
-  sectionHead: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    marginBottom: Space.sm,
+
+  /* Detail */
+  detailContent: {
+    padding: Space.screen,
+    paddingBottom: 48,
+  },
+  byline: {
+    marginTop: Space.sm,
   },
   listCard: {
     gap: Space.md,
   },
-  bulletRow: {
+  row: {
     flexDirection: "row",
     alignItems: "flex-start",
-    gap: Space.md,
+    gap: Space.sm,
   },
-  bulletDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    marginTop: 7,
-    borderWidth: 1.5,
-    borderColor: Palette.green,
+  dot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    marginTop: 8,
+    backgroundColor: Palette.ink,
   },
-  stepBadge: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: Palette.greenSoft,
-    alignItems: "center",
-    justifyContent: "center",
-    marginTop: -1,
-  },
-  stepText: {
-    fontFamily: Font.bold,
-    fontSize: 12,
-  },
-  prevention: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Space.md,
-    padding: Space.lg,
-    borderRadius: Radius.lg,
-    borderCurve: "continuous",
-    backgroundColor: Palette.greenSoft,
-  },
-  preventionIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 13,
-    backgroundColor: Palette.forest,
+  step: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: Palette.lime,
     alignItems: "center",
     justifyContent: "center",
   },

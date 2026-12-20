@@ -8,20 +8,18 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import Animated, {
   cancelAnimation,
   Easing,
+  EasingFunction,
   FadeIn,
-  FadeInDown,
-  SharedValue,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
   withRepeat,
   withTiming,
-  ZoomIn,
 } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AppText, LeafMark } from '@/components/ui';
-import { Font, Palette, Radius, Space } from '@/constants/theme';
+import { AppText, LeafMark, ProgressBar } from '@/components/ui';
+import { Palette, Radius, Space } from '@/constants/theme';
 import { ScanningScreenProps } from '@/navigation/types';
 import {
   analyzeLeafImage,
@@ -53,11 +51,13 @@ const STEP_LABELS = [
 ];
 
 const SCAN_EASING = Easing.bezierFn(0.77, 0, 0.175, 1);
-const FILL = { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 } as const;
-const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
 const EASE_PULSE = Easing.inOut(Easing.quad);
-const EASE_BREATHE = Easing.inOut(Easing.sin);
-const LIME_RGB = '184,224,74';
+/** Palette.lime (#D4F36B) as RGB for translucent glows. */
+const LIME_RGB = '212,243,107';
+const SHEET_OVERLAP = 28;
+const SCAN_LINE = 2;
+const SCAN_GLOW = 36;
+const FILL = { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 } as const;
 
 type StepState = 'done' | 'active' | 'pending';
 
@@ -165,141 +165,126 @@ export function ScanningScreen({
   /* ------------------------------ presentation ----------------------------- */
 
   const reduced = useReducedMotion();
+  const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
-  const frameSize = Math.round(Math.max(200, Math.min(width - 64, height * 0.42, 340)));
+  const photoHeight = Math.round(height * 0.58);
+  // Visible photo area sits between the status bar and the sheet overlap.
+  const visibleTop = insets.top + 56;
+  const visibleHeight = Math.max(160, photoHeight - SHEET_OVERLAP - visibleTop - Space.lg);
+  const frameSize = Math.round(Math.max(160, Math.min(width * 0.7, visibleHeight, 360)));
+  const frameTop = Math.round(visibleTop + (visibleHeight - frameSize) / 2);
 
   const activeStep = Math.min(statusIndex, STEP_LABELS.length - 1);
-  const progress = (activeStep + 0.6) / STEP_LABELS.length;
+  const shownUri = imageUri ? displayUri || imageUri : '';
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'bottom', 'left', 'right']}>
+    <View style={styles.root}>
       <StatusBar style="light" />
-      <LinearGradient
-        pointerEvents="none"
-        colors={[`rgba(${LIME_RGB},0.10)`, `rgba(${LIME_RGB},0.02)`, 'rgba(18,61,42,0)']}
-        locations={[0, 0.4, 1]}
-        style={styles.topGlow}
-      />
 
-      <View style={styles.topBar}>
-        <View style={styles.brand} accessible accessibilityLabel="DaunSehat">
-          <LeafMark size={22} color={Palette.lime} veinColor={Palette.forest} />
-          <AppText style={styles.brandText} color={Palette.white}>
-            DaunSehat
-          </AppText>
-        </View>
-        <LivePill reduced={reduced} />
-      </View>
+      {/* Photo area */}
+      <View style={[styles.photo, { height: photoHeight }]}>
+        {shownUri ? (
+          <Image
+            source={{ uri: shownUri }}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+            transition={200}
+            onError={() => {
+              if (backupUri && displayUri !== backupUri) {
+                setDisplayUri(backupUri);
+              }
+            }}
+            accessibilityLabel="Foto daun yang sedang dianalisis"
+          />
+        ) : (
+          <View style={styles.placeholder}>
+            <LeafMark size={64} color={Palette.lime} veinColor={Palette.night} />
+          </View>
+        )}
 
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-        bounces={false}
-      >
-        <ScanFrame
-          size={frameSize}
-          uri={imageUri ? displayUri || imageUri : ''}
-          reduced={reduced}
-          onImageError={() => {
-            if (backupUri && displayUri !== backupUri) {
-              setDisplayUri(backupUri);
-            }
-          }}
+        <LinearGradient
+          pointerEvents="none"
+          colors={['rgba(18,21,18,0)', 'rgba(18,21,18,0.6)']}
+          style={styles.photoFade}
         />
 
-        <View style={styles.textBlock}>
-          <AppText variant="title" color={Palette.white} style={styles.title} accessibilityRole="header">
+        <ScanFrame size={frameSize} top={frameTop} left={Math.round((width - frameSize) / 2)} reduced={reduced} />
+
+        <LivePill reduced={reduced} top={insets.top + Space.md} />
+      </View>
+
+      {/* Sheet */}
+      <View style={styles.sheet}>
+        <ScrollView
+          contentContainerStyle={[styles.sheetContent, { paddingBottom: Space.xl + insets.bottom }]}
+          showsVerticalScrollIndicator={false}
+          bounces={false}
+        >
+          <AppText variant="label">
+            Langkah {activeStep + 1} dari {STEP_LABELS.length}
+          </AppText>
+          <AppText variant="title" style={styles.title} accessibilityRole="header">
             Menganalisis daun…
           </AppText>
-          <Animated.View key={activeStep} entering={FadeIn.duration(260)}>
-            <AppText
-              variant="body"
-              color="rgba(255,255,255,0.65)"
-              style={styles.subtitle}
-              accessibilityLiveRegion="polite"
-            >
+          <Animated.View key={activeStep} entering={reduced ? undefined : FadeIn.duration(220)}>
+            <AppText variant="caption" accessibilityLiveRegion="polite">
               {STATUS_MESSAGES[activeStep]}
             </AppText>
           </Animated.View>
-        </View>
 
-        <View style={styles.stepsCard}>
-          <View style={styles.progressHeader}>
-            <AppText variant="label" color="rgba(255,255,255,0.55)">
-              Langkah {activeStep + 1} dari {STEP_LABELS.length}
-            </AppText>
-            <AppText variant="label" color={Palette.lime}>
-              AI Chloros
-            </AppText>
+          <View
+            style={styles.progress}
+            accessibilityRole="progressbar"
+            accessibilityLabel="Kemajuan analisis"
+            accessibilityValue={{ min: 0, max: STEP_LABELS.length, now: activeStep + 1 }}
+          >
+            <ProgressBar value={(activeStep + 1) / STEP_LABELS.length} color={Palette.ink} height={4} />
           </View>
-          <ProgressBar progress={progress} reduced={reduced} />
 
           <View style={styles.stepList} accessibilityRole="list">
             {STEP_LABELS.map((label, i) => {
               let state: StepState = 'pending';
               if (i < activeStep) state = 'done';
               else if (i === activeStep) state = 'active';
-              return (
-                <StepRow
-                  key={label}
-                  index={i}
-                  label={label}
-                  state={state}
-                  isLast={i === STEP_LABELS.length - 1}
-                  reduced={reduced}
-                />
-              );
+              return <StepRow key={label} label={label} state={state} reduced={reduced} />;
             })}
           </View>
-        </View>
 
-        <View style={styles.footNote}>
-          <Ionicons name="shield-checkmark-outline" size={14} color="rgba(255,255,255,0.5)" />
-          <AppText variant="caption" color="rgba(255,255,255,0.5)" style={styles.footText}>
-            Citra dikirim ke layanan klasifikasi Chloros secara in-memory.
-          </AppText>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+          <View style={styles.footNote}>
+            <Ionicons name="shield-checkmark-outline" size={14} color={Palette.muted} />
+            <AppText variant="caption" style={styles.footText}>
+              Citra dikirim ke layanan Chloros secara in-memory.
+            </AppText>
+          </View>
+        </ScrollView>
+      </View>
+    </View>
   );
 }
 
 /* --------------------------------- helpers -------------------------------- */
 
-/** Infinite 0→1→0 loop on a shared value; static at `staticValue` when reduced. */
-function useLoop(duration: number, reduced: boolean, easing = EASE_PULSE, staticValue = 0) {
-  const v = useSharedValue(staticValue);
+/** Infinite 0→1→0 loop on a shared value; static at 0 when reduced. Cancelled on unmount. */
+function useLoop(duration: number, reduced: boolean, easing: EasingFunction = EASE_PULSE) {
+  const v = useSharedValue(0);
   useEffect(() => {
-    if (reduced) {
-      cancelAnimation(v);
-      v.set(staticValue);
-      return;
-    }
+    cancelAnimation(v);
     v.set(0);
+    if (reduced) return;
     v.set(withRepeat(withTiming(1, { duration, easing }), -1, true));
     return () => cancelAnimation(v);
-  }, [duration, easing, reduced, staticValue, v]);
+  }, [duration, easing, reduced, v]);
   return v;
 }
 
-function LivePill({ reduced }: Readonly<{ reduced: boolean }>) {
+function LivePill({ reduced, top }: Readonly<{ reduced: boolean; top: number }>) {
   const pulse = useLoop(900, reduced);
-
-  const dotStyle = useAnimatedStyle(() => ({
-    opacity: 1 - 0.55 * pulse.get(),
-  }));
-  const pingStyle = useAnimatedStyle(() => ({
-    opacity: 0.55 * (1 - pulse.get()),
-    transform: [{ scale: 1 + 1.4 * pulse.get() }],
-  }));
+  const dotStyle = useAnimatedStyle(() => ({ opacity: 1 - 0.6 * pulse.get() }));
 
   return (
-    <View style={styles.pill} accessible accessibilityLabel="Sedang menganalisis">
-      <View style={styles.dotWrap}>
-        {reduced ? null : <Animated.View style={[styles.dotPing, pingStyle]} />}
-        <Animated.View style={[styles.dot, dotStyle]} />
-      </View>
-      <AppText style={styles.pillText} color={Palette.lime}>
+    <View style={[styles.pill, { top }]} accessible accessibilityLabel="Sedang menganalisis">
+      <Animated.View style={[styles.pillDot, dotStyle]} />
+      <AppText variant="caption" color={Palette.white}>
         Menganalisis
       </AppText>
     </View>
@@ -308,143 +293,46 @@ function LivePill({ reduced }: Readonly<{ reduced: boolean }>) {
 
 interface ScanFrameProps {
   size: number;
-  uri: string;
+  top: number;
+  left: number;
   reduced: boolean;
-  onImageError: () => void;
 }
 
-function ScanFrame({ size, uri, reduced, onImageError }: Readonly<ScanFrameProps>) {
+function ScanFrame({ size, top, left, reduced }: Readonly<ScanFrameProps>) {
   const scan = useLoop(1600, reduced, SCAN_EASING);
-  const breathe = useLoop(1400, reduced, EASE_BREATHE);
+  const travel = size - SCAN_LINE;
 
   const scanStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: scan.get() * size }],
-  }));
-
-  return (
-    <View style={[styles.frameWrap, { width: size + 28, height: size + 28 }]}>
-      <View
-        pointerEvents="none"
-        style={[styles.frameHalo, { width: size + 80, height: size + 80, borderRadius: (size + 80) / 2 }]}
-      >
-        <LinearGradient
-          colors={[`rgba(${LIME_RGB},0.16)`, `rgba(${LIME_RGB},0.04)`, 'rgba(18,61,42,0)']}
-          locations={[0, 0.5, 1]}
-          style={StyleSheet.absoluteFill}
-        />
-      </View>
-
-      <View style={[styles.frame, { width: size, height: size }]}>
-        {uri ? (
-          <Image
-            source={{ uri }}
-            style={StyleSheet.absoluteFill}
-            contentFit="cover"
-            transition={200}
-            onError={onImageError}
-            accessibilityLabel="Foto daun yang sedang dianalisis"
-          />
-        ) : (
-          <View style={styles.placeholder}>
-            <LeafMark size={64} color={Palette.lime} veinColor={Palette.forestDeep} />
-            <AppText variant="caption" color="rgba(255,255,255,0.6)">
-              Memindai daun...
-            </AppText>
-          </View>
-        )}
-
-        {/* dark tint + measurement grid */}
-        <View pointerEvents="none" style={styles.tint} />
-        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-          {[0.25, 0.5, 0.75].map((p) => (
-            <View key={`v${p}`} style={[styles.gridV, { left: `${p * 100}%` }]} />
-          ))}
-          {[0.25, 0.5, 0.75].map((p) => (
-            <View key={`h${p}`} style={[styles.gridH, { top: `${p * 100}%` }]} />
-          ))}
-        </View>
-
-        {reduced ? (
-          <LinearGradient
-            pointerEvents="none"
-            colors={[`rgba(${LIME_RGB},0)`, `rgba(${LIME_RGB},0.10)`, `rgba(${LIME_RGB},0.22)`]}
-            locations={[0, 0.6, 1]}
-            style={StyleSheet.absoluteFill}
-          />
-        ) : (
-          <Animated.View pointerEvents="none" style={[styles.scanBand, scanStyle]}>
-            <LinearGradient
-              colors={[`rgba(${LIME_RGB},0)`, `rgba(${LIME_RGB},0.32)`, `rgba(${LIME_RGB},0)`]}
-              style={StyleSheet.absoluteFill}
-            />
-            <LinearGradient
-              colors={[`rgba(${LIME_RGB},0)`, `rgba(${LIME_RGB},1)`, `rgba(${LIME_RGB},0)`]}
-              start={{ x: 0, y: 0.5 }}
-              end={{ x: 1, y: 0.5 }}
-              style={styles.scanLine}
-            />
-          </Animated.View>
-        )}
-      </View>
-
-      <Bracket corner="tl" breathe={breathe} />
-      <Bracket corner="tr" breathe={breathe} />
-      <Bracket corner="bl" breathe={breathe} />
-      <Bracket corner="br" breathe={breathe} />
-    </View>
-  );
-}
-
-const BRACKET = 30;
-const BRACKET_RADIUS = Radius.xl + 4;
-
-function Bracket({
-  corner,
-  breathe,
-}: Readonly<{ corner: 'tl' | 'tr' | 'bl' | 'br'; breathe: SharedValue<number> }>) {
-  const sx = corner === 'tl' || corner === 'bl' ? -1 : 1;
-  const sy = corner === 'tl' || corner === 'tr' ? -1 : 1;
-
-  const style = useAnimatedStyle(() => ({
-    transform: [{ translateX: sx * 3 * breathe.get() }, { translateY: sy * 3 * breathe.get() }],
-  }));
-
-  return (
-    <Animated.View
-      pointerEvents="none"
-      style={[
-        styles.bracket,
-        sy < 0 ? { top: 0, borderTopWidth: 3 } : { bottom: 0, borderBottomWidth: 3 },
-        sx < 0 ? { left: 0, borderLeftWidth: 3 } : { right: 0, borderRightWidth: 3 },
-        corner === 'tl' && { borderTopLeftRadius: BRACKET_RADIUS },
-        corner === 'tr' && { borderTopRightRadius: BRACKET_RADIUS },
-        corner === 'bl' && { borderBottomLeftRadius: BRACKET_RADIUS },
-        corner === 'br' && { borderBottomRightRadius: BRACKET_RADIUS },
-        style,
-      ]}
-    />
-  );
-}
-
-function ProgressBar({ progress, reduced }: Readonly<{ progress: number; reduced: boolean }>) {
-  const value = useSharedValue(reduced ? progress : 0);
-
-  useEffect(() => {
-    value.set(reduced ? progress : withTiming(progress, { duration: 700, easing: EASE_OUT }));
-  }, [progress, reduced, value]);
-
-  const fillStyle = useAnimatedStyle(() => ({
-    transform: [{ scaleX: value.get() }],
+    transform: [{ translateY: scan.get() * travel }],
   }));
 
   return (
     <View
-      style={styles.track}
-      accessibilityRole="progressbar"
-      accessibilityLabel="Kemajuan analisis"
-      accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }}
+      pointerEvents="none"
+      style={[styles.frame, { width: size, height: size, top, left }]}
+      importantForAccessibility="no-hide-descendants"
     >
-      <Animated.View style={[styles.fill, fillStyle]} />
+      {reduced ? (
+        <View style={styles.staticTint} />
+      ) : (
+        <Animated.View style={[styles.scanBand, scanStyle]}>
+          <LinearGradient
+            colors={[`rgba(${LIME_RGB},0)`, `rgba(${LIME_RGB},0.22)`, `rgba(${LIME_RGB},0)`]}
+            style={StyleSheet.absoluteFill}
+          />
+          <LinearGradient
+            colors={[`rgba(${LIME_RGB},0)`, Palette.lime, `rgba(${LIME_RGB},0)`]}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={styles.scanLine}
+          />
+        </Animated.View>
+      )}
+
+      <View style={[styles.bracket, styles.bracketTL]} />
+      <View style={[styles.bracket, styles.bracketTR]} />
+      <View style={[styles.bracket, styles.bracketBL]} />
+      <View style={[styles.bracket, styles.bracketBR]} />
     </View>
   );
 }
@@ -455,50 +343,28 @@ const STATE_LABEL: Record<StepState, string> = {
   pending: 'menunggu',
 };
 
-interface StepRowProps {
-  index: number;
-  label: string;
-  state: StepState;
-  isLast: boolean;
-  reduced: boolean;
-}
-
-function StepRow({ index, label, state, isLast, reduced }: Readonly<StepRowProps>) {
+function StepRow({ label, state, reduced }: Readonly<{ label: string; state: StepState; reduced: boolean }>) {
   return (
-    <Animated.View
-      entering={FadeInDown.delay(120 + index * 90).duration(420).easing(EASE_OUT)}
-      style={styles.stepRow}
-      accessible
-      accessibilityLabel={`${label}, ${STATE_LABEL[state]}`}
-    >
-      <View style={styles.stepRail}>
-        <StepIndicator state={state} reduced={reduced} />
-        {isLast ? null : (
-          <View
-            style={[
-              styles.connector,
-              { backgroundColor: state === 'done' ? `rgba(${LIME_RGB},0.55)` : 'rgba(255,255,255,0.12)' },
-            ]}
-          />
-        )}
-      </View>
+    <View style={styles.stepRow} accessible accessibilityLabel={`${label}, ${STATE_LABEL[state]}`}>
+      <StepIndicator state={state} reduced={reduced} />
       <AppText
-        variant={state === 'active' ? 'bodyStrong' : 'body'}
-        color={state === 'pending' ? 'rgba(255,255,255,0.55)' : Palette.white}
+        variant={state === 'pending' ? 'body' : 'bodyStrong'}
+        color={state === 'pending' ? Palette.muted : Palette.ink}
         style={styles.stepLabel}
       >
         {label}
       </AppText>
-    </Animated.View>
+    </View>
   );
 }
 
 function StepIndicator({ state, reduced }: Readonly<{ state: StepState; reduced: boolean }>) {
   if (state === 'done') {
+    // Plain view, no entering/scale animation: the check icon must always render.
     return (
-      <Animated.View entering={ZoomIn.duration(240).easing(EASE_OUT)} style={[styles.circle, styles.circleDone]}>
-        <Ionicons name="checkmark" size={15} color={Palette.forest} />
-      </Animated.View>
+      <View style={[styles.circle, styles.circleDone]}>
+        <Ionicons name="checkmark" size={14} color={Palette.white} />
+      </View>
     );
   }
   if (state === 'active') {
@@ -509,10 +375,7 @@ function StepIndicator({ state, reduced }: Readonly<{ state: StepState; reduced:
 
 function ActiveIndicator({ reduced }: Readonly<{ reduced: boolean }>) {
   const pulse = useLoop(700, reduced);
-  const dotStyle = useAnimatedStyle(() => ({
-    opacity: 1 - 0.5 * pulse.get(),
-    transform: [{ scale: 1 - 0.3 * pulse.get() }],
-  }));
+  const dotStyle = useAnimatedStyle(() => ({ opacity: 1 - 0.55 * pulse.get() }));
   return (
     <View style={[styles.circle, styles.circleActive]}>
       <Animated.View style={[styles.activeDot, dotStyle]} />
@@ -522,197 +385,132 @@ function ActiveIndicator({ reduced }: Readonly<{ reduced: boolean }>) {
 
 /* --------------------------------- styles --------------------------------- */
 
+const BRACKET = 28;
+const BRACKET_W = 2;
+const BRACKET_R = 6;
+
 const styles = StyleSheet.create({
-  safeArea: {
+  root: {
     flex: 1,
-    backgroundColor: Palette.forest,
+    backgroundColor: Palette.night,
   },
-  topGlow: {
-    ...FILL,
-    bottom: '45%',
-  },
-  topBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    minHeight: 56,
-    paddingHorizontal: Space.xl,
-  },
-  brand: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Space.sm,
-  },
-  brandText: {
-    fontFamily: Font.extrabold,
-    fontSize: 16,
-    letterSpacing: -0.3,
-  },
-  pill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Space.sm,
-    paddingHorizontal: Space.md,
-    paddingVertical: 7,
-    borderRadius: Radius.pill,
-    backgroundColor: `rgba(${LIME_RGB},0.14)`,
-    borderWidth: 1,
-    borderColor: `rgba(${LIME_RGB},0.35)`,
-  },
-  pillText: {
-    fontFamily: Font.bold,
-    fontSize: 12,
-    letterSpacing: 0.3,
-  },
-  dotWrap: {
-    width: 8,
-    height: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: Palette.lime,
-  },
-  dotPing: {
-    position: 'absolute',
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: Palette.lime,
-  },
-  scrollContent: {
-    flexGrow: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: Space.xxl,
-    paddingTop: Space.md,
-    paddingBottom: Space.xxl,
-  },
-  frameWrap: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  frameHalo: {
-    position: 'absolute',
+  photo: {
+    width: '100%',
+    backgroundColor: Palette.night,
     overflow: 'hidden',
-  },
-  frame: {
-    borderRadius: Radius.xl,
-    overflow: 'hidden',
-    backgroundColor: Palette.forestDeep,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
   },
   placeholder: {
     ...FILL,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Space.md,
+    backgroundColor: Palette.night,
   },
-  tint: {
-    ...FILL,
-    backgroundColor: 'rgba(11,42,28,0.22)',
-  },
-  gridV: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    width: StyleSheet.hairlineWidth,
-    backgroundColor: 'rgba(255,255,255,0.14)',
-  },
-  gridH: {
+  photoFade: {
     position: 'absolute',
     left: 0,
     right: 0,
-    height: StyleSheet.hairlineWidth,
-    backgroundColor: 'rgba(255,255,255,0.14)',
+    bottom: 0,
+    height: '45%',
+  },
+  pill: {
+    position: 'absolute',
+    left: Space.screen,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.sm,
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: Radius.pill,
+    backgroundColor: 'rgba(18,21,18,0.45)',
+  },
+  pillDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: Palette.lime,
+  },
+  frame: {
+    position: 'absolute',
+  },
+  staticTint: {
+    ...FILL,
+    borderRadius: BRACKET_R,
+    backgroundColor: `rgba(${LIME_RGB},0.08)`,
   },
   scanBand: {
     position: 'absolute',
     left: 0,
     right: 0,
-    top: -20,
-    height: 40,
+    top: -(SCAN_GLOW - SCAN_LINE) / 2,
+    height: SCAN_GLOW,
     justifyContent: 'center',
   },
   scanLine: {
-    height: 3,
-    borderRadius: 2,
+    height: SCAN_LINE,
+    borderRadius: 1,
   },
   bracket: {
     position: 'absolute',
     width: BRACKET,
     height: BRACKET,
-    borderColor: Palette.lime,
+    borderColor: Palette.white,
   },
-  textBlock: {
-    alignItems: 'center',
-    marginTop: Space.xxl,
-    paddingHorizontal: Space.sm,
+  bracketTL: {
+    top: 0,
+    left: 0,
+    borderTopWidth: BRACKET_W,
+    borderLeftWidth: BRACKET_W,
+    borderTopLeftRadius: BRACKET_R,
+  },
+  bracketTR: {
+    top: 0,
+    right: 0,
+    borderTopWidth: BRACKET_W,
+    borderRightWidth: BRACKET_W,
+    borderTopRightRadius: BRACKET_R,
+  },
+  bracketBL: {
+    bottom: 0,
+    left: 0,
+    borderBottomWidth: BRACKET_W,
+    borderLeftWidth: BRACKET_W,
+    borderBottomLeftRadius: BRACKET_R,
+  },
+  bracketBR: {
+    bottom: 0,
+    right: 0,
+    borderBottomWidth: BRACKET_W,
+    borderRightWidth: BRACKET_W,
+    borderBottomRightRadius: BRACKET_R,
+  },
+  sheet: {
+    flex: 1,
+    marginTop: -SHEET_OVERLAP,
+    backgroundColor: Palette.surface,
+    borderTopLeftRadius: Radius.xl,
+    borderTopRightRadius: Radius.xl,
+    overflow: 'hidden',
+  },
+  sheetContent: {
+    padding: Space.xl,
   },
   title: {
-    textAlign: 'center',
+    marginTop: Space.xs,
+    marginBottom: Space.xs,
   },
-  subtitle: {
-    marginTop: 6,
-    textAlign: 'center',
-  },
-  stepsCard: {
-    alignSelf: 'stretch',
-    maxWidth: 420,
-    width: '100%',
-    marginTop: Space.xl,
-    padding: Space.lg,
-    borderRadius: Radius.lg,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.10)',
-  },
-  progressHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: Space.sm,
-  },
-  track: {
-    height: 4,
-    borderRadius: 2,
-    overflow: 'hidden',
-    backgroundColor: 'rgba(255,255,255,0.12)',
-  },
-  fill: {
-    ...FILL,
-    borderRadius: 2,
-    backgroundColor: Palette.lime,
-    transformOrigin: 'left',
+  progress: {
+    marginVertical: Space.lg,
   },
   stepList: {
-    marginTop: Space.lg,
+    gap: Space.md,
   },
   stepRow: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: Space.md,
-  },
-  stepRail: {
-    width: 24,
     alignItems: 'center',
-    alignSelf: 'stretch',
-  },
-  connector: {
-    flex: 1,
-    width: 2,
-    minHeight: 12,
-    marginVertical: 3,
-    borderRadius: 1,
+    gap: Space.md,
   },
   stepLabel: {
     flex: 1,
-    paddingTop: 1,
-    paddingBottom: Space.md,
   },
   circle: {
     width: 24,
@@ -722,31 +520,27 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   circleDone: {
-    backgroundColor: Palette.lime,
+    backgroundColor: Palette.ink,
   },
   circleActive: {
-    borderWidth: 2,
-    borderColor: Palette.lime,
+    backgroundColor: Palette.lime,
   },
   circlePending: {
-    borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: Palette.surfaceMuted,
   },
   activeDot: {
-    width: 9,
-    height: 9,
-    borderRadius: 5,
-    backgroundColor: Palette.lime,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: Palette.ink,
   },
   footNote: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    marginTop: Space.lg,
-    paddingHorizontal: Space.sm,
+    marginTop: Space.xl,
   },
   footText: {
     flexShrink: 1,
-    textAlign: 'center',
   },
 });

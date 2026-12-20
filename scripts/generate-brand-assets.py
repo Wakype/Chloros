@@ -15,9 +15,9 @@ from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "images")
 
-FOREST = (18, 61, 42, 255)
+FOREST = (18, 21, 18, 255)  # ink #121512 (name kept for brevity)
 FOREST_DEEP = (11, 42, 28, 255)
-LIME = (184, 224, 74, 255)
+LIME = (212, 243, 107, 255)  # #D4F36B
 CREAM = (247, 245, 238, 255)
 WHITE = (255, 255, 255, 255)
 CLEAR = (0, 0, 0, 0)
@@ -86,7 +86,7 @@ def radial_bg(size):
     d = ImageDraw.Draw(img)
     n = size * SS
     # soft glow behind the leaf
-    glow = (36, 102, 68)
+    glow = (44, 52, 32)
     for i in range(40, 0, -1):
         r = n * 0.6 * i / 40
         t = i / 40  # 1 = outer ring (forest), 0 = centre (glow)

@@ -93,26 +93,25 @@ export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
 
 /* -------------------------------------------------------------------------- */
-/*  DaunSehat design tokens — "Terang & Organik"                              */
+/*  DaunSehat design tokens — "Modern Minimalis"                              */
 /* -------------------------------------------------------------------------- */
 
 export { Palette } from './palette';
 export type { PaletteColor } from './palette';
 
-/** Plus Jakarta Sans families, loaded in src/app/_layout.tsx */
+/** Plus Jakarta Sans families, loaded in src/app/_layout.tsx. Max weight for text: semibold. */
 export const Font = {
   regular: 'PlusJakartaSans_400Regular',
   medium: 'PlusJakartaSans_500Medium',
   semibold: 'PlusJakartaSans_600SemiBold',
   bold: 'PlusJakartaSans_700Bold',
-  extrabold: 'PlusJakartaSans_800ExtraBold',
 } as const;
 
 export const Radius = {
-  sm: 10,
-  md: 16,
-  lg: 22,
-  xl: 28,
+  sm: 12,
+  md: 18,
+  lg: 24,
+  xl: 32,
   pill: 999,
 } as const;
 
@@ -123,30 +122,23 @@ export const Space = {
   lg: 16,
   xl: 20,
   xxl: 28,
+  /** Horizontal screen padding */
+  screen: 20,
 } as const;
 
+/** Only floating things (tab bar, sheets over photos) get a shadow. Cards never do. */
 export const Shadow = {
-  card: Platform.select({
-    web: { boxShadow: '0 6px 20px rgba(20, 35, 27, 0.06)' },
-    default: {
-      shadowColor: '#14231B',
-      shadowOpacity: 0.06,
-      shadowRadius: 14,
-      shadowOffset: { width: 0, height: 6 },
-      elevation: 2,
-    },
-  }),
   float: Platform.select({
-    web: { boxShadow: '0 14px 34px rgba(11, 42, 28, 0.18)' },
+    web: { boxShadow: '0 10px 30px rgba(18, 21, 18, 0.10)' },
     default: {
-      shadowColor: '#0B2A1C',
-      shadowOpacity: 0.18,
-      shadowRadius: 22,
-      shadowOffset: { width: 0, height: 12 },
-      elevation: 10,
+      shadowColor: '#121512',
+      shadowOpacity: 0.1,
+      shadowRadius: 20,
+      shadowOffset: { width: 0, height: 10 },
+      elevation: 8,
     },
   }),
 } as const;
 
 /** Bottom padding for scroll content on tab screens (clears the floating tab bar). */
-export const TabBarClearance = 120;
+export const TabBarClearance = 128;

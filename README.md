@@ -13,7 +13,7 @@
   <img alt="Expo SDK 58" src="https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo" />
   <img alt="React Native 0.88" src="https://img.shields.io/badge/React%20Native-0.88-61DAFB?logo=react&logoColor=black" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white" />
-  <img alt="Lisensi MIT" src="https://img.shields.io/badge/Lisensi-MIT-B8E04A" />
+  <img alt="Lisensi MIT" src="https://img.shields.io/badge/Lisensi-MIT-D4F36B" />
 </p>
 
 ---
@@ -25,7 +25,7 @@
 - **Histori lokal:** setiap hasil tersimpan di perangkat (tanpa akun), bisa difilter per status dan dikelompokkan per hari.
 - **Katalog penyakit:** artikel panduan penyakit tanaman dengan pencarian dan filter kategori.
 - **Pengaturan:** status server analisis, simpan otomatis, optimasi kualitas gambar, dan pembersihan data.
-- **Desain "Terang & Organik":** splash screen beranimasi, mendukung *Reduce Motion*, dengan teks seluruhnya berbahasa Indonesia.
+- **Desain "Modern Minimalis":** satu sistem desain untuk semua layar, splash screen beranimasi, mendukung *Reduce Motion*, dengan teks seluruhnya berbahasa Indonesia.
 
 ## Teknologi
 
@@ -80,7 +80,8 @@ src/
 ├── app/            # rute Expo Router (_layout, index, scanning, result, settings)
 ├── screens/        # layar: Home, Penyakit, Histori, Scanning, Result, Settings
 ├── components/
-│   ├── ui/         # komponen desain: AppText, Button, Card, Chip, StatusPill, ConfidenceRing, LeafMark, …
+│   ├── ui/         # komponen desain: AppText, Button, Card, Chip, PageHeader, ListRow, StatusLabel, …
+│   ├── HistoryRow.tsx
 │   ├── AnimatedSplash.tsx
 │   └── FloatingTabBar.tsx
 ├── constants/      # token desain (palette.ts, theme.ts)
@@ -93,7 +94,7 @@ docs/               # spesifikasi desain & rencana implementasi
 
 ## Desain
 
-Token warna, font, radius, dan bayangan ada di [`src/constants/theme.ts`](src/constants/theme.ts) dan [`src/constants/palette.ts`](src/constants/palette.ts). Warna utama: hijau hutan `#123D2A`, aksen lime `#B8E04A`, dan latar krem `#F7F5EE`.
+Token warna, font, radius, dan bayangan ada di [`src/constants/theme.ts`](src/constants/theme.ts) dan [`src/constants/palette.ts`](src/constants/palette.ts). Warna utama: hitam `#121512` untuk teks dan tombol utama, aksen lime `#D4F36B`, dan latar abu hangat `#F3F4EF`. Semua layar memakai komponen yang sama di [`src/components/ui/`](src/components/ui/): `PageHeader`, `ListGroup` + `ListRow`, `StatusLabel`, `Chip`, `Button`, dan [`HistoryRow`](src/components/HistoryRow.tsx).
 
 Logo daun dibuat dari geometri yang sama di kode ([`LeafMark`](src/components/ui/LeafMark.tsx)) dan di gambar. Untuk membuat ulang ikon dan splash:
 

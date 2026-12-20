@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, StyleProp, ViewStyle } from 'react-native';
+import { StyleProp, StyleSheet, ViewStyle } from 'react-native';
 
 import { Font, Palette, Radius } from '@/constants/theme';
 
@@ -7,7 +7,7 @@ import { AppText } from './AppText';
 import type { IoniconName } from './Chip';
 import { PressableScale } from './PressableScale';
 
-export type ButtonVariant = 'primary' | 'lime' | 'outline' | 'ghostDark' | 'danger';
+export type ButtonVariant = 'primary' | 'accent' | 'secondary' | 'ghost' | 'danger' | 'light';
 
 export interface ButtonProps {
   label: string;
@@ -20,12 +20,16 @@ export interface ButtonProps {
   accessibilityLabel?: string;
 }
 
-const VARIANTS: Record<ButtonVariant, { bg: string; fg: string; border?: string }> = {
-  primary: { bg: Palette.forest, fg: Palette.white },
-  lime: { bg: Palette.lime, fg: Palette.forestDeep },
-  outline: { bg: Palette.surface, fg: Palette.ink, border: Palette.line },
-  ghostDark: { bg: 'rgba(255,255,255,0.12)', fg: Palette.white, border: 'rgba(255,255,255,0.22)' },
+const VARIANTS: Record<ButtonVariant, { bg: string; fg: string }> = {
+  /** black pill — the main action of a screen */
+  primary: { bg: Palette.ink, fg: Palette.white },
+  /** lime pill — scan actions */
+  accent: { bg: Palette.lime, fg: Palette.ink },
+  secondary: { bg: Palette.surfaceMuted, fg: Palette.ink },
+  ghost: { bg: 'transparent', fg: Palette.ink },
   danger: { bg: Palette.dangerSoft, fg: Palette.danger },
+  /** white pill on coloured cards */
+  light: { bg: Palette.surface, fg: Palette.ink },
 };
 
 export function Button({
@@ -49,13 +53,12 @@ export function Button({
         styles.base,
         size === 'lg' && styles.lg,
         { backgroundColor: v.bg },
-        v.border ? { borderWidth: 1, borderColor: v.border } : null,
         disabled && styles.disabled,
         style,
       ]}
     >
-      {icon ? <Ionicons name={icon} size={size === 'lg' ? 19 : 17} color={v.fg} /> : null}
-      <AppText style={[styles.text, size === 'lg' && styles.textLg]} color={v.fg} numberOfLines={1}>
+      {icon ? <Ionicons name={icon} size={18} color={v.fg} /> : null}
+      <AppText style={styles.text} color={v.fg} numberOfLines={1}>
         {label}
       </AppText>
     </PressableScale>
@@ -68,22 +71,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    minHeight: 46,
-    paddingHorizontal: 18,
+    minHeight: 48,
+    paddingHorizontal: 20,
     borderRadius: Radius.pill,
   },
   lg: {
-    minHeight: 54,
-    paddingHorizontal: 22,
+    minHeight: 56,
+    paddingHorizontal: 24,
   },
   disabled: {
-    opacity: 0.5,
+    opacity: 0.45,
   },
   text: {
-    fontFamily: Font.bold,
-    fontSize: 14.5,
-  },
-  textLg: {
-    fontSize: 15.5,
+    fontFamily: Font.semibold,
+    fontSize: 15,
   },
 });

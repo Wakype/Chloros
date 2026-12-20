@@ -1,29 +1,19 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { ReactNode, useCallback, useEffect, useState } from 'react';
-import {
-  Alert,
-  Linking,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Switch,
-  View,
-} from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import { Alert, Linking, Platform, ScrollView, StyleSheet, Switch } from 'react-native';
+import Animated, { Easing, FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   AppText,
-  Card,
   LeafMark,
-  PressableScale,
-  ScreenHeader,
-  StatusPill,
+  ListGroup,
+  ListRow,
+  PageHeader,
+  StatusLabel,
 } from '@/components/ui';
-import type { IoniconName } from '@/components/ui/Chip';
-import { Palette, Radius, Space } from '@/constants/theme';
-import { checkApiHealth } from '@/services/api';
+import { Palette, Space } from '@/constants/theme';
+import { checkApiHealth, getChlorosBaseUrl } from '@/services/api';
 import {
   clearScanHistory,
   getScanHistory,
@@ -40,28 +30,24 @@ import {
 import type { StatusTone } from '@/utils/uiStatus';
 
 type HealthState = 'checking' | 'ok' | 'down';
-type RowTone = 'green' | 'lime' | 'danger';
 
-const SECTION_COUNT = 5;
-const SECTION_ENTER = Array.from({ length: SECTION_COUNT }, (_, i) =>
-  FadeInDown.duration(300).delay(i * 50)
+const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
+const ENTER = [0, 1, 2, 3, 4, 5].map((i) =>
+  FadeInDown.duration(320).delay(i * 60).easing(EASE_OUT)
 );
 
-const TILE_SIZE = 40;
-const ROW_PAD_H = Space.lg;
-const SEPARATOR_INSET = ROW_PAD_H + TILE_SIZE + Space.md;
-
-const TILE_COLORS: Record<RowTone, { bg: string; fg: string }> = {
-  green: { bg: Palette.greenSoft, fg: Palette.green },
-  lime: { bg: Palette.limeSoft, fg: Palette.green },
-  danger: { bg: Palette.dangerSoft, fg: Palette.danger },
-};
+/** Rows have a 40px icon circle + 16px padding + 12px gap. */
+const DIVIDER_INSET = 68;
 
 const HEALTH_META: Record<HealthState, { tone: StatusTone; label: string }> = {
-  ok: { tone: 'healthy', label: 'API Chloros Aktif' },
-  checking: { tone: 'warning', label: 'Memeriksa API...' },
-  down: { tone: 'danger', label: 'API Tidak Terjangkau' },
+  ok: { tone: 'healthy', label: 'Aktif' },
+  checking: { tone: 'warning', label: 'Memeriksa…' },
+  down: { tone: 'danger', label: 'Tidak terjangkau' },
 };
+
+const API_HOST = getChlorosBaseUrl()
+  .replace(/^[a-z]+:\/\//i, '')
+  .replace(/\/.*$/, '');
 
 function showInfo(title: string, message: string): void {
   if (Platform.OS === 'web' && typeof window !== 'undefined') {
@@ -71,147 +57,44 @@ function showInfo(title: string, message: string): void {
   Alert.alert(title, message);
 }
 
-/* ------------------------------------------------------------------ */
-/* Presentational helpers                                              */
-/* ------------------------------------------------------------------ */
-
-function IconTile({ icon, tone }: Readonly<{ icon: IoniconName; tone: RowTone }>) {
-  const c = TILE_COLORS[tone];
-  return (
-    <View style={[styles.tile, { backgroundColor: c.bg }]}>
-      <Ionicons name={icon} size={20} color={c.fg} />
-    </View>
-  );
-}
-
-function RowText({
+function Section({
   title,
-  caption,
-  destructive,
-  below,
-}: Readonly<{ title: string; caption?: string; destructive?: boolean; below?: ReactNode }>) {
+  index,
+  children,
+}: Readonly<{ title: string; index: number; children: ReactNode }>) {
   return (
-    <View style={styles.rowText}>
+    <Animated.View entering={ENTER[index]}>
       <AppText
-        variant="bodyStrong"
-        color={destructive ? Palette.danger : undefined}
-        numberOfLines={2}
+        variant="label"
+        accessibilityRole="header"
+        // PageHeader already ends with generous bottom padding
+        style={[styles.sectionTitle, index === 1 && styles.firstSectionTitle]}
       >
         {title}
       </AppText>
-      {caption ? (
-        <AppText variant="caption" style={styles.rowCaption}>
-          {caption}
-        </AppText>
-      ) : null}
-      {below ? <View style={styles.rowBelow}>{below}</View> : null}
-    </View>
-  );
-}
-
-function Separator() {
-  return <View style={styles.separator} />;
-}
-
-interface SwitchRowProps {
-  icon: IoniconName;
-  tone?: RowTone;
-  title: string;
-  caption?: string;
-  value: boolean;
-  onValueChange: (value: boolean) => void;
-}
-
-function SwitchRow({
-  icon,
-  tone = 'green',
-  title,
-  caption,
-  value,
-  onValueChange,
-}: Readonly<SwitchRowProps>) {
-  return (
-    <View style={styles.row}>
-      <IconTile icon={icon} tone={tone} />
-      <RowText title={title} caption={caption} />
-      <Switch
-        value={value}
-        onValueChange={onValueChange}
-        trackColor={{ false: Palette.line, true: Palette.green }}
-        thumbColor={Palette.white}
-        // react-native-web colours the "on" thumb separately
-        {...({ activeThumbColor: Palette.white } as object)}
-        ios_backgroundColor={Palette.line}
-        accessibilityLabel={title}
-      />
-    </View>
-  );
-}
-
-interface ActionRowProps {
-  icon: IoniconName;
-  tone?: RowTone;
-  title: string;
-  caption?: string;
-  destructive?: boolean;
-  trailing?: ReactNode;
-  below?: ReactNode;
-  accessibilityLabel?: string;
-  accessibilityHint?: string;
-  onPress: () => void;
-}
-
-function ActionRow({
-  icon,
-  tone = 'green',
-  title,
-  caption,
-  destructive,
-  trailing,
-  below,
-  accessibilityLabel,
-  accessibilityHint,
-  onPress,
-}: Readonly<ActionRowProps>) {
-  return (
-    <PressableScale
-      scaleTo={0.985}
-      hitSlop={0}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? title}
-      accessibilityHint={accessibilityHint}
-      style={styles.row}
-    >
-      <IconTile icon={icon} tone={destructive ? 'danger' : tone} />
-      <RowText title={title} caption={caption} destructive={destructive} below={below} />
-      {trailing ?? (
-        <Ionicons name="chevron-forward" size={18} color={Palette.muted} />
-      )}
-    </PressableScale>
-  );
-}
-
-function Section({
-  label,
-  index,
-  children,
-}: Readonly<{ label: string; index: number; children: ReactNode }>) {
-  return (
-    <Animated.View entering={SECTION_ENTER[index]} style={styles.section}>
-      <AppText variant="label" style={styles.sectionLabel} accessibilityRole="header">
-        {label}
-      </AppText>
-      <Card padded={false} style={styles.groupCard}>
-        {children}
-      </Card>
+      <ListGroup dividerInset={DIVIDER_INSET}>{children}</ListGroup>
     </Animated.View>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Screen                                                              */
-/* ------------------------------------------------------------------ */
+function SettingSwitch({
+  value,
+  onValueChange,
+  label,
+}: Readonly<{ value: boolean; onValueChange: (value: boolean) => void; label: string }>) {
+  return (
+    <Switch
+      value={value}
+      onValueChange={onValueChange}
+      trackColor={{ false: Palette.line, true: Palette.ink }}
+      thumbColor={Palette.white}
+      ios_backgroundColor={Palette.line}
+      // react-native-web colours the "on" thumb separately
+      {...({ activeThumbColor: Palette.white } as object)}
+      accessibilityLabel={label}
+    />
+  );
+}
 
 export function SettingsScreen() {
   const [settings, setSettings] = useState<AppSettings>(() => getAppSettings());
@@ -325,114 +208,91 @@ export function SettingsScreen() {
   const health = HEALTH_META[healthState];
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
-      <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
-        <ScreenHeader
-          onBack={() => router.back()}
-          eyebrow="Preferensi"
-          title="Pengaturan"
-        />
+    <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <Animated.View entering={ENTER[0]}>
+          <PageHeader onBack={() => router.back()} title="Pengaturan" subtitle="Aplikasi & data" />
+        </Animated.View>
 
-        <Section label="Status Layanan" index={0}>
-          <ActionRow
+        <Section title="Layanan" index={1}>
+          <ListRow
             icon="pulse-outline"
-            title="Server Analisis"
-            caption="Chloros Orchestrator API"
-            accessibilityLabel={`Status server analisis: ${health.label}`}
-            accessibilityHint="Periksa ulang status API Chloros"
+            title="Server analisis"
+            subtitle={API_HOST}
+            accessibilityLabel={`Server analisis: ${health.label}. Ketuk untuk memeriksa ulang`}
             onPress={() => void refreshHealth()}
-            below={<StatusPill tone={health.tone} label={health.label} />}
+            trailing={<StatusLabel tone={health.tone} label={health.label} />}
+          />
+        </Section>
+
+        <Section title="Pemindaian" index={2}>
+          <ListRow
+            icon="bookmark-outline"
+            title="Simpan riwayat otomatis"
+            subtitle="Simpan hasil scan di perangkat ini"
             trailing={
-              <View style={styles.refreshButton}>
-                <Ionicons name="refresh" size={18} color={Palette.green} />
-              </View>
+              <SettingSwitch
+                value={settings.autoSaveHistory}
+                onValueChange={handleToggleAutoSave}
+                label="Simpan riwayat otomatis"
+              />
+            }
+          />
+          <ListRow
+            icon="camera-outline"
+            title="Optimasi kualitas citra"
+            subtitle="Kompres ke 1024px (JPEG) sebelum diunggah"
+            trailing={
+              <SettingSwitch
+                value={settings.optimizeImageQuality}
+                onValueChange={handleToggleOptimizeQuality}
+                label="Optimasi kualitas citra"
+              />
             }
           />
         </Section>
 
-        <Section label="Pemindaian & Analisis" index={1}>
-          <SwitchRow
-            icon="bookmark-outline"
-            title="Simpan Riwayat Otomatis"
-            caption="Simpan hasil scan ke penyimpanan lokal perangkat"
-            value={settings.autoSaveHistory}
-            onValueChange={handleToggleAutoSave}
-          />
-          <Separator />
-          <SwitchRow
-            icon="camera-outline"
-            tone="lime"
-            title="Optimasi Kualitas Citra"
-            caption="Kompres ke lebar 1024px (JPEG) sebelum diunggah"
-            value={settings.optimizeImageQuality}
-            onValueChange={handleToggleOptimizeQuality}
-          />
-        </Section>
-
-        <Section label="Data & Penyimpanan" index={2}>
-          <ActionRow
+        <Section title="Data" index={3}>
+          <ListRow
             icon="trash-outline"
             destructive
-            title="Hapus Semua Riwayat"
-            caption={`${historyCount} riwayat tersimpan lokal di perangkat`}
+            title="Hapus semua riwayat"
+            subtitle={`${historyCount} riwayat tersimpan`}
             onPress={handleClearHistory}
           />
-          <Separator />
-          <ActionRow
+          <ListRow
             icon="sparkles-outline"
-            tone="lime"
-            title="Bersihkan Cache Gambar"
-            caption="Hapus file sementara kamera tanpa menghapus riwayat"
+            title="Bersihkan cache gambar"
+            subtitle="Hapus file sementara kamera"
             onPress={handleClearCache}
           />
         </Section>
 
-        <Section label="Bantuan & Informasi" index={3}>
-          <ActionRow
+        <Section title="Bantuan" index={4}>
+          <ListRow
             icon="mail-outline"
-            title="Hubungi Tim Bantuan"
-            caption="Kirim masukan atau laporkan diagnosis keliru"
+            title="Hubungi tim bantuan"
+            subtitle="Kirim masukan atau laporkan diagnosis keliru"
             onPress={() => void handleSendFeedback()}
           />
-          <Separator />
-          <ActionRow
+          <ListRow
             icon="help-circle-outline"
-            tone="lime"
-            title="Panduan Foto Terbaik"
-            caption="Tips meningkatkan akurasi deteksi AI"
+            title="Panduan foto terbaik"
+            subtitle="Tips meningkatkan akurasi deteksi"
             onPress={handleShowPhotoGuide}
           />
-          <Separator />
-          <ActionRow
+          <ListRow
             icon="information-circle-outline"
-            title="Tentang Aplikasi"
-            caption="Alur klasifikasi Chloros & privasi lokal"
+            title="Tentang aplikasi"
+            subtitle="Cara kerja & privasi data"
             onPress={handleShowAbout}
           />
         </Section>
 
-        <Animated.View entering={SECTION_ENTER[4]}>
-          <Card tone="forest" style={styles.appCard}>
-            <View style={styles.appCardTop}>
-              <View style={styles.leafHalo}>
-                <LeafMark size={40} color={Palette.lime} veinColor={Palette.forest} />
-              </View>
-              <View style={styles.appCardText}>
-                <AppText variant="heading" color={Palette.white}>
-                  DaunSehat
-                </AppText>
-                <AppText variant="caption" color="rgba(255,255,255,0.6)">
-                  Versi 1.0.0 • Riwayat tersimpan lokal
-                </AppText>
-              </View>
-            </View>
-            <AppText variant="body" color="rgba(255,255,255,0.82)" style={styles.appCardBody}>
-              Dibuat untuk membantu petani menjaga tanaman tetap sehat.
-            </AppText>
-          </Card>
+        <Animated.View entering={ENTER[5]} style={styles.footer}>
+          <LeafMark size={28} />
+          <AppText variant="caption">DaunSehat · versi 1.0.0</AppText>
+          <AppText variant="caption">Riwayat tersimpan lokal di perangkat</AppText>
         </Animated.View>
       </ScrollView>
     </SafeAreaView>
@@ -440,87 +300,25 @@ export function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
+  safe: {
     flex: 1,
     backgroundColor: Palette.bg,
   },
-  scrollContent: {
-    padding: Space.xl,
-    paddingBottom: 40,
+  content: {
+    paddingHorizontal: Space.screen,
+    paddingBottom: 48,
   },
-  section: {
-    marginBottom: Space.xl + 2,
+  sectionTitle: {
+    marginTop: Space.xl,
+    marginBottom: Space.sm,
+    marginLeft: 4,
   },
-  sectionLabel: {
-    marginBottom: Space.sm + 2,
-    marginLeft: Space.xs,
+  firstSectionTitle: {
+    marginTop: 0,
   },
-  groupCard: {
-    overflow: 'hidden',
-  },
-  row: {
-    flexDirection: 'row',
+  footer: {
+    marginTop: Space.xxl,
     alignItems: 'center',
-    gap: Space.md,
-    minHeight: 68,
-    paddingHorizontal: ROW_PAD_H,
-    paddingVertical: Space.md + 2,
-    backgroundColor: Palette.surface,
-  },
-  tile: {
-    width: TILE_SIZE,
-    height: TILE_SIZE,
-    borderRadius: Radius.sm + 2,
-    borderCurve: 'continuous',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  rowText: {
-    flex: 1,
-  },
-  rowCaption: {
-    marginTop: 2,
-    fontVariant: ['tabular-nums'],
-  },
-  separator: {
-    height: StyleSheet.hairlineWidth,
-    backgroundColor: Palette.line,
-    marginLeft: SEPARATOR_INSET,
-  },
-  rowBelow: {
-    marginTop: Space.sm,
-  },
-  refreshButton: {
-    width: 36,
-    height: 36,
-    borderRadius: Radius.pill,
-    backgroundColor: Palette.greenSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  appCard: {
-    padding: Space.xl,
-    marginTop: Space.xs,
-  },
-  appCardTop: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Space.md + 2,
-  },
-  leafHalo: {
-    width: 56,
-    height: 56,
-    borderRadius: Radius.md,
-    borderCurve: 'continuous',
-    backgroundColor: 'rgba(255,255,255,0.08)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  appCardText: {
-    flex: 1,
-    gap: 2,
-  },
-  appCardBody: {
-    marginTop: Space.md + 2,
+    gap: 6,
   },
 });

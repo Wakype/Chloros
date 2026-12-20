@@ -1,12 +1,12 @@
-import { Ionicons } from '@expo/vector-icons';
 import { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Palette, Radius, Space } from '@/constants/theme';
+import { Space } from '@/constants/theme';
 
 import { AppText } from './AppText';
 import { Card } from './Card';
 import type { IoniconName } from './Chip';
+import { IconCircle } from './IconCircle';
 
 export interface EmptyStateProps {
   icon: IoniconName;
@@ -18,12 +18,8 @@ export interface EmptyStateProps {
 export function EmptyState({ icon, title, body, actions }: Readonly<EmptyStateProps>) {
   return (
     <Card style={styles.card}>
-      <View style={styles.iconOuter}>
-        <View style={styles.iconInner}>
-          <Ionicons name={icon} size={26} color={Palette.green} />
-        </View>
-      </View>
-      <AppText variant="heading" style={styles.center}>
+      <IconCircle icon={icon} size={56} />
+      <AppText variant="heading" style={[styles.center, styles.title]}>
         {title}
       </AppText>
       <AppText variant="body" style={[styles.center, styles.body]}>
@@ -37,32 +33,18 @@ export function EmptyState({ icon, title, body, actions }: Readonly<EmptyStatePr
 const styles = StyleSheet.create({
   card: {
     alignItems: 'center',
-    paddingVertical: Space.xxl,
+    paddingVertical: Space.xxl + 4,
     paddingHorizontal: Space.xl,
-  },
-  iconOuter: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
-    backgroundColor: Palette.limeSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: Space.lg,
-  },
-  iconInner: {
-    width: 52,
-    height: 52,
-    borderRadius: Radius.md,
-    backgroundColor: Palette.greenSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   center: {
     textAlign: 'center',
   },
+  title: {
+    marginTop: Space.lg,
+  },
   body: {
-    marginTop: 6,
-    maxWidth: 290,
+    marginTop: 4,
+    maxWidth: 280,
   },
   actions: {
     marginTop: Space.xl,

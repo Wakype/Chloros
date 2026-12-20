@@ -162,7 +162,7 @@ export function AnimatedSplash({ onFinish, onReady }: Readonly<AnimatedSplashPro
           <Ripple t={t} delay={360} />
 
           <Animated.View style={leafStyle}>
-            <LeafMark size={SPLASH_LEAF_SIZE} color={Palette.lime} veinColor={Palette.forest} />
+            <LeafMark size={SPLASH_LEAF_SIZE} color={Palette.lime} veinColor={Palette.night} />
             <Animated.View style={[styles.scan, scanStyle]} pointerEvents="none">
               <LinearGradient
                 colors={['rgba(184,224,74,0)', 'rgba(184,224,74,0.28)']}
@@ -195,7 +195,7 @@ export function AnimatedSplash({ onFinish, onReady }: Readonly<AnimatedSplashPro
 
 const styles = StyleSheet.create({
   root: {
-    backgroundColor: Palette.forest,
+    backgroundColor: Palette.night,
     zIndex: 100,
     overflow: 'hidden',
   },
@@ -251,9 +251,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   letter: {
-    fontFamily: Font.extrabold,
+    fontFamily: Font.semibold,
     fontSize: 34,
-    letterSpacing: -0.6,
+    letterSpacing: -1.2,
     color: Palette.white,
   },
   letterAccent: {

@@ -5,23 +5,27 @@ import { Font, Palette, Space } from '@/constants/theme';
 
 import { AppText } from './AppText';
 
-export interface SectionTitleProps {
+export interface SectionHeaderProps {
   title: string;
+  /** Muted text on the right (e.g. "5 artikel") */
+  meta?: string;
   actionLabel?: string;
   onAction?: () => void;
 }
 
-export function SectionTitle({ title, actionLabel, onAction }: Readonly<SectionTitleProps>) {
+export function SectionHeader({ title, meta, actionLabel, onAction }: Readonly<SectionHeaderProps>) {
   return (
     <View style={styles.row}>
       <AppText variant="heading" accessibilityRole="header" style={styles.title}>
         {title}
       </AppText>
       {actionLabel && onAction ? (
-        <Pressable onPress={onAction} hitSlop={10} style={styles.action} accessibilityRole="button">
+        <Pressable onPress={onAction} hitSlop={12} style={styles.action} accessibilityRole="button">
           <AppText style={styles.actionText}>{actionLabel}</AppText>
-          <Ionicons name="arrow-forward" size={14} color={Palette.green} />
+          <Ionicons name="arrow-forward" size={14} color={Palette.ink} />
         </Pressable>
+      ) : meta ? (
+        <AppText variant="caption">{meta}</AppText>
       ) : null}
     </View>
   );
@@ -33,9 +37,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: Space.md,
+    marginTop: Space.xxl,
   },
   title: {
-    fontSize: 18,
+    fontSize: 17,
   },
   action: {
     flexDirection: 'row',
@@ -43,8 +48,8 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   actionText: {
-    fontFamily: Font.bold,
-    fontSize: 13,
-    color: Palette.green,
+    fontFamily: Font.medium,
+    fontSize: 13.5,
+    color: Palette.ink,
   },
 });
