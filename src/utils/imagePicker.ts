@@ -1,5 +1,6 @@
 /**
- * Shared camera & gallery picker helpers respecting `optimizeImageQuality` setting.
+ * Gallery picker + image preparation helpers respecting `optimizeImageQuality` setting.
+ * The camera itself is the in-app screen at src/app/camera.tsx.
  */
 
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
@@ -69,39 +70,14 @@ async function optimizeLeafImage(rawUri: string): Promise<string> {
   }
 }
 
-export async function captureLeafFromCamera(): Promise<PickedLeafImage | null> {
-  try {
-    const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permission.granted) {
-      showMessage(
-        'Izin Kamera Diperlukan',
-        'Mohon izinkan akses kamera agar DaunSehat dapat memotret daun tanaman untuk dianalisis.'
-      );
-      return null;
-    }
-
-    const result = await ImagePicker.launchCameraAsync({
-      mediaTypes: ['images'],
-      allowsEditing: true,
-      aspect: [4, 3],
-      quality: 0.85,
-    });
-
-    if (result.canceled || !result.assets || result.assets.length === 0) {
-      return null;
-    }
-
-    const originalUri = result.assets[0].uri;
-    const finalUri = await optimizeLeafImage(originalUri);
-    setActiveScanImageUri(finalUri, originalUri);
-    return { finalUri, originalUri };
-  } catch {
-    showMessage(
-      'Gagal Membuka Kamera',
-      'Terjadi kendala saat mengakses kamera perangkat. Silakan coba lagi.'
-    );
-    return null;
-  }
+/**
+ * Optimises a freshly captured/picked photo (per settings) and registers it as
+ * the active scan image. Used by the in-app camera and the gallery picker.
+ */
+export async function prepareLeafImage(rawUri: string): Promise<PickedLeafImage> {
+  const finalUri = await optimizeLeafImage(rawUri);
+  setActiveScanImageUri(finalUri, rawUri);
+  return { finalUri, originalUri: rawUri };
 }
 
 export async function pickLeafFromGallery(): Promise<PickedLeafImage | null> {
@@ -126,10 +102,7 @@ export async function pickLeafFromGallery(): Promise<PickedLeafImage | null> {
       return null;
     }
 
-    const originalUri = result.assets[0].uri;
-    const finalUri = await optimizeLeafImage(originalUri);
-    setActiveScanImageUri(finalUri, originalUri);
-    return { finalUri, originalUri };
+    return await prepareLeafImage(result.assets[0].uri);
   } catch {
     showMessage(
       'Gagal Membuka Galeri',

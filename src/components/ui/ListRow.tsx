@@ -14,6 +14,8 @@ export interface ListRowProps {
   subtitle?: string;
   /** Leading icon in a grey circle */
   icon?: IoniconName;
+  /** Leading emoji in a grey circle (e.g. a plant) */
+  emoji?: string;
   iconTone?: 'default' | 'danger' | 'lime';
   /** Custom leading node (thumbnail etc.) — overrides `icon` */
   leading?: ReactNode;
@@ -32,6 +34,7 @@ export function ListRow({
   title,
   subtitle,
   icon,
+  emoji,
   iconTone,
   leading,
   trailing,
@@ -43,7 +46,8 @@ export function ListRow({
 }: Readonly<ListRowProps>) {
   const content = (
     <View style={styles.row}>
-      {leading ?? (icon ? <IconCircle icon={icon} tone={destructive ? 'danger' : iconTone} /> : null)}
+      {leading ??
+        (icon || emoji ? <IconCircle icon={icon} emoji={emoji} tone={destructive ? 'danger' : iconTone} /> : null)}
       <View style={styles.text}>
         <AppText variant="bodyStrong" color={destructive ? Palette.danger : undefined} numberOfLines={titleLines}>
           {title}

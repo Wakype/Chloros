@@ -5,19 +5,30 @@
 import { router } from 'expo-router';
 
 import { HistoryItem, historyItemToAnalysisResult } from './historyStore';
-import { captureLeafFromCamera, pickLeafFromGallery } from './imagePicker';
+import { PickedLeafImage, pickLeafFromGallery } from './imagePicker';
 import { setActiveScanImageUri } from './imageUri';
 
+/** Camera opens the in-app camera screen (which also offers the gallery). */
 export async function startScan(source: 'camera' | 'gallery'): Promise<void> {
-  const picked = source === 'camera' ? await captureLeafFromCamera() : await pickLeafFromGallery();
-  if (!picked) return;
-  router.push({
-    pathname: '/scanning',
+  if (source === 'camera') {
+    router.push('/camera');
+    return;
+  }
+  const picked = await pickLeafFromGallery();
+  if (picked) goToScanning(picked);
+}
+
+/** Navigate to the analysis screen for a prepared image. */
+export function goToScanning(picked: PickedLeafImage, mode: 'push' | 'replace' = 'push'): void {
+  const target = {
+    pathname: '/scanning' as const,
     params: {
       imageUri: encodeURIComponent(picked.finalUri),
       originalUri: encodeURIComponent(picked.originalUri),
     },
-  });
+  };
+  if (mode === 'replace') router.replace(target);
+  else router.push(target);
 }
 
 export function openHistoryItem(item: HistoryItem): void {

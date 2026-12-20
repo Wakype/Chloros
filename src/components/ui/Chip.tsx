@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
 import { Font, Palette, Radius } from '@/constants/theme';
 
@@ -12,13 +12,15 @@ export interface ChipProps {
   label: string;
   active?: boolean;
   icon?: IoniconName;
+  /** A real-world glyph (e.g. 🌽) shown before the label */
+  emoji?: string;
   /** Optional count shown after the label */
   count?: number;
   onPress?: () => void;
 }
 
 /** Filter chip: white when idle, black when active. No borders. */
-export function Chip({ label, active = false, icon, count, onPress }: Readonly<ChipProps>) {
+export function Chip({ label, active = false, icon, emoji, count, onPress }: Readonly<ChipProps>) {
   const fg = active ? Palette.white : Palette.ink;
   return (
     <PressableScale
@@ -27,7 +29,13 @@ export function Chip({ label, active = false, icon, count, onPress }: Readonly<C
       accessibilityState={{ selected: active }}
       style={[styles.chip, { backgroundColor: active ? Palette.ink : Palette.surface }]}
     >
-      {icon ? <Ionicons name={icon} size={15} color={fg} /> : null}
+      {emoji ? (
+        <Text style={styles.emoji} allowFontScaling={false}>
+          {emoji}
+        </Text>
+      ) : icon ? (
+        <Ionicons name={icon} size={15} color={fg} />
+      ) : null}
       <AppText style={styles.text} color={fg}>
         {label}
       </AppText>
@@ -48,6 +56,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     height: 40,
     borderRadius: Radius.pill,
+  },
+  emoji: {
+    fontSize: 15,
+    lineHeight: 19,
   },
   text: {
     fontFamily: Font.medium,

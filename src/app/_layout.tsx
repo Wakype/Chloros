@@ -55,6 +55,10 @@ export default function RootLayout() {
           name="scanning"
           options={{ title: 'Memindai', gestureEnabled: false, animation: 'fade' }}
         />
+        <Stack.Screen
+          name="camera"
+          options={{ title: 'Kamera', animation: 'fade', contentStyle: { backgroundColor: Palette.night } }}
+        />
         <Stack.Screen name="result" options={{ title: 'Hasil Analisis' }} />
         <Stack.Screen name="settings" options={{ title: 'Pengaturan' }} />
       </Stack>

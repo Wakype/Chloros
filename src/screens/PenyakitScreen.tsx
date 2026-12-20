@@ -11,12 +11,12 @@ import {
   Chip,
   EmptyState,
   IconButton,
+  IconCircle,
   ListGroup,
   ListRow,
   PageHeader,
   SectionHeader,
 } from "@/components/ui";
-import type { IoniconName } from "@/components/ui";
 import { Font, Palette, Radius, Space, TabBarClearance } from "@/constants/theme";
 
 export interface DiseaseArticle {
@@ -174,13 +174,13 @@ const ARTICLES_DATA: DiseaseArticle[] = [
 
 const CATEGORIES = ["Semua", "Padi", "Jagung", "Cabai", "Sayuran"];
 
-/** One outline glyph per category, shared by the filter chips and the article rows. */
-const CATEGORY_ICONS: Record<string, IoniconName> = {
-  Semua: "apps-outline",
-  Padi: "leaf-outline",
-  Jagung: "sunny-outline",
-  Cabai: "flame-outline",
-  Sayuran: "nutrition-outline",
+/** Real plant glyph per category, shared by the filter chips, rows and detail. */
+const CATEGORY_EMOJI: Record<string, string> = {
+  Semua: "🌿",
+  Padi: "🌾",
+  Jagung: "🌽",
+  Cabai: "🌶️",
+  Sayuran: "🥬",
 };
 
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
@@ -261,7 +261,7 @@ export function PenyakitScreen() {
               <Chip
                 key={cat}
                 label={cat}
-                icon={CATEGORY_ICONS[cat]}
+                emoji={CATEGORY_EMOJI[cat]}
                 active={selectedCategory === cat}
                 onPress={() => setSelectedCategory(cat)}
               />
@@ -274,7 +274,7 @@ export function PenyakitScreen() {
           <Animated.View entering={ENTER[3]}>
             <Card style={styles.featured}>
               <AppText variant="label">
-                Pilihan · {featuredArticle.category} ·{" "}
+                {CATEGORY_EMOJI[featuredArticle.category]} Pilihan · {featuredArticle.category} ·{" "}
                 {featuredArticle.readTime}
               </AppText>
               <AppText
@@ -323,7 +323,7 @@ export function PenyakitScreen() {
               {filteredArticles.map((article) => (
                 <ListRow
                   key={article.id}
-                  icon={CATEGORY_ICONS[article.category]}
+                  emoji={CATEGORY_EMOJI[article.category]}
                   title={article.title}
                   titleLines={2}
                   subtitle={`${article.category} · ${article.readTime}`}
@@ -401,6 +401,9 @@ function ArticleDetail({
           subtitle={article.category}
         />
 
+        <View style={styles.detailEmoji}>
+          <IconCircle emoji={CATEGORY_EMOJI[article.category]} size={64} tone="onSurfaceMuted" />
+        </View>
         <AppText variant="title">{article.title}</AppText>
         <AppText variant="caption" style={styles.byline}>
           Ditulis oleh {article.author} · {article.date}
@@ -526,5 +529,8 @@ const styles = StyleSheet.create({
     backgroundColor: Palette.lime,
     alignItems: "center",
     justifyContent: "center",
+  },
+  detailEmoji: {
+    marginBottom: Space.lg,
   },
 });

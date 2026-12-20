@@ -25,7 +25,6 @@ import {
 import { Font, Palette, Radius, Space } from '@/constants/theme';
 import { ResultScreenProps } from '@/navigation/types';
 import { AnalysisResult } from '@/services/api';
-import { captureLeafFromCamera } from '@/utils/imagePicker';
 import {
   getActiveOriginalImageUri,
   getActiveScanImageUri,
@@ -371,23 +370,15 @@ export function ResultScreen({
     }
   };
 
-  const handleScanAgainCamera = async () => {
-    const picked = await captureLeafFromCamera();
-    if (!picked) return;
-
-    router.replace({
-      pathname: '/scanning',
-      params: {
-        imageUri: encodeURIComponent(picked.finalUri),
-        originalUri: encodeURIComponent(picked.originalUri),
-      },
-    });
+  // Opens the in-app camera (which also offers the gallery).
+  const handleScanAgainCamera = () => {
+    router.replace('/camera');
   };
 
   const handleRetryAnalysis = () => {
     const targetUri = primaryUri || backupUri;
     if (!targetUri) {
-      void handleScanAgainCamera();
+      handleScanAgainCamera();
       return;
     }
 
