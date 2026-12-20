@@ -1,56 +1,117 @@
-# Welcome to your Expo app 👋
+<p align="center">
+  <img src="assets/images/icon.png" width="96" alt="Logo DaunSehat" />
+</p>
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+<h1 align="center">DaunSehat</h1>
 
-## Get started
+<p align="center">
+  Aplikasi mobile untuk mendeteksi penyakit daun tanaman dari foto,<br/>
+  lengkap dengan penjelasan gejala, penyebab, dan penanganan dari <i>Knowledge Graph</i>.
+</p>
 
-1. Install dependencies
+<p align="center">
+  <img alt="Expo SDK 58" src="https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo" />
+  <img alt="React Native 0.88" src="https://img.shields.io/badge/React%20Native-0.88-61DAFB?logo=react&logoColor=black" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white" />
+  <img alt="Lisensi MIT" src="https://img.shields.io/badge/Lisensi-MIT-B8E04A" />
+</p>
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## Fitur
 
-   ```bash
-   npx expo start
-   ```
+- **Scan daun:** ambil foto dengan kamera atau pilih dari galeri. Gambar dioptimasi lalu dikirim ke **Chloros API** untuk diklasifikasi.
+- **Hasil analisis:** status (sehat, terdeteksi penyakit, atau kurang yakin), tingkat keyakinan, distribusi probabilitas tiap kelas, serta deskripsi, gejala, penyebab, penanganan, dan pencegahan dari Knowledge Graph.
+- **Histori lokal:** setiap hasil tersimpan di perangkat (tanpa akun), bisa difilter per status dan dikelompokkan per hari.
+- **Katalog penyakit:** artikel panduan penyakit tanaman dengan pencarian dan filter kategori.
+- **Pengaturan:** status server analisis, simpan otomatis, optimasi kualitas gambar, dan pembersihan data.
+- **Desain "Terang & Organik":** splash screen beranimasi, mendukung *Reduce Motion*, dengan teks seluruhnya berbahasa Indonesia.
 
-In the output, you'll find options to open the app in a
+## Teknologi
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+| Bagian | Yang dipakai |
+| --- | --- |
+| Framework | [Expo](https://expo.dev) SDK 58, React Native 0.88, React 19 |
+| Navigasi | [Expo Router](https://docs.expo.dev/router/introduction/) (rute berbasis file di `src/app/`) |
+| Animasi | React Native Reanimated 4 |
+| Penyimpanan | `expo-sqlite` (localStorage) dan `expo-file-system` untuk gambar |
+| Kamera & gambar | `expo-image-picker`, `expo-image-manipulator`, `expo-image` |
+| Font | Plus Jakarta Sans (`@expo-google-fonts/plus-jakarta-sans`) |
+| Tes | `node:test` lewat `tsx` |
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Memulai
 
-## Get a fresh project
-
-When you're ready, run:
+Prasyarat: Node.js versi LTS, [pnpm](https://pnpm.io), dan aplikasi **Expo Go** atau development build di HP.
 
 ```bash
-npm run reset-project
+pnpm install
+pnpm start          # jalankan dev server, lalu scan QR code
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Perintah lain:
 
-### Other setup steps
+```bash
+pnpm android        # buka di emulator / perangkat Android
+pnpm ios            # buka di simulator iOS (macOS)
+pnpm web            # buka versi web
+pnpm test           # jalankan unit test
+pnpm lint           # lint
+pnpm exec tsc --noEmit   # typecheck
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+> Ikon aplikasi dan splash screen bawaan baru terlihat di development build atau build rilis, tidak di Expo Go.
 
-## Learn more
+### Konfigurasi API
 
-To learn more about developing your project with Expo, look at the following resources:
+Secara bawaan aplikasi memakai server Chloros publik. Untuk server lain, buat file `.env.local`:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+EXPO_PUBLIC_API_URL=https://server-anda.example.com
+```
 
-## Join the community
+Endpoint yang dipakai: `POST /api/predict` (field `leaf_img`) dan `GET /api/health`.
 
-Join our community of developers creating universal apps.
+> Versi web membutuhkan server yang mengizinkan CORS dari origin aplikasi. Aplikasi Android/iOS tidak terkena batasan ini.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Struktur Proyek
+
+```text
+src/
+├── app/            # rute Expo Router (_layout, index, scanning, result, settings)
+├── screens/        # layar: Home, Penyakit, Histori, Scanning, Result, Settings
+├── components/
+│   ├── ui/         # komponen desain: AppText, Button, Card, Chip, StatusPill, ConfidenceRing, LeafMark, …
+│   ├── AnimatedSplash.tsx
+│   └── FloatingTabBar.tsx
+├── constants/      # token desain (palette.ts, theme.ts)
+├── services/       # klien Chloros API
+└── utils/          # histori, pengaturan, Knowledge Graph, pemilih gambar
+tests/              # unit test
+scripts/            # generate-brand-assets.py (ikon & splash dari logo daun)
+docs/               # spesifikasi desain & rencana implementasi
+```
+
+## Desain
+
+Token warna, font, radius, dan bayangan ada di [`src/constants/theme.ts`](src/constants/theme.ts) dan [`src/constants/palette.ts`](src/constants/palette.ts). Warna utama: hijau hutan `#123D2A`, aksen lime `#B8E04A`, dan latar krem `#F7F5EE`.
+
+Logo daun dibuat dari geometri yang sama di kode ([`LeafMark`](src/components/ui/LeafMark.tsx)) dan di gambar. Untuk membuat ulang ikon dan splash:
+
+```bash
+python scripts/generate-brand-assets.py   # butuh Pillow
+```
+
+## Build
+
+Build dan rilis memakai [EAS](https://docs.expo.dev/eas/):
+
+```bash
+pnpm dlx eas-cli build --profile development --platform android
+pnpm dlx eas-cli build --platform all
+```
+
+Folder `android/` dan `ios/` dibuat otomatis (Continuous Native Generation). Jangan diedit manual; atur lewat `app.json`.
+
+## Lisensi
+
+Dirilis di bawah [Lisensi MIT](LICENSE).
