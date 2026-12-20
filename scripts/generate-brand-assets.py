@@ -1,5 +1,5 @@
 """
-Generate DaunSehat brand PNGs (app icon, splash, Android adaptive icon, favicon).
+Generate Chloros brand PNGs (app icon, splash, Android adaptive icon, favicon).
 
 The leaf geometry mirrors src/components/ui/LeafMark.tsx: a lens formed by
 the intersection of two circles of radius s centred on opposite corners of an

@@ -175,9 +175,9 @@ export function SettingsScreen() {
 
   const handleSendFeedback = async () => {
     const email = 'support@daunsehat.id';
-    const subject = encodeURIComponent('Masukan & Laporan Pengguna DaunSehat');
+    const subject = encodeURIComponent('Masukan & Laporan Pengguna Chloros');
     const body = encodeURIComponent(
-      'Halo Tim DaunSehat,\n\nSaya ingin menyampaikan masukan / kendala terkait aplikasi:\n\n'
+      'Halo Tim Chloros,\n\nSaya ingin menyampaikan masukan / kendala terkait aplikasi:\n\n'
     );
     const mailtoUrl = `mailto:${email}?subject=${subject}&body=${body}`;
 
@@ -201,7 +201,7 @@ export function SettingsScreen() {
 
   const handleShowAbout = () =>
     showInfo(
-      'Tentang DaunSehat',
+      'Tentang Chloros',
       'Aplikasi deteksi penyakit daun tanaman berbasis Chloros Orchestrator API. Citra diproses in-memory di server (tidak disimpan permanen) dan riwayat disimpan lokal di perangkat Anda.'
     );
 
@@ -291,7 +291,7 @@ export function SettingsScreen() {
 
         <Animated.View entering={ENTER[5]} style={styles.footer}>
           <LeafMark size={28} />
-          <AppText variant="caption">DaunSehat · versi 1.0.0</AppText>
+          <AppText variant="caption">Chloros · versi 1.0.0</AppText>
           <AppText variant="caption">Riwayat tersimpan lokal di perangkat</AppText>
         </Animated.View>
       </ScrollView>

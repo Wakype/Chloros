@@ -45,7 +45,7 @@ function unitSegments(): Segment[] {
 const SEGMENTS = unitSegments();
 
 /**
- * DaunSehat brand mark: a lens-shaped leaf (square with two fully rounded
+ * Chloros brand mark: a lens-shaped leaf (square with two fully rounded
  * opposite corners) with a midrib and two vein pairs. Pure Views, no SVG.
  */
 export function LeafMark({
@@ -63,7 +63,7 @@ export function LeafMark({
       style={[{ width: size, height: size }, style]}
       accessible
       accessibilityRole="image"
-      accessibilityLabel="Logo DaunSehat"
+      accessibilityLabel="Logo Chloros"
     >
       <View
         style={[

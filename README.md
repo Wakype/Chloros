@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/images/icon.png" width="96" alt="Logo DaunSehat" />
+  <img src="assets/images/icon.png" width="96" alt="Logo Chloros" />
 </p>
 
-<h1 align="center">DaunSehat</h1>
+<h1 align="center">Chloros</h1>
 
 <p align="center">
   Aplikasi mobile untuk mendeteksi penyakit daun tanaman dari foto,<br/>

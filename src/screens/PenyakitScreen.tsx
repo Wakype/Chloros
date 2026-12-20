@@ -43,7 +43,7 @@ const ARTICLES_DATA: DiseaseArticle[] = [
     category: "Padi",
     tag: "Fungi Patogen",
     readTime: "4 min baca",
-    author: "Tim Agronomi DaunSehat",
+    author: "Tim Agronomi Chloros",
     date: "28 Sep 2026",
     imageUri:
       "https://images.unsplash.com/photo-1530595467537-0b5996c41f2d?w=600&auto=format&fit=crop&q=80",
@@ -125,7 +125,7 @@ const ARTICLES_DATA: DiseaseArticle[] = [
     category: "Cabai",
     tag: "Hortikultura Cabai",
     readTime: "4 min baca",
-    author: "Klinik Tani DaunSehat",
+    author: "Klinik Tani Chloros",
     date: "19 Sep 2026",
     imageUri:
       "https://images.unsplash.com/photo-1592417817098-8f3d69103a49?w=600&auto=format&fit=crop&q=80",
@@ -151,7 +151,7 @@ const ARTICLES_DATA: DiseaseArticle[] = [
     category: "Sayuran",
     tag: "Bercak Daun",
     readTime: "3 min baca",
-    author: "Klinik Tani DaunSehat",
+    author: "Klinik Tani Chloros",
     date: "15 Sep 2026",
     imageUri:
       "https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=600&auto=format&fit=crop&q=80",

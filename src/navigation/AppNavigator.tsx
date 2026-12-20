@@ -1,5 +1,5 @@
 /**
- * AppNavigator DaunSehat
+ * AppNavigator Chloros
  *
  * Catatan Arsitektur:
  * Pada Expo SDK 56+, navigasi diatur secara deklaratif melalui file-based routing

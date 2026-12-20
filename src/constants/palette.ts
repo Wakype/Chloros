@@ -1,5 +1,5 @@
 /**
- * DaunSehat palette — "Modern Minimalis".
+ * Chloros palette — "Modern Minimalis".
  * Pure constants (no react-native imports) so Node tests can use them.
  */
 export const Palette = {

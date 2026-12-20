@@ -21,7 +21,7 @@ export const SPLASH_LEAF_SIZE = 120;
 
 const TOTAL = 2150;
 const EXIT_START = 1750;
-const TITLE = 'DaunSehat';
+const TITLE = 'Chloros';
 const TITLE_START = 820;
 const LETTER_STAGGER = 38;
 /** Stacked translucent discs approximate a soft radial glow without SVG. */
@@ -142,7 +142,7 @@ export function AnimatedSplash({ onFinish, onReady }: Readonly<AnimatedSplashPro
     <Animated.View
       style={[StyleSheet.absoluteFill, styles.root, rootStyle]}
       onLayout={onReady}
-      accessibilityLabel="DaunSehat sedang dimuat"
+      accessibilityLabel="Chloros sedang dimuat"
     >
       <Pressable style={StyleSheet.absoluteFill} onPress={skip} accessibilityRole="button" accessibilityHint="Lewati animasi pembuka">
         <Animated.View style={[styles.glowLayer, glowStyle]} pointerEvents="none">
@@ -180,7 +180,7 @@ export function AnimatedSplash({ onFinish, onReady }: Readonly<AnimatedSplashPro
           <View style={styles.textBlock}>
             <View style={styles.titleRow} accessibilityRole="header" accessibilityLabel={TITLE}>
               {TITLE.split('').map((char, i) => (
-                <Letter key={`${char}${i}`} t={t} char={char} index={i} accent={i >= 4} />
+                <Letter key={`${char}${i}`} t={t} char={char} index={i} accent={false} />
               ))}
             </View>
             <Animated.View style={taglineStyle}>

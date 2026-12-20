@@ -413,7 +413,7 @@ export function ResultScreen({
 
     const subject = encodeURIComponent(`Laporan Diagnosis: ${label}`);
     const body = encodeURIComponent(
-      `Halo Tim DaunSehat,\n\nSaya ingin melaporkan hasil analisis berikut:\n` +
+      `Halo Tim Chloros,\n\nSaya ingin melaporkan hasil analisis berikut:\n` +
         `- Status: ${result.status}\n` +
         `- Label: ${label}\n` +
         `- Keyakinan: ${confidenceText}\n` +
