@@ -9,3 +9,4 @@ node_modules/
 .kilo/
 .commandcode/
 .playwright-mcp/
+02_Kode/Backend/orchestrator_service/.env
