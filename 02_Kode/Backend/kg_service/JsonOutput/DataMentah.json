@@ -1,0 +1,257 @@
+({
+  "entities": [
+    {
+      "id": "1",
+      "type": "Penyakit",
+      "name": "Bercak Daun"
+    },
+    {
+      "id": "2",
+      "type": "Penyebab",
+      "name": "Alternaria brassicae"
+    },
+    {
+      "id": "3",
+      "type": "Penyebab",
+      "name": "A. brassicola"
+    },
+    {
+      "id": "4",
+      "type": "Penyebab",
+      "name": "Pseudocercosporella capsellae"
+    },
+    {
+      "id": "5",
+      "type": "Penyebab",
+      "name": "Myscosphaerella brassicicola"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "2"
+    },
+    {
+      "id": "r2",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "3"
+    },
+    {
+      "id": "r3",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "4"
+    },
+    {
+      "id": "r4",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "5"
+    }
+  ]
+},
+{
+  "entities": [
+    {
+      "id": "1",
+      "type": "Penyakit",
+      "name": "Bercak"
+    },
+    {
+      "id": "2",
+      "type": "Penyebab",
+      "name": "Curvularia"
+    },
+    {
+      "id": "3",
+      "type": "Penanganan",
+      "name": "Inokulasi"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "2"
+    },
+    {
+      "id": "r2",
+      "subject": "2",
+      "predicate": "Ditangani dengan",
+      "object": "3"
+    }
+  ]
+},
+{
+  "entities": [
+    {
+      "id": "1",
+      "type": "Penyakit",
+      "name": "Bercak Daun"
+    },
+    {
+      "id": "2",
+      "type": "Penyebab",
+      "name": "Curvularia"
+    },
+    {
+      "id": "3",
+      "type": "Penanganan",
+      "name": "Inokulasi"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "2"
+    },
+    {
+      "id": "r2",
+      "subject": "3",
+      "predicate": "Ditangani dengan",
+      "object": "1"
+    }
+  ]
+},
+{
+  "entities": [
+    {
+      "id": "1",
+      "type": "Penyakit",
+      "name": "Bercak Daun"
+    },
+    {
+      "id": "2",
+      "type": "Penyebab",
+      "name": "Curvularia"
+    },
+    {
+      "id": "3",
+      "type": "Penanganan",
+      "name": "Brefeldin"
+    },
+    {
+      "id": "4",
+      "type": "Penanganan",
+      "name": "Curvularin"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "2"
+    },
+    {
+      "id": "r2",
+      "subject": "2",
+      "predicate": "Mempengaruhi",
+      "object": "1"
+    }
+  ]
+})
+### Curvulariasp.JamurPatogenBaruPenyebabPenyakitBercakDaunpadaTanamanSawiSugandaWulandariAgrikultura2018.pdf | chunk 1/4
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Bercak Daun"}, {"id": "2", "type": "Penyebab", "name": "Alternaria brassicae"}, {"id": "3", "type": "Penyebab", "name": "A. brassicola"}, {"id": "4", "type": "Penyebab", "name": "Pseudocercosporella capsellae"}, {"id": "5", "type": "Penyebab", "name": "Myscosphaerella brassicicola"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "1", "predicate": "Disebabkan oleh", "object": "3"}, {"id": "r3", "subject": "1", "predicate": "Disebabkan oleh", "object": "4"}, {"id": "r4", "subject": "1", "predicate": "Disebabkan oleh", "object": "5"}]}
+
+### Curvulariasp.JamurPatogenBaruPenyebabPenyakitBercakDaunpadaTanamanSawiSugandaWulandariAgrikultura2018.pdf | chunk 2/4
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Bercak"}, {"id": "2", "type": "Penyebab", "name": "Curvularia"}, {"id": "3", "type": "Penanganan", "name": "Inokulasi"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "2", "predicate": "Ditangani dengan", "object": "3"}]}
+
+### Curvulariasp.JamurPatogenBaruPenyebabPenyakitBercakDaunpadaTanamanSawiSugandaWulandariAgrikultura2018.pdf | chunk 3/4
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Bercak Daun"}, {"id": "2", "type": "Penyebab", "name": "Curvularia"}, {"id": "3", "type": "Penanganan", "name": "Inokulasi"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "3", "predicate": "Ditangani dengan", "object": "1"}]}
+
+### Curvulariasp.JamurPatogenBaruPenyebabPenyakitBercakDaunpadaTanamanSawiSugandaWulandariAgrikultura2018.pdf | chunk 4/4
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Bercak Daun"}, {"id": "2", "type": "Penyebab", "name": "Curvularia"}, {"id": "3", "type": "Penanganan", "name": "Brefeldin"}, {"id": "4", "type": "Penanganan", "name": "Curvularin"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "2", "predicate": "Mempengaruhi", "object": "1"}]}
+
+### Jurnal-Bercak-daun-1.pdf | chunk 1/4
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Bercak Daun"}, {"id": "2", "type": "Penyebab", "name": "Alternaria brassicae"}, {"id": "3", "type": "Penyebab", "name": "A. brassicola"}, {"id": "4", "type": "Penyebab", "name": "Pseudocercosporella capsellae"}, {"id": "5", "type": "Penyebab", "name": "Myscosphaerella brassicicola"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "1", "predicate": "Disebabkan oleh", "object": "3"}, {"id": "r3", "subject": "1", "predicate": "Disebabkan oleh", "object": "4"}, {"id": "r4", "subject": "1", "predicate": "Disebabkan oleh", "object": "5"}]}
+
+### Jurnal-Bercak-daun-1.pdf | chunk 2/4
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Bercak Daun"}, {"id": "2", "type": "Penyebab", "name": "Curvularia"}, {"id": "3", "type": "Penanganan", "name": "Tween 80"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "2", "predicate": "Ditangani dengan", "object": "3"}]}
+
+### Jurnal-Bercak-daun-1.pdf | chunk 3/4
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Bercak Daun"}, {"id": "2", "type": "Penyebab", "name": "Curvularia"}, {"id": "3", "type": "Penyebab", "name": "C. lunata"}, {"id": "4", "type": "Penyebab", "name": "C. aeria"}, {"id": "5", "type": "Penyebab", "name": "C. microspora"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}]}
+
+### Jurnal-Bercak-daun-1.pdf | chunk 4/4
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Bercak Daun"}, {"id": "2", "type": "Penyebab", "name": "Curvularia"}, {"id": "3", "type": "Penanganan", "name": "Brefeldin"}, {"id": "4", "type": "Penanganan", "name": "Curvularin"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "2", "predicate": "Mempunyai", "object": "3"}, {"id": "r3", "subject": "2", "predicate": "Mempunyai", "object": "4"}]}
+
+
+### Jurnal-Karat-daun.pdf | chunk 1/6
+{"entities": [], "relations": []}
+
+### Jurnal-Karat-daun.pdf | chunk 2/6
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Karat"}, {"id": "2", "type": "Penyebab", "name": "Puccinia"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}]}
+
+### Jurnal-Karat-daun.pdf | chunk 3/6
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Karat"}, {"id": "2", "type": "Penyebab", "name": "Neem oil"}, {"id": "3", "type": "Penyebab", "name": "Sabun kalium"}, {"id": "4", "type": "Penyebab", "name": "Fungisida"}, {"id": "5", "type": "Penanganan", "name": "Pemangkasan"}, {"id": "6", "type": "Penanganan", "name": "Pembersihan rutin"}, {"id": "7", "type": "Penanganan", "name": "Pengendalian kelembaban"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "1", "predicate": "Disebabkan oleh", "object": "3"}, {"id": "r3", "subject": "1", "predicate": "Disebabkan oleh", "object": "4"}]}
+
+
+### Jurnal-Karat-daun.pdf | chunk 4/6
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Karat Daun"}, {"id": "2", "type": "Penyebab", "name": "Puccinia spp."}, {"id": "3", "type": "Penanganan", "name": "Neem Oil"}, {"id": "4", "type": "Penanganan", "name": "Sabun Kalium"}, {"id": "5", "type": "Penanganan", "name": "Fungisida Tembaga"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "1", "predicate": "Ditangani dengan", "object": "3"}, {"id": "r3", "subject": "1", "predicate": "Ditangani dengan", "object": "4"}, {"id": "r4", "subject": "1", "predicate": "Ditangani dengan", "object": "5"}]}
+
+### Jurnal-Karat-daun.pdf | chunk 5/6
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Karat"}, {"id": "2", "type": "Penyebab", "name": "Puccinia"}, {"id": "3", "type": "Penanganan", "name": "Neem Oil"}, {"id": "4", "type": "Penanganan", "name": "Sabun Kalium"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "1", "predicate": "Ditangani dengan", "object": "3"}, {"id": "r3", "subject": "1", "predicate": "Ditangani dengan", "object": "4"}]}
+
+### Jurnal-Karat-daun.pdf | chunk 6/6
+{"entities": [], "relations": []}
+
+### Jurnal-Bercak-daun.pdf | chunk 1/8
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Bercak Daun"}, {"id": "2", "type": "Penyebab", "name": "Cercospora"}, {"id": "3", "type": "Penyakit", "name": "Antraknosa"}, {"id": "4", "type": "Penanganan", "name": "Pengendalian Hayati"}, {"id": "5", "type": "Penanganan", "name": "Penggunaan Musuh Alami"}, {"id": "6", "type": "Penanganan", "name": "Imunisasi Tanaman"}, {"id": "7", "type": "Penanganan", "name": "Planimunization"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "3", "predicate": "Disebabkan oleh", "object": "null"}, {"id": "r3", "subject": "null", "predicate": "Ditangani dengan", "object": "4"}, {"id": "r4", "subject": "null", "predicate": "Ditangani dengan", "object": "5"}, {"id": "r5", "subject": "null", "predicate": "Ditangani dengan", "object": "6"}, {"id": "r6", "subject": "null", "predicate": "Ditangani dengan", "object": "7"}]}
+
+### Jurnal-Bercak-daun.pdf | chunk 2/8
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Bercak Daun"}, {"id": "2", "type": "Penyakit", "name": "Antraknosa"}, {"id": "3", "type": "Penyebab", "name": "Cercospora capsici"}, {"id": "4", "type": "Penanganan", "name": "Ektrak Mirabilis jalapa"}, {"id": "5", "type": "Penanganan", "name": "Amaranthus spinosus"}, {"id": "6", "type": "Penanganan", "name": "Biopestisida Amp"}, {"id": "7", "type": "Penanganan", "name": "Biopestisida Pfm001"}, {"id": "8", "type": "Penanganan", "name": "Fungisida Kimia Sintetik"}, {"id": "9", "type": "Penanganan", "name": "Carborundum 600 mess"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "3"}, {"id": "r2", "subject": "2", "predicate": "Disebabkan oleh", "object": "3"}]}
+
+### Jurnal-Bercak-daun.pdf | chunk 3/8
+{"entities": [], "relations": []}
+
+### Jurnal-Bercak-daun.pdf | chunk 4/8
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Bercak Daun Cercospora"}, {"id": "2", "type": "Penyakit", "name": "Antraknosa"}, {"id": "3", "type": "Penanganan", "name": "Mirabilis jalapa"}, {"id": "4", "type": "Penanganan", "name": "Amaranthus spinosus"}, {"id": "5", "type": "Penanganan", "name": "Bio Amp"}, {"id": "6", "type": "Penanganan", "name": "Bio Pfm001"}, {"id": "7", "type": "Penanganan", "name": "BioAmp+Pfm"}, {"id": "8", "type": "Penanganan", "name": "Fungisida kimia"}], "relations": []}
+
+### Jurnal-Bercak-daun.pdf | chunk 5/8
+{"entities": [], "relations": []}
+
+### Jurnal-Bercak-daun.pdf | chunk 6/8
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Antraknosa"}, {"id": "2", "type": "Penyebab", "name": "Colletotrichum capsici"}, {"id": "3", "type": "Penanganan", "name": "Mirabilis jalapa"}, {"id": "4", "type": "Penanganan", "name": "Amaranthus spinosus"}, {"id": "5", "type": "Penanganan", "name": "Bio Amp"}, {"id": "6", "type": "Penanganan", "name": "Bio Pfm001"}, {"id": "7", "type": "Penanganan", "name": "BioAmp+Pfm"}, {"id": "8", "type": "Penanganan", "name": "Fungisida kimia"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "3", "predicate": "Ditangani dengan", "object": "1"}, {"id": "r3", "subject": "4", "predicate": "Ditangani dengan", "object": "1"}, {"id": "r4", "subject": "5", "predicate": "Ditangani dengan", "object": "1"}, {"id": "r5", "subject": "6", "predicate": "Ditangani dengan", "object": "1"}, {"id": "r6", "subject": "7", "predicate": "Ditangani dengan", "object": "1"}, {"id": "r7", "subject": "8", "predicate": "Ditangani dengan", "object": "1"}]}
+
+### Jurnal-Bercak-daun.pdf | chunk 7/8
+{"entities": [], "relations": []}
+
+### Jurnal-Bercak-daun.pdf | chunk 8/8
+{"entities": [{"id": "1", "type": "Penanganan", "name": "Dioscorea sp"}, {"id": "2", "type": "Penanganan", "name": "Pseudomonas fluorescence"}, {"id": "3", "type": "Penyakit", "name": "Cendawan"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Ditangani dengan", "object": "3"}, {"id": "2", "subject": "2", "predicate": "Ditangani dengan", "object": "3"}]}
+
+### Jurnal-hawar-daun.pdf | chunk 1/10
+{"entities": [], "relations": []}
+
+### Jurnal-hawar-daun.pdf | chunk 2/10
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Phytophthora infestans"}, {"id": "2", "type": "Penanganan", "name": "Metalaxyl"}, {"id": "3", "type": "Penanganan", "name": "Mancozeb"}, {"id": "4", "type": "Penanganan", "name": "Dimetomorph"}, {"id": "5", "type": "Penanganan", "name": "Chlorothalonil"}, {"id": "6", "type": "Penanganan", "name": "Oxathiapiprolin"}], "relations": []}
+
+### Jurnal-hawar-daun.pdf | chunk 3/10
+{"entities": [], "relations": []}
+
+### Jurnal-hawar-daun.pdf | chunk 4/10
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Phytophthora infestans"}, {"id": "2", "type": "Penanganan", "name": "Dimetomorph"}, {"id": "3", "type": "Penanganan", "name": "Chlorothalonil"}, {"id": "4", "type": "Penanganan", "name": "Oxathiapiprolin"}, {"id": "5", "type": "Penanganan", "name": "Metalaxyl"}, {"id": "6", "type": "Penanganan", "name": "Mancozeb"}], "relations": []}
+
+### Jurnal-hawar-daun.pdf | chunk 5/10
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Blight"}, {"id": "2", "type": "Penyebab", "name": "Pythium sp."}, {"id": "3", "type": "Penyebab", "name": "Phytophthora sp."}, {"id": "4", "type": "Penanganan", "name": "Metalaxyl"}, {"id": "5", "type": "Penanganan", "name": "Mancozeb"}, {"id": "6", "type": "Penanganan", "name": "Dimetomorph"}, {"id": "7", "type": "Penanganan", "name": "Chlorothalonil"}, {"id": "8", "type": "Penanganan", "name": "Oxathiapiprolin"}, {"id": "9", "type": "Penyebab", "name": "P. infestans"}], "relations": [{"id": "r1", "subject": "4", "predicate": "Ditangani dengan", "object": "9"}, {"id": "r2", "subject": "5", "predicate": "Ditangani dengan", "object": "9"}, {"id": "r3", "subject": "6", "predicate": "Ditangani dengan", "object": "9"}, {"id": "r4", "subject": "7", "predicate": "Ditangani dengan", "object": "9"}, {"id": "r5", "subject": "8", "predicate": "Ditangani dengan", "object": "9"}, {"id": "r6", "subject": "2", "predicate": "Disebabkan oleh", "object": "1"}, {"id": "r7", "subject": "3", "predicate": "Disebabkan oleh", "object": "1"}]}
+
+### Jurnal-hawar-daun.pdf | chunk 6/10
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Bercak Daun"}, {"id": "2", "type": "Penyebab", "name": "P. infestans"}, {"id": "3", "type": "Penanganan", "name": "Metalaxyl"}, {"id": "4", "type": "Penanganan", "name": "Oxathiapiprolin"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Disebabkan oleh", "object": "2"}, {"id": "r2", "subject": "1", "predicate": "Ditangani dengan", "object": "3"}, {"id": "r3", "subject": "1", "predicate": "Ditangani dengan", "object": "4"}]}
+
+### Jurnal-hawar-daun.pdf | chunk 7/10
+{"entities": [{"id": "1", "type": "Penyakit", "name": "Phytophthora infestans"}, {"id": "2", "type": "Penanganan", "name": "Metalaxyl"}, {"id": "3", "type": "Penanganan", "name": "Mancozeb"}, {"id": "4", "type": "Penanganan", "name": "Dimetomorph"}, {"id": "5", "type": "Penanganan", "name": "Chlorothalonil"}, {"id": "6", "type": "Penanganan", "name": "Oxathiapiprolin"}], "relations": [{"id": "r1", "subject": "1", "predicate": "Ditangani dengan", "object": "2"}, {"id": "r2", "subject": "1", "predicate": "Ditangani dengan", "object": "3"}, {"id": "r3", "subject": "1", "predicate": "Ditangani dengan", "object": "4"}, {"id": "r4", "subject": "1", "predicate": "Ditangani dengan", "object": "5"}, {"id": "r5", "subject": "1", "predicate": "Ditangani dengan", "object": "6"}]}
+
+### Jurnal-hawar-daun.pdf | chunk 8/10
+{"entities": [], "relations": []}
+
+### Jurnal-hawar-daun.pdf | chunk 9/10
+{"entities": [], "relations": []}
+
+### Jurnal-hawar-daun.pdf | chunk 10/10
+{"entities": [], "relations": []}
+

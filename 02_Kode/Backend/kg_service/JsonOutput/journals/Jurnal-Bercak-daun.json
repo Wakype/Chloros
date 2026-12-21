@@ -1,0 +1,72 @@
+{
+  "entities": [
+    {
+      "id": "1",
+      "type": "Penyakit",
+      "name": "Bercak Daun",
+      "key": "bercak daun"
+    },
+    {
+      "id": "2",
+      "type": "Penyebab",
+      "name": "Cercospora",
+      "key": "cercospora"
+    },
+    {
+      "id": "3",
+      "type": "Penyakit",
+      "name": "Antraknosa",
+      "key": "antraknosa"
+    },
+    {
+      "id": "8",
+      "type": "Penyebab",
+      "name": "Cercospora capsici",
+      "key": "cercospora capsici"
+    },
+    {
+      "id": "21",
+      "type": "Penyebab",
+      "name": "Colletotrichum capsici",
+      "key": "colletotrichum capsici"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "2",
+      "sources": [
+        "Jurnal-Bercak-daun.pdf"
+      ]
+    },
+    {
+      "id": "r2",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "8",
+      "sources": [
+        "Jurnal-Bercak-daun.pdf"
+      ]
+    },
+    {
+      "id": "r3",
+      "subject": "3",
+      "predicate": "Disebabkan oleh",
+      "object": "8",
+      "sources": [
+        "Jurnal-Bercak-daun.pdf"
+      ]
+    },
+    {
+      "id": "r4",
+      "subject": "3",
+      "predicate": "Disebabkan oleh",
+      "object": "21",
+      "sources": [
+        "Jurnal-Bercak-daun.pdf"
+      ]
+    }
+  ]
+}

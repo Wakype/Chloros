@@ -13,6 +13,9 @@ node_modules/
 #Virtual Environment
 02_Kode/Backend/classifier_service/.venv/
 02_Kode/Backend/classifier_service/.venv/Lib/
+02_Kode/Backend/kg_service/.venv/
+02_Kode/Backend/kg_service/.venv/Lib/
+02_Kode/Backend/kg_service/src/Lib/
 
 # Local Environment
 02_Kode/Backend/orchestrator_service/.env
@@ -24,3 +27,5 @@ __pycache__/
 
 # model klasifikasi
 02_Kode/Backend/classifier_service/model/chloros_mobilenetv3large_final.keras
+02_Kode/Backend/kg_service/src/.env
+

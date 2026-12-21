@@ -1,0 +1,87 @@
+{
+  "entities": [
+    {
+      "id": "1",
+      "type": "Penyakit",
+      "name": "Bercak Daun",
+      "key": "bercak daun"
+    },
+    {
+      "id": "2",
+      "type": "Penyebab",
+      "name": "Alternaria brassicae",
+      "key": "alternaria brassicae"
+    },
+    {
+      "id": "3",
+      "type": "Penyebab",
+      "name": "A. brassicola",
+      "key": "a. brassicola"
+    },
+    {
+      "id": "4",
+      "type": "Penyebab",
+      "name": "Pseudocercosporella capsellae",
+      "key": "pseudocercosporella capsellae"
+    },
+    {
+      "id": "5",
+      "type": "Penyebab",
+      "name": "Myscosphaerella brassicicola",
+      "key": "myscosphaerella brassicicola"
+    },
+    {
+      "id": "6",
+      "type": "Penyebab",
+      "name": "Curvularia",
+      "key": "curvularia"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "2",
+      "sources": [
+        "Curvulariasp.JamurPatogenBaruPenyebabPenyakitBercakDaunpadaTanamanSawiSugandaWulandariAgrikultura2018.pdf"
+      ]
+    },
+    {
+      "id": "r2",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "3",
+      "sources": [
+        "Curvulariasp.JamurPatogenBaruPenyebabPenyakitBercakDaunpadaTanamanSawiSugandaWulandariAgrikultura2018.pdf"
+      ]
+    },
+    {
+      "id": "r3",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "4",
+      "sources": [
+        "Curvulariasp.JamurPatogenBaruPenyebabPenyakitBercakDaunpadaTanamanSawiSugandaWulandariAgrikultura2018.pdf"
+      ]
+    },
+    {
+      "id": "r4",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "5",
+      "sources": [
+        "Curvulariasp.JamurPatogenBaruPenyebabPenyakitBercakDaunpadaTanamanSawiSugandaWulandariAgrikultura2018.pdf"
+      ]
+    },
+    {
+      "id": "r5",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "6",
+      "sources": [
+        "Curvulariasp.JamurPatogenBaruPenyebabPenyakitBercakDaunpadaTanamanSawiSugandaWulandariAgrikultura2018.pdf"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "entities": [
+    {
+      "id": "1",
+      "type": "Penyakit",
+      "name": "Phytophthora infestans",
+      "key": "phytophthora infestans"
+    },
+    {
+      "id": "2",
+      "type": "Penanganan",
+      "name": "Metalaxyl",
+      "key": "metalaxyl"
+    },
+    {
+      "id": "3",
+      "type": "Penanganan",
+      "name": "Mancozeb",
+      "key": "mancozeb"
+    },
+    {
+      "id": "4",
+      "type": "Penanganan",
+      "name": "Dimetomorph",
+      "key": "dimetomorph"
+    },
+    {
+      "id": "5",
+      "type": "Penanganan",
+      "name": "Chlorothalonil",
+      "key": "chlorothalonil"
+    },
+    {
+      "id": "6",
+      "type": "Penanganan",
+      "name": "Oxathiapiprolin",
+      "key": "oxathiapiprolin"
+    },
+    {
+      "id": "10",
+      "type": "Penyebab",
+      "name": "P. infestans",
+      "key": "p. infestans"
+    },
+    {
+      "id": "11",
+      "type": "Penyakit",
+      "name": "Bercak Daun",
+      "key": "bercak daun"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "subject": "11",
+      "predicate": "Disebabkan oleh",
+      "object": "10",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r2",
+      "subject": "11",
+      "predicate": "Ditangani dengan",
+      "object": "2",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r3",
+      "subject": "11",
+      "predicate": "Ditangani dengan",
+      "object": "6",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r4",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "2",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r5",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "3",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r6",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "4",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r7",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "5",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r8",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "6",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    }
+  ]
+}
