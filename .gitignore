@@ -9,4 +9,18 @@ node_modules/
 .kilo/
 .commandcode/
 .playwright-mcp/
+
+#Virtual Environment
+02_Kode/Backend/classifier_service/.venv/
+02_Kode/Backend/classifier_service/.venv/Lib/
+
+# Local Environment
 02_Kode/Backend/orchestrator_service/.env
+02_Kode/Backend/classifier_service/.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# model klasifikasi
+02_Kode/Backend/classifier_service/model/chloros_mobilenetv3large_final.keras
