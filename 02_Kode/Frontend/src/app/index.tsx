@@ -21,7 +21,11 @@ export default function MainAppRoute() {
           activeTab !== 'beranda' && styles.screenHidden,
         ]}
       >
-        <HomeScreen onSelectTab={setActiveTab} onStartScan={handleStartScan} />
+        <HomeScreen
+          onSelectTab={setActiveTab}
+          onStartScan={handleStartScan}
+          isActive={activeTab === 'beranda'}
+        />
       </View>
 
       <View

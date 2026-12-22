@@ -3,6 +3,8 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { Easing, FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ArticleCarousel } from '@/components/ArticleCarousel';
+import { ArticleDetailModal } from '@/components/ArticleDetail';
 import { HistoryRow } from '@/components/HistoryRow';
 import {
   AppText,
@@ -14,6 +16,7 @@ import {
   PageHeader,
   SectionHeader,
 } from '@/components/ui';
+import { ARTICLES, DiseaseArticle } from '@/constants/articles';
 import { Palette, Radius, Space, TabBarClearance } from '@/constants/theme';
 import { getScanHistory, HistoryItem, subscribeScanHistory } from '@/utils/historyStore';
 import { openHistoryItem, startScan } from '@/utils/scanFlow';
@@ -22,13 +25,16 @@ import { getGreeting, getHistoryStats, StatusTone, toneColors } from '@/utils/ui
 interface HomeScreenProps {
   onSelectTab: (tab: 'beranda' | 'penyakit' | 'histori') => void;
   onStartScan: () => void;
+  /** Whether the Beranda tab is the visible one (drives the carousel autoplay). */
+  isActive?: boolean;
 }
 
 const EASE_OUT = Easing.bezier(0.23, 1, 0.32, 1);
-const ENTER = [0, 1, 2, 3].map((i) => FadeInDown.duration(320).delay(i * 60).easing(EASE_OUT));
+const ENTER = [0, 1, 2, 3, 4].map((i) => FadeInDown.duration(320).delay(i * 60).easing(EASE_OUT));
 
-export function HomeScreen({ onSelectTab, onStartScan }: Readonly<HomeScreenProps>) {
+export function HomeScreen({ onSelectTab, onStartScan, isActive = true }: Readonly<HomeScreenProps>) {
   const [history, setHistory] = useState<HistoryItem[]>(() => getScanHistory());
+  const [openArticle, setOpenArticle] = useState<DiseaseArticle | null>(null);
 
   useEffect(() => subscribeScanHistory(() => setHistory(getScanHistory())), []);
 
@@ -99,7 +105,23 @@ export function HomeScreen({ onSelectTab, onStartScan }: Readonly<HomeScreenProp
             </View>
           )}
         </Animated.View>
+
+        {/* Articles — autoplaying carousel, last section on the screen */}
+        <Animated.View entering={ENTER[4]}>
+          <SectionHeader
+            title="Artikel pilihan"
+            actionLabel="Lihat semua"
+            onAction={() => onSelectTab('penyakit')}
+          />
+          <ArticleCarousel
+            articles={ARTICLES}
+            onOpenArticle={setOpenArticle}
+            active={isActive && openArticle === null}
+          />
+        </Animated.View>
       </ScrollView>
+
+      <ArticleDetailModal article={openArticle} onClose={() => setOpenArticle(null)} />
     </SafeAreaView>
   );
 }
