@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { ReactNode, useState } from 'react';
@@ -48,6 +49,10 @@ const PHOTO_HEIGHT = 360;
 const SHEET_OVERLAP = 32;
 /** Large button (56) + top padding of the bar */
 const BOTTOM_BAR_CONTENT = 56 + Space.md;
+/** Height of the fade above the bottom action bar */
+const BOTTOM_FADE = 24;
+/** Palette.bg (#F3F4EF) at 0 alpha, so the fade stays the same hue */
+const BG_TRANSPARENT = 'rgba(243, 244, 239, 0)';
 /** Accordion content aligns with row text: row padding 16 + icon 40 + gap 12 */
 const ROW_TEXT_INSET = 68;
 
@@ -692,24 +697,36 @@ export function ResultScreen({
       </ScrollView>
 
       {/* ================= BOTTOM ACTION BAR ================= */}
-      <View style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, Space.md) }]}>
-        <Button
-          label={primaryActionLabel}
-          icon="camera-outline"
-          variant="primary"
-          size="lg"
-          onPress={handleScanAgainCamera}
-          accessibilityLabel="Buka kamera untuk foto ulang daun"
-          style={styles.flexOne}
+      <View
+        style={[styles.bottomBar, { paddingBottom: Math.max(insets.bottom, Space.md) }]}
+        pointerEvents="box-none"
+      >
+        {/* soft fade so scrolled content doesn't end in a hard edge */}
+        <LinearGradient
+          colors={[BG_TRANSPARENT, Palette.bg]}
+          style={styles.bottomFade}
+          pointerEvents="none"
         />
-        <Button
-          label="Beranda"
-          icon="home-outline"
-          variant="secondary"
-          size="lg"
-          onPress={handleGoHome}
-          accessibilityLabel="Kembali ke Beranda"
-        />
+        <View style={styles.bottomActions}>
+          <Button
+            label="Beranda"
+            icon="home-outline"
+            variant="light"
+            size="lg"
+            onPress={handleGoHome}
+            accessibilityLabel="Kembali ke Beranda"
+            style={styles.homeAction}
+          />
+          <Button
+            label={primaryActionLabel}
+            icon="scan-outline"
+            variant="accent"
+            size="lg"
+            onPress={handleScanAgainCamera}
+            accessibilityLabel="Buka kamera untuk foto ulang daun"
+            style={styles.scanAction}
+          />
+        </View>
       </View>
     </View>
   );
@@ -723,9 +740,6 @@ const styles = StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: Palette.bg,
-  },
-  flexOne: {
-    flex: 1,
   },
   flexText: {
     flex: 1,
@@ -895,11 +909,26 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Space.md,
     paddingHorizontal: Space.screen,
     paddingTop: Space.md,
     backgroundColor: Palette.bg,
+  },
+  bottomFade: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: -BOTTOM_FADE,
+    height: BOTTOM_FADE,
+  },
+  bottomActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Space.sm,
+  },
+  homeAction: {
+    flex: 1,
+  },
+  scanAction: {
+    flex: 1.6,
   },
 });

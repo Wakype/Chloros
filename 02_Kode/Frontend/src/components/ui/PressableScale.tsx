@@ -9,9 +9,14 @@ export interface PressableScaleProps extends Omit<PressableProps, 'style' | 'chi
   children?: ReactNode;
 }
 
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
 /**
  * Pressable with near-imperceptible press feedback (120ms, 3% scale) via a
  * Reanimated CSS transition — no shared values needed for a two-state change.
+ *
+ * `style` and the scale transform live on the same (pressable) element, so
+ * layout props like `flex`, `alignSelf` or margins behave as on a plain View.
  */
 export function PressableScale({
   style,
@@ -25,7 +30,7 @@ export function PressableScale({
   const [pressed, setPressed] = useState(false);
 
   return (
-    <Pressable
+    <AnimatedPressable
       {...rest}
       hitSlop={hitSlop}
       pressRetentionOffset={16}
@@ -37,21 +42,18 @@ export function PressableScale({
         setPressed(false);
         onPressOut?.(e);
       }}
+      style={[
+        style,
+        {
+          transitionProperty: 'transform',
+          transitionDuration: 120,
+          transitionTimingFunction: EASE_OUT_CSS,
+        },
+        { transform: [{ scale: pressed && !rest.disabled ? scaleTo : 1 }] },
+      ]}
     >
-      <Animated.View
-        style={[
-          style,
-          {
-            transitionProperty: 'transform',
-            transitionDuration: 120,
-            transitionTimingFunction: EASE_OUT_CSS,
-          },
-          { transform: [{ scale: pressed && !rest.disabled ? scaleTo : 1 }] },
-        ]}
-      >
-        {children}
-      </Animated.View>
-    </Pressable>
+      {children}
+    </AnimatedPressable>
   );
 }
 
