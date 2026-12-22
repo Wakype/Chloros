@@ -1,19 +1,19 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { LayoutChangeEvent, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
+  cubicBezier,
   Easing,
-  SharedValue,
-  useAnimatedStyle,
-  useReducedMotion,
-  useSharedValue,
-  withTiming,
+  FadeIn,
+  FadeOut,
+  LinearTransition,
+  ReduceMotion,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { AppText } from '@/components/ui/AppText';
 import { PressableScale } from '@/components/ui/PressableScale';
-import { Palette, Shadow } from '@/constants/theme';
+import { Font, Palette, Shadow, Space } from '@/constants/theme';
 
 export type TabKey = 'beranda' | 'penyakit' | 'histori';
 
@@ -38,114 +38,96 @@ const LEFT: TabItem[] = [
 ];
 const RIGHT: TabItem[] = [{ key: 'histori', label: 'Histori', icon: 'time-outline', iconActive: 'time' }];
 
-const ITEM = 48;
+const ITEM = 44;
 const PAD = 8;
-/** On-screen movement → ease-in-out (expo-animation skill, tab indicator recipe). */
+const SCAN = 52;
+const BAR_HEIGHT = SCAN + PAD * 2;
+const ICON = 20;
+
+/** On-screen movement → ease-in-out; the system "Reduce Motion" setting skips it. */
 const EASE_IN_OUT = Easing.bezier(0.77, 0, 0.175, 1);
-const SLIDE_MS = 280;
+const EASE_OUT_CSS = cubicBezier(0.23, 1, 0.32, 1);
+const RESIZE = LinearTransition.duration(260).easing(EASE_IN_OUT).reduceMotion(ReduceMotion.System);
+const LABEL_IN = FadeIn.duration(180).delay(80).reduceMotion(ReduceMotion.System);
+const LABEL_OUT = FadeOut.duration(90).reduceMotion(ReduceMotion.System);
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 /**
- * One white pill: icon-only tabs, lime scan button in the middle, settings at the end.
- * The black "active" circle is a single element that slides between tabs; each tab's
- * white icon fades in as the circle arrives, so colour and position move together.
+ * Full-width floating white pill. Inactive tabs are icon-only; the active tab grows into a
+ * black pill with its label beside the icon, so the current page is always named. The lime
+ * scan button sits between the tabs, settings at the end (it opens a screen, never active).
  */
 export function FloatingTabBar({ activeTab, onSelectTab, onPressScan }: Readonly<FloatingTabBarProps>) {
   const insets = useSafeAreaInsets();
-  const reduced = useReducedMotion();
-  const [positions, setPositions] = useState<Partial<Record<TabKey, number>>>({});
-  const x = useSharedValue(-1);
-
-  const target = positions[activeTab];
-
-  useEffect(() => {
-    if (target === undefined) return;
-    // First placement (or reduced motion) jumps; later changes slide.
-    if (x.get() < 0 || reduced) x.set(target);
-    else x.set(withTiming(target, { duration: SLIDE_MS, easing: EASE_IN_OUT }));
-  }, [target, reduced, x]);
-
-  const onTabLayout = (key: TabKey) => (e: LayoutChangeEvent) => {
-    const tabX = e.nativeEvent.layout.x;
-    setPositions((prev) => (prev[key] === tabX ? prev : { ...prev, [key]: tabX }));
-  };
-
-  const indicatorStyle = useAnimatedStyle(() => ({
-    opacity: x.get() < 0 ? 0 : 1,
-    transform: [{ translateX: Math.max(0, x.get()) }],
-  }));
 
   const renderTab = (tab: TabItem) => {
     const active = tab.key === activeTab;
     return (
-      <Pressable
+      <AnimatedPressable
         key={tab.key}
-        onLayout={onTabLayout(tab.key)}
+        layout={RESIZE}
         onPress={() => onSelectTab(tab.key)}
-        style={styles.item}
+        style={[
+          styles.tab,
+          { transitionProperty: 'backgroundColor', transitionDuration: 200, transitionTimingFunction: EASE_OUT_CSS },
+          active && styles.tabActive,
+        ]}
         accessibilityRole="tab"
         accessibilityLabel={tab.label}
         accessibilityState={{ selected: active }}
         hitSlop={4}
       >
-        <TabIcon tab={tab} x={x} tabX={positions[tab.key]} />
-      </Pressable>
+        <Ionicons
+          name={active ? tab.iconActive : tab.icon}
+          size={ICON}
+          color={active ? Palette.white : Palette.muted}
+        />
+        {active ? (
+          <Animated.View entering={LABEL_IN} exiting={LABEL_OUT} style={styles.labelBox}>
+            <AppText style={styles.label} color={Palette.white} numberOfLines={1}>
+              {tab.label}
+            </AppText>
+          </Animated.View>
+        ) : null}
+      </AnimatedPressable>
     );
   };
 
   return (
-    <View style={[styles.container, { bottom: Math.max(insets.bottom + 10, 18) }]} pointerEvents="box-none">
+    <View
+      style={[styles.container, { bottom: Math.max(insets.bottom + 10, 18) }]}
+      pointerEvents="box-none"
+    >
       <View style={styles.bar} accessibilityRole="tablist">
-        <Animated.View pointerEvents="none" style={[styles.indicator, indicatorStyle]} />
-
         {LEFT.map(renderTab)}
 
-        <PressableScale
-          onPress={onPressScan}
-          scaleTo={0.92}
-          style={styles.scan}
-          accessibilityRole="button"
-          accessibilityLabel="Scan daun dengan kamera"
-        >
-          <Ionicons name="scan" size={24} color={Palette.ink} />
-        </PressableScale>
+        {/* animated slot so the scan button glides (not jumps) when the active pill resizes */}
+        <Animated.View layout={RESIZE} style={styles.scanSlot}>
+          <PressableScale
+            onPress={onPressScan}
+            scaleTo={0.92}
+            style={styles.scan}
+            accessibilityRole="button"
+            accessibilityLabel="Scan daun dengan kamera"
+          >
+            <Ionicons name="scan" size={24} color={Palette.ink} />
+          </PressableScale>
+        </Animated.View>
 
         {RIGHT.map(renderTab)}
 
-        <Pressable
+        <AnimatedPressable
+          layout={RESIZE}
           onPress={() => router.push('/settings')}
-          style={styles.item}
+          style={styles.tab}
           accessibilityRole="button"
           accessibilityLabel="Pengaturan"
           hitSlop={4}
         >
-          <Ionicons name="settings-outline" size={21} color={Palette.muted} />
-        </Pressable>
+          <Ionicons name="settings-outline" size={ICON} color={Palette.muted} />
+        </AnimatedPressable>
       </View>
-    </View>
-  );
-}
-
-/** Muted outline icon underneath, white filled icon on top whose opacity follows the indicator. */
-function TabIcon({ tab, x, tabX }: { tab: TabItem; x: SharedValue<number>; tabX?: number }) {
-  const activeStyle = useAnimatedStyle(() => {
-    if (tabX === undefined || x.get() < 0) return { opacity: 0 };
-    const d = Math.abs(x.get() - tabX) / ITEM;
-    return { opacity: Math.max(0, 1 - d) };
-  });
-  const idleStyle = useAnimatedStyle(() => {
-    if (tabX === undefined || x.get() < 0) return { opacity: 1 };
-    const d = Math.abs(x.get() - tabX) / ITEM;
-    return { opacity: Math.min(1, d) };
-  });
-
-  return (
-    <View style={styles.iconBox}>
-      <Animated.View style={[styles.iconLayer, idleStyle]}>
-        <Ionicons name={tab.icon} size={21} color={Palette.muted} />
-      </Animated.View>
-      <Animated.View style={[styles.iconLayer, activeStyle]}>
-        <Ionicons name={tab.iconActive} size={21} color={Palette.white} />
-      </Animated.View>
     </View>
   );
 }
@@ -153,54 +135,52 @@ function TabIcon({ tab, x, tabX }: { tab: TabItem; x: SharedValue<number>; tabX?
 const styles = StyleSheet.create({
   container: {
     position: 'absolute',
-    left: 0,
-    right: 0,
-    alignItems: 'center',
+    left: Space.screen,
+    right: Space.screen,
     zIndex: 50,
   },
   bar: {
+    height: BAR_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-    padding: PAD,
-    borderRadius: 40,
+    justifyContent: 'space-between',
+    paddingHorizontal: PAD,
+    borderRadius: BAR_HEIGHT / 2,
     backgroundColor: Palette.surface,
     ...Shadow.float,
   },
-  indicator: {
-    position: 'absolute',
-    top: PAD,
-    left: 0,
-    width: ITEM,
+  tab: {
     height: ITEM,
+    minWidth: ITEM,
+    flexShrink: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
     borderRadius: ITEM / 2,
+    backgroundColor: 'transparent',
+  },
+  tabActive: {
+    paddingLeft: 14,
+    paddingRight: 16,
     backgroundColor: Palette.ink,
   },
-  item: {
-    width: ITEM,
-    height: ITEM,
-    borderRadius: ITEM / 2,
-    alignItems: 'center',
-    justifyContent: 'center',
+  labelBox: {
+    flexShrink: 1,
+    minWidth: 0,
+    marginLeft: 6,
   },
-  iconBox: {
-    width: 24,
-    height: 24,
+  label: {
+    fontFamily: Font.semibold,
+    fontSize: 13,
   },
-  iconLayer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    width: 24,
-    height: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
+  scanSlot: {
+    width: SCAN,
+    height: SCAN,
   },
   scan: {
-    width: 60,
-    height: ITEM + 4,
-    marginHorizontal: 2,
-    borderRadius: 26,
+    width: SCAN,
+    height: SCAN,
+    borderRadius: SCAN / 2,
     backgroundColor: Palette.lime,
     alignItems: 'center',
     justifyContent: 'center',
