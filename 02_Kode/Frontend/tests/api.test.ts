@@ -308,6 +308,46 @@ describe('normalizePredictionResponse', () => {
     }
     assert.equal(normalized.candidate_label, 'bercak_daun');
   });
+
+  it('unwraps the live `{ status: 200, data: {...} }` success envelope', () => {
+    const normalized = normalizePredictionResponse({
+      status: 200,
+      data: {
+        status: 'success',
+        predicted_label: 'bercak_daun',
+        confidence: 0.6556,
+        probabilities: { bercak_daun: 0.6556, hawar_daun: 0.1756, sehat: 0.1479 },
+        knowledge_graph: {
+          penyakit: 'Bercak Daun',
+          penyebab: [{ name: 'Cercospora', sumber: ['Jurnal-Bercak-daun.pdf'] }],
+        },
+      },
+    });
+    assert.ok(normalized);
+    if (normalized.status !== 'success') {
+      assert.fail(`Expected success, got ${normalized.status}`);
+    }
+    assert.equal(normalized.predicted_label, 'bercak_daun');
+    assert.equal(normalized.confidence, 0.6556);
+    assert.equal(normalized.knowledge_graph?.penyakit, 'Bercak Daun');
+  });
+
+  it('unwraps a wrapped low_confidence envelope too', () => {
+    const normalized = normalizePredictionResponse({
+      status: 200,
+      data: {
+        status: 'low_confidence',
+        predicted_label: null,
+        candidate_label: 'sehat',
+        confidence: 0.513,
+        message: 'Citra kurang jelas atau tidak dikenali. Silakan foto ulang.',
+        probabilities: { sehat: 0.513, hawar_daun: 0.2792 },
+        knowledge_graph: null,
+      },
+    });
+    assert.ok(normalized);
+    assert.equal(normalized.status, 'low_confidence');
+  });
 });
 
 describe('checkApiHealth', () => {

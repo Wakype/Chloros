@@ -149,12 +149,19 @@ function normalizeProbabilities(raw: unknown): PredictionProbabilities | null {
 
 /**
  * Normalizes both the OpenAPI spec shape (`status: "success" | "low_confidence"`)
- * and the live Chloros server shape (`status: 200`).
+ * and the live Chloros server shapes: flat `status: 200`, and the envelope
+ * `{ status: 200, data: { status: "success", ... } }` the live server returns
+ * for successful predictions.
  */
 export function normalizePredictionResponse(
-  raw: unknown
+  input: unknown
 ): PredictionApiResponse | null {
-  if (!isPlainObject(raw)) return null;
+  if (!isPlainObject(input)) return null;
+
+  const raw =
+    isPlainObject(input.data) && input.confidence === undefined
+      ? input.data
+      : input;
 
   const probs = normalizeProbabilities(raw.probabilities);
   if (typeof raw.confidence !== 'number' || !Number.isFinite(raw.confidence) || !probs) {
