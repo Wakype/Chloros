@@ -9,6 +9,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import JSONResponse
 
 from classifier_service import LeafClassifierService
+from sharpness import DEFAULT_SHARPNESS_THRESHOLD
 from schemas import (
     ErrorResponse,
     HealthResponse,
@@ -67,6 +68,9 @@ async def lifespan(app: FastAPI):
         class_names=CLASS_NAMES,
         confidence_threshold=0.6,
         rescale_mode="none",  # Ubah sesuai hasil inspect_model.py & kode training
+        sharpness_threshold=float(
+            os.getenv("SHARPNESS_THRESHOLD") or DEFAULT_SHARPNESS_THRESHOLD
+        ),
     )
     yield
     classifier = None
@@ -117,7 +121,8 @@ def health_check():
         "Menerima satu file gambar daun (`JPEG`, `JPG`, atau `PNG`, maksimal `10 MB`), "
         "menjalankan preprocessing inferensi, lalu mengembalikan label prediksi beserta skor probabilitas.\n\n"
         '- Jika `status == "success"`: lanjutkan `predicted_label` sebagai parameter query ke **Knowledge Graph**.\n'
-        '- Jika `status == "low_confidence"`: lewati query KG dan tampilkan `message` ke pengguna untuk foto ulang.'
+        '- Jika `status == "low_confidence"`: lewati query KG dan tampilkan `message` ke pengguna untuk foto ulang. '
+        '`reason == "blurry"` berarti foto terlalu buram dan `confidence` tidak perlu ditampilkan.'
     ),
     response_model=Union[PredictionSuccessResponse, PredictionLowConfidenceResponse],
     responses={

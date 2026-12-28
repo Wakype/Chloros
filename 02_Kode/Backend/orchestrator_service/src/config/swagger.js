@@ -125,6 +125,7 @@ const swaggerSpec = {
                         penyakit: "Bercak Daun",
                         penyebab: ["Cercospora"],
                         penanganan: ["Fungisida"],
+                        pencegahan: ["Rotasi Tanaman"],
                       },
                     },
                   },
@@ -301,6 +302,11 @@ const swaggerSpec = {
         required: ["status", "predicted_label", "candidate_label", "confidence", "message", "probabilities"],
         properties: {
           status: { type: "string", enum: ["low_confidence"], example: "low_confidence" },
+          reason: {
+            type: "string",
+            enum: ["blurry"],
+            description: "Hanya dikirim jika foto ditolak karena buram.",
+          },
           predicted_label: { type: "string", nullable: true, example: null },
           candidate_label: { type: "string", example: "Bercak Daun" },
           confidence: {

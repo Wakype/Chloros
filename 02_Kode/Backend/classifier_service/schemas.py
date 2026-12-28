@@ -26,6 +26,10 @@ class PredictionSuccessResponse(BaseModel):
 
 class PredictionLowConfidenceResponse(BaseModel):
     status: Literal["low_confidence"] = "low_confidence"
+    reason: Optional[Literal["blurry"]] = Field(
+        default=None,
+        description="Bernilai `blurry` jika foto ditolak karena buram; tidak dikirim jika skornya yang rendah.",
+    )
     predicted_label: Optional[str] = Field(default=None, examples=[None])
     candidate_label: str = Field(..., examples=["Bercak Daun"])
     confidence: float = Field(..., ge=0.0, le=1.0, examples=[0.4218])
