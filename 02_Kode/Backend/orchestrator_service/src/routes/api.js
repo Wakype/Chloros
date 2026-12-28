@@ -10,7 +10,10 @@ import multer from "multer";
 const orcestratorService = new OrchestratorService();
 const app = express();
 
-const swaggerEnabled = process.env.ENABLE_SWAGGER != false;
+// Nilai .env selalu berupa teks, jadi "false" harus dibandingkan sebagai teks
+const swaggerEnabled = !["false", "0", ""].includes(
+  (process.env.ENABLE_SWAGGER ?? "true").trim().toLowerCase()
+);
 
 app.use(
     helmet({
@@ -28,7 +31,7 @@ const predictLimiter = rateLimit({
 });
 
 // Swagger UI & OpenAPI JSON (nonaktifkan di produksi dengan ENABLE_SWAGGER=false)
-if (swaggerEnabled !== false) {
+if (swaggerEnabled) {
   app.get("/openapi.json", (_req, res) => {
     res.status(200).json(swaggerSpec);
   });
