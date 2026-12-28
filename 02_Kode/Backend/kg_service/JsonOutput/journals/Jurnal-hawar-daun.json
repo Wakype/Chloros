@@ -31,12 +31,6 @@
       "key": "chlorothalonil"
     },
     {
-      "id": "6",
-      "type": "Penanganan",
-      "name": "Oxathiapiprolin",
-      "key": "oxathiapiprolin"
-    },
-    {
       "id": "10",
       "type": "Penyebab",
       "name": "P. infestans",
@@ -50,7 +44,7 @@
       "predicate": "Disebabkan oleh",
       "object": "10",
       "sources": [
-        "Jurnal-hawar-daun.pdf"
+        "Widiantini dkk. 2022, Jurnal Agrikultura 33(2): In Vitro Sensitivity of Phytophthora infestans (Mont.) de Bary Isolated from Cikajang, Garut, to Several Fungicides"
       ]
     },
     {
@@ -59,16 +53,7 @@
       "predicate": "Ditangani dengan",
       "object": "2",
       "sources": [
-        "Jurnal-hawar-daun.pdf"
-      ]
-    },
-    {
-      "id": "r3",
-      "subject": "1",
-      "predicate": "Ditangani dengan",
-      "object": "6",
-      "sources": [
-        "Jurnal-hawar-daun.pdf"
+        "Widiantini dkk. 2022, Jurnal Agrikultura 33(2): In Vitro Sensitivity of Phytophthora infestans (Mont.) de Bary Isolated from Cikajang, Garut, to Several Fungicides"
       ]
     },
     {
@@ -77,7 +62,7 @@
       "predicate": "Ditangani dengan",
       "object": "3",
       "sources": [
-        "Jurnal-hawar-daun.pdf"
+        "Widiantini dkk. 2022, Jurnal Agrikultura 33(2): In Vitro Sensitivity of Phytophthora infestans (Mont.) de Bary Isolated from Cikajang, Garut, to Several Fungicides"
       ]
     },
     {
@@ -86,7 +71,7 @@
       "predicate": "Ditangani dengan",
       "object": "4",
       "sources": [
-        "Jurnal-hawar-daun.pdf"
+        "Widiantini dkk. 2022, Jurnal Agrikultura 33(2): In Vitro Sensitivity of Phytophthora infestans (Mont.) de Bary Isolated from Cikajang, Garut, to Several Fungicides"
       ]
     },
     {
@@ -95,7 +80,7 @@
       "predicate": "Ditangani dengan",
       "object": "5",
       "sources": [
-        "Jurnal-hawar-daun.pdf"
+        "Widiantini dkk. 2022, Jurnal Agrikultura 33(2): In Vitro Sensitivity of Phytophthora infestans (Mont.) de Bary Isolated from Cikajang, Garut, to Several Fungicides"
       ]
     }
   ]

@@ -20,25 +20,25 @@
     {"id": "17", "type": "Penanganan", "name": "Varietas Tahan",                "key": "varietas tahan"}
   ],
   "relations": [
-    {"id": "r1",  "subject": "1", "predicate": "Disebabkan oleh",  "object": "5",  "sources": ["Rancangan KG proyek (diagram)"]},
+    {"id": "r1",  "subject": "1", "predicate": "Disebabkan oleh",  "object": "5",  "sources": ["Isnawan & Mubarok 2014, Planta Tropika 2(2): Efektifitas Penginduksi Resistensi dan Biopestisida terhadap Penyakit Bercak Daun Cercospora dan Antraknosa pada Cabai"]},
     {"id": "r2",  "subject": "1", "predicate": "Disebabkan oleh",  "object": "6",  "sources": ["Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"]},
     {"id": "r3",  "subject": "1", "predicate": "Disebabkan oleh",  "object": "7",  "sources": ["Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"]},
     {"id": "r4",  "subject": "1", "predicate": "Disebabkan oleh",  "object": "8",  "sources": ["Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"]},
     {"id": "r5",  "subject": "1", "predicate": "Disebabkan oleh",  "object": "9",  "sources": ["Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"]},
     {"id": "r6",  "subject": "1", "predicate": "Disebabkan oleh",  "object": "10", "sources": ["Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"]},
-    {"id": "r8",  "subject": "3", "predicate": "Disebabkan oleh",  "object": "12", "sources": ["Rancangan KG proyek (diagram)"]},
+    {"id": "r8",  "subject": "3", "predicate": "Disebabkan oleh",  "object": "12", "sources": ["Syahrani & Miftakhurrohmat 2023, Procedia of Engineering and Life Science 4: Pengendalian Penyakit Karat pada Kangkung (Ipomoea Aquatica) dalam Sistem Hidroponik"]},
 
-    {"id": "r9",  "subject": "1", "predicate": "Ditangani dengan", "object": "13", "sources": ["Rancangan KG proyek (diagram)", "Ekstensi Univ. Idaho: Cercospora leaf spot"]},
-    {"id": "r10", "subject": "1", "predicate": "Ditangani dengan", "object": "15", "sources": ["Ekstensi Univ. Idaho: Cercospora leaf spot"]},
+    {"id": "r9",  "subject": "1", "predicate": "Ditangani dengan", "object": "13", "sources": ["Ekstensi Univ. Idaho: Cercospora leaf spot", "NDSU: Cercospora Leaf Spot in Sugarbeet"]},
+    {"id": "r10", "subject": "1", "predicate": "Ditangani dengan", "object": "15", "sources": ["Ekstensi Univ. Idaho: Cercospora leaf spot", "NDSU: Cercospora Leaf Spot in Sugarbeet"]},
     {"id": "r11", "subject": "1", "predicate": "Ditangani dengan", "object": "16", "sources": ["Ekstensi Univ. Idaho: Cercospora leaf spot", "NDSU: Cercospora Leaf Spot in Sugarbeet"]},
-    {"id": "r12", "subject": "1", "predicate": "Ditangani dengan", "object": "17", "sources": ["NDSU: Cercospora Leaf Spot in Sugarbeet"]},
+    {"id": "r12", "subject": "1", "predicate": "Ditangani dengan", "object": "17", "sources": ["Ekstensi Univ. Idaho: Cercospora leaf spot", "NDSU: Cercospora Leaf Spot in Sugarbeet"]},
 
 
-    {"id": "r15", "subject": "3", "predicate": "Ditangani dengan", "object": "14", "sources": ["Rancangan KG proyek (diagram)"]},
-    {"id": "r16", "subject": "3", "predicate": "Ditangani dengan", "object": "15", "sources": ["Rancangan KG proyek (diagram)"]},
+    {"id": "r15", "subject": "3", "predicate": "Ditangani dengan", "object": "14", "sources": ["Syahrani & Miftakhurrohmat 2023, Procedia of Engineering and Life Science 4: Pengendalian Penyakit Karat pada Kangkung (Ipomoea Aquatica) dalam Sistem Hidroponik"]},
+    {"id": "r16", "subject": "3", "predicate": "Ditangani dengan", "object": "15", "sources": ["Syahrani & Miftakhurrohmat 2023, Procedia of Engineering and Life Science 4: Pengendalian Penyakit Karat pada Kangkung (Ipomoea Aquatica) dalam Sistem Hidroponik"]},
 
-    {"id": "r17", "subject": "4", "predicate": "Ditangani dengan", "object": "15", "sources": ["Kurasi manual: tindakan pencegahan agar tanaman tetap sehat"]},
-    {"id": "r18", "subject": "4", "predicate": "Ditangani dengan", "object": "16", "sources": ["Kurasi manual: tindakan pencegahan agar tanaman tetap sehat"]},
-    {"id": "r19", "subject": "4", "predicate": "Ditangani dengan", "object": "17", "sources": ["Kurasi manual: tindakan pencegahan agar tanaman tetap sehat"]}
+    {"id": "r17", "subject": "4", "predicate": "Ditangani dengan", "object": "15", "sources": ["Kurasi manual: tindakan pencegahan agar tanaman tetap sehat", "Ekstensi Univ. Idaho: Cercospora leaf spot", "NDSU: Cercospora Leaf Spot in Sugarbeet"]},
+    {"id": "r18", "subject": "4", "predicate": "Ditangani dengan", "object": "16", "sources": ["Kurasi manual: tindakan pencegahan agar tanaman tetap sehat", "Ekstensi Univ. Idaho: Cercospora leaf spot", "NDSU: Cercospora Leaf Spot in Sugarbeet"]},
+    {"id": "r19", "subject": "4", "predicate": "Ditangani dengan", "object": "17", "sources": ["Kurasi manual: tindakan pencegahan agar tanaman tetap sehat", "Ekstensi Univ. Idaho: Cercospora leaf spot", "NDSU: Cercospora Leaf Spot in Sugarbeet"]}
   ]
 }

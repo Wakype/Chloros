@@ -158,12 +158,6 @@
     },
     {
       "id": "27",
-      "type": "Penanganan",
-      "name": "Oxathiapiprolin",
-      "key": "oxathiapiprolin"
-    },
-    {
-      "id": "28",
       "type": "Penyebab",
       "name": "Phytophthora infestans",
       "key": "phytophthora infestans"
@@ -176,8 +170,7 @@
       "predicate": "Disebabkan oleh",
       "object": "5",
       "sources": [
-        "Jurnal-Bercak-daun.pdf",
-        "Rancangan KG proyek (diagram)"
+        "Isnawan & Mubarok 2014, Planta Tropika 2(2): Efektifitas Penginduksi Resistensi dan Biopestisida terhadap Penyakit Bercak Daun Cercospora dan Antraknosa pada Cabai"
       ]
     },
     {
@@ -186,7 +179,6 @@
       "predicate": "Disebabkan oleh",
       "object": "6",
       "sources": [
-        "Jurnal-Bercak-daun-1.pdf",
         "Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"
       ]
     },
@@ -196,7 +188,6 @@
       "predicate": "Disebabkan oleh",
       "object": "7",
       "sources": [
-        "Jurnal-Bercak-daun-1.pdf",
         "Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"
       ]
     },
@@ -206,7 +197,6 @@
       "predicate": "Disebabkan oleh",
       "object": "8",
       "sources": [
-        "Jurnal-Bercak-daun-1.pdf",
         "Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"
       ]
     },
@@ -216,7 +206,6 @@
       "predicate": "Disebabkan oleh",
       "object": "9",
       "sources": [
-        "Jurnal-Bercak-daun-1.pdf",
         "Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"
       ]
     },
@@ -226,7 +215,6 @@
       "predicate": "Disebabkan oleh",
       "object": "10",
       "sources": [
-        "Jurnal-Bercak-daun-1.pdf",
         "Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"
       ]
     },
@@ -236,8 +224,7 @@
       "predicate": "Disebabkan oleh",
       "object": "11",
       "sources": [
-        "Jurnal-Karat-daun.pdf",
-        "Rancangan KG proyek (diagram)"
+        "Syahrani & Miftakhurrohmat 2023, Procedia of Engineering and Life Science 4: Pengendalian Penyakit Karat pada Kangkung (Ipomoea Aquatica) dalam Sistem Hidroponik"
       ]
     },
     {
@@ -247,7 +234,7 @@
       "object": "12",
       "sources": [
         "Ekstensi Univ. Idaho: Cercospora leaf spot",
-        "Rancangan KG proyek (diagram)"
+        "NDSU: Cercospora Leaf Spot in Sugarbeet"
       ]
     },
     {
@@ -256,7 +243,8 @@
       "predicate": "Ditangani dengan",
       "object": "14",
       "sources": [
-        "Ekstensi Univ. Idaho: Cercospora leaf spot"
+        "Ekstensi Univ. Idaho: Cercospora leaf spot",
+        "NDSU: Cercospora Leaf Spot in Sugarbeet"
       ]
     },
     {
@@ -275,6 +263,7 @@
       "predicate": "Ditangani dengan",
       "object": "16",
       "sources": [
+        "Ekstensi Univ. Idaho: Cercospora leaf spot",
         "NDSU: Cercospora Leaf Spot in Sugarbeet"
       ]
     },
@@ -284,7 +273,7 @@
       "predicate": "Ditangani dengan",
       "object": "13",
       "sources": [
-        "Rancangan KG proyek (diagram)"
+        "Syahrani & Miftakhurrohmat 2023, Procedia of Engineering and Life Science 4: Pengendalian Penyakit Karat pada Kangkung (Ipomoea Aquatica) dalam Sistem Hidroponik"
       ]
     },
     {
@@ -293,7 +282,7 @@
       "predicate": "Ditangani dengan",
       "object": "14",
       "sources": [
-        "Rancangan KG proyek (diagram)"
+        "Syahrani & Miftakhurrohmat 2023, Procedia of Engineering and Life Science 4: Pengendalian Penyakit Karat pada Kangkung (Ipomoea Aquatica) dalam Sistem Hidroponik"
       ]
     },
     {
@@ -302,7 +291,9 @@
       "predicate": "Ditangani dengan",
       "object": "14",
       "sources": [
-        "Kurasi manual: tindakan pencegahan agar tanaman tetap sehat"
+        "Ekstensi Univ. Idaho: Cercospora leaf spot",
+        "Kurasi manual: tindakan pencegahan agar tanaman tetap sehat",
+        "NDSU: Cercospora Leaf Spot in Sugarbeet"
       ]
     },
     {
@@ -311,7 +302,9 @@
       "predicate": "Ditangani dengan",
       "object": "15",
       "sources": [
-        "Kurasi manual: tindakan pencegahan agar tanaman tetap sehat"
+        "Ekstensi Univ. Idaho: Cercospora leaf spot",
+        "Kurasi manual: tindakan pencegahan agar tanaman tetap sehat",
+        "NDSU: Cercospora Leaf Spot in Sugarbeet"
       ]
     },
     {
@@ -320,7 +313,9 @@
       "predicate": "Ditangani dengan",
       "object": "16",
       "sources": [
-        "Kurasi manual: tindakan pencegahan agar tanaman tetap sehat"
+        "Ekstensi Univ. Idaho: Cercospora leaf spot",
+        "Kurasi manual: tindakan pencegahan agar tanaman tetap sehat",
+        "NDSU: Cercospora Leaf Spot in Sugarbeet"
       ]
     },
     {
@@ -329,7 +324,7 @@
       "predicate": "Disebabkan oleh",
       "object": "18",
       "sources": [
-        "Jurnal-Bercak-daun.pdf"
+        "Isnawan & Mubarok 2014, Planta Tropika 2(2): Efektifitas Penginduksi Resistensi dan Biopestisida terhadap Penyakit Bercak Daun Cercospora dan Antraknosa pada Cabai"
       ]
     },
     {
@@ -338,7 +333,7 @@
       "predicate": "Disebabkan oleh",
       "object": "18",
       "sources": [
-        "Jurnal-Bercak-daun.pdf"
+        "Isnawan & Mubarok 2014, Planta Tropika 2(2): Efektifitas Penginduksi Resistensi dan Biopestisida terhadap Penyakit Bercak Daun Cercospora dan Antraknosa pada Cabai"
       ]
     },
     {
@@ -347,7 +342,7 @@
       "predicate": "Disebabkan oleh",
       "object": "19",
       "sources": [
-        "Jurnal-Bercak-daun.pdf"
+        "Isnawan & Mubarok 2014, Planta Tropika 2(2): Efektifitas Penginduksi Resistensi dan Biopestisida terhadap Penyakit Bercak Daun Cercospora dan Antraknosa pada Cabai"
       ]
     },
     {
@@ -356,7 +351,7 @@
       "predicate": "Ditangani dengan",
       "object": "20",
       "sources": [
-        "Jurnal-Karat-daun.pdf"
+        "Syahrani & Miftakhurrohmat 2023, Procedia of Engineering and Life Science 4: Pengendalian Penyakit Karat pada Kangkung (Ipomoea Aquatica) dalam Sistem Hidroponik"
       ]
     },
     {
@@ -365,7 +360,7 @@
       "predicate": "Ditangani dengan",
       "object": "21",
       "sources": [
-        "Jurnal-Karat-daun.pdf"
+        "Syahrani & Miftakhurrohmat 2023, Procedia of Engineering and Life Science 4: Pengendalian Penyakit Karat pada Kangkung (Ipomoea Aquatica) dalam Sistem Hidroponik"
       ]
     },
     {
@@ -374,16 +369,16 @@
       "predicate": "Ditangani dengan",
       "object": "22",
       "sources": [
-        "Jurnal-Karat-daun.pdf"
+        "Syahrani & Miftakhurrohmat 2023, Procedia of Engineering and Life Science 4: Pengendalian Penyakit Karat pada Kangkung (Ipomoea Aquatica) dalam Sistem Hidroponik"
       ]
     },
     {
       "id": "r23",
       "subject": "2",
       "predicate": "Disebabkan oleh",
-      "object": "28",
+      "object": "27",
       "sources": [
-        "Jurnal-hawar-daun.pdf"
+        "Widiantini dkk. 2022, Jurnal Agrikultura 33(2): In Vitro Sensitivity of Phytophthora infestans (Mont.) de Bary Isolated from Cikajang, Garut, to Several Fungicides"
       ]
     },
     {
@@ -392,43 +387,34 @@
       "predicate": "Ditangani dengan",
       "object": "23",
       "sources": [
-        "Jurnal-hawar-daun.pdf"
+        "Widiantini dkk. 2022, Jurnal Agrikultura 33(2): In Vitro Sensitivity of Phytophthora infestans (Mont.) de Bary Isolated from Cikajang, Garut, to Several Fungicides"
       ]
     },
     {
       "id": "r25",
       "subject": "2",
       "predicate": "Ditangani dengan",
-      "object": "27",
+      "object": "24",
       "sources": [
-        "Jurnal-hawar-daun.pdf"
+        "Widiantini dkk. 2022, Jurnal Agrikultura 33(2): In Vitro Sensitivity of Phytophthora infestans (Mont.) de Bary Isolated from Cikajang, Garut, to Several Fungicides"
       ]
     },
     {
       "id": "r26",
       "subject": "2",
       "predicate": "Ditangani dengan",
-      "object": "24",
+      "object": "25",
       "sources": [
-        "Jurnal-hawar-daun.pdf"
+        "Widiantini dkk. 2022, Jurnal Agrikultura 33(2): In Vitro Sensitivity of Phytophthora infestans (Mont.) de Bary Isolated from Cikajang, Garut, to Several Fungicides"
       ]
     },
     {
       "id": "r27",
       "subject": "2",
       "predicate": "Ditangani dengan",
-      "object": "25",
-      "sources": [
-        "Jurnal-hawar-daun.pdf"
-      ]
-    },
-    {
-      "id": "r28",
-      "subject": "2",
-      "predicate": "Ditangani dengan",
       "object": "26",
       "sources": [
-        "Jurnal-hawar-daun.pdf"
+        "Widiantini dkk. 2022, Jurnal Agrikultura 33(2): In Vitro Sensitivity of Phytophthora infestans (Mont.) de Bary Isolated from Cikajang, Garut, to Several Fungicides"
       ]
     }
   ]

@@ -70,9 +70,19 @@ class FinalGraphTest(unittest.TestCase):
 
     def test_isi_jurnal_hawar_masuk_ke_hawar_daun(self):
         for r in self.graph["relations"]:
-            if "Jurnal-hawar-daun.pdf" in r["sources"]:
+            if any("Phytophthora infestans" in s for s in r["sources"]):
                 self.assertEqual(self.byId[r["subject"]]["key"], "hawar daun")
         self.assertIn("Phytophthora infestans", self.objek("hawar daun", "Disebabkan oleh"))
+
+    def test_fungisida_yang_kurang_mempan_tidak_disarankan(self):
+        # Widiantini dkk. (2022): sensitivitas P. infestans terhadap oxathiapiprolin menurun
+        self.assertNotIn("Oxathiapiprolin", self.objek("hawar daun", "Ditangani dengan"))
+
+    def test_tiap_relasi_kelas_cnn_punya_rujukan_literatur(self):
+        for r in self.graph["relations"]:
+            if self.byId[r["subject"]]["key"] in ("bercak daun", "hawar daun", "karat daun", "sehat"):
+                rujukan = [s for s in r["sources"] if not s.startswith(("Rancangan", "Kurasi")) and not s.endswith(".pdf")]
+                self.assertTrue(rujukan, r)
 
 
 if __name__ == "__main__":
