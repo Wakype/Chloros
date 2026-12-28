@@ -8,6 +8,7 @@ ALLOWED_TYPES = {"Penyakit", "Penyebab", "Penanganan"}
 ALLOWED_RELATIONS = {
     "Disebabkan oleh": ("Penyakit", "Penyebab"),
     "Ditangani dengan": ("Penyakit", "Penanganan"),
+    "Dicegah dengan": ("Penyakit", "Penanganan"),
 }
 
 # Daftar sinonim manual (kunci: nama ternormalisasi -> bentuk baku).

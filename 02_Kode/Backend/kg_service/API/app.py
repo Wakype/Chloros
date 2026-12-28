@@ -42,6 +42,7 @@ API untuk mengakses **Knowledge Graph Penyakit Daun** berbasis Neo4j.
 * **Relasi:**
   * `(:Penyakit)-[:DISEBABKAN_OLEH {sources}]->(:Penyebab)`
   * `(:Penyakit)-[:DITANGANI_DENGAN {sources}]->(:Penanganan)`
+  * `(:Penyakit)-[:DICEGAH_DENGAN {sources}]->(:Penanganan)`
 
 ### Normalisasi Input (`toKey`)
 Semua parameter `{nama}` dan query `q` dinormalisasi sebelum dicocokkan ke properti `key` di Neo4j:
@@ -115,6 +116,7 @@ class DetailPenyakitResponse(BaseModel):
                 "penyakit": "Bercak Daun",
                 "penyebab": [{"name": "Jamur Cercospora", "sumber": ["Sumber A"]}],
                 "penanganan": [{"name": "Fungisida", "sumber": ["Sumber B"]}],
+                "pencegahan": [{"name": "Rotasi Tanaman", "sumber": ["Sumber C"]}],
             }
         }
     )
@@ -122,6 +124,7 @@ class DetailPenyakitResponse(BaseModel):
     penyakit: str = Field(..., description="Nama penyakit di graph.")
     penyebab: list[RelasiItem] = Field(default_factory=list, description="Daftar penyebab.")
     penanganan: list[RelasiItem] = Field(default_factory=list, description="Daftar penanganan.")
+    pencegahan: list[RelasiItem] = Field(default_factory=list, description="Daftar tindakan pencegahan.")
 
 
 class SearchItem(BaseModel):
@@ -236,9 +239,9 @@ def listPenyakit():
 @app.get(
     "/api/penyakit/{nama}",
     tags=["Penyakit"],
-    summary="Detail penyakit (penyebab & penanganan)",
+    summary="Detail penyakit (penyebab, penanganan & pencegahan)",
     description=(
-        "Mengambil penyebab dan penanganan untuk satu penyakit. "
+        "Mengambil penyebab, penanganan, dan pencegahan untuk satu penyakit. "
         "Cocok dipanggil langsung dari hasil klasifikasi gambar, misalnya "
         "`/penyakit/bercak_daun`, `/penyakit/karat-daun`, atau `/penyakit/sehat`."
     ),
@@ -268,9 +271,12 @@ def detailPenyakit(
         OPTIONAL MATCH (p)-[c:DISEBABKAN_OLEH]->(s:Penyebab)
         WITH p, collect(DISTINCT {name: s.name, sumber: c.sources}) AS penyebab
         OPTIONAL MATCH (p)-[t:DITANGANI_DENGAN]->(n:Penanganan)
+        WITH p, penyebab, collect(DISTINCT {name: n.name, sumber: t.sources}) AS penanganan
+        OPTIONAL MATCH (p)-[d:DICEGAH_DENGAN]->(m:Penanganan)
         RETURN p.name AS penyakit,
                penyebab,
-               collect(DISTINCT {name: n.name, sumber: t.sources}) AS penanganan
+               penanganan,
+               collect(DISTINCT {name: m.name, sumber: d.sources}) AS pencegahan
         """,
         key=toKey(nama),
     )
@@ -281,6 +287,7 @@ def detailPenyakit(
         "penyakit": r["penyakit"],
         "penyebab": cleanList(r["penyebab"]),
         "penanganan": cleanList(r["penanganan"]),
+        "pencegahan": cleanList(r["pencegahan"]),
     }
 
 

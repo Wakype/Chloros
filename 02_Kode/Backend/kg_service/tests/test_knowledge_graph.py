@@ -7,7 +7,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
-from Helper.GraphHelper import GraphHelper  # noqa: E402
+from Helper.GraphHelper import ALLOWED_RELATIONS, GraphHelper  # noqa: E402
+from Services.Neo4jLoader import REL_MAP  # noqa: E402
 
 FINAL = os.path.join(ROOT, "JsonOutput", "KnowledgeGraphFinal.json")
 JOURNALS = os.path.join(ROOT, "JsonOutput", "journals", "*.json")
@@ -59,8 +60,19 @@ class FinalGraphTest(unittest.TestCase):
             with self.subTest(penyakit=penyakit):
                 self.assertTrue(self.objek(penyakit, "Disebabkan oleh"))
                 self.assertTrue(self.objek(penyakit, "Ditangani dengan"))
-        self.assertTrue(self.objek("sehat", "Ditangani dengan"))
+
+    def test_sehat_hanya_punya_pencegahan(self):
+        self.assertEqual(
+            self.objek("sehat", "Dicegah dengan"),
+            {"Rotasi Tanaman", "Sanitasi Lahan", "Varietas Tahan"},
+        )
+        self.assertFalse(self.objek("sehat", "Ditangani dengan"))
         self.assertFalse(self.objek("sehat", "Disebabkan oleh"))
+
+    def test_tiap_predikat_dikenal_validator_dan_loader(self):
+        predikat = {r["predicate"] for r in self.graph["relations"]}
+        self.assertLessEqual(predikat, set(ALLOWED_RELATIONS))
+        self.assertEqual(set(ALLOWED_RELATIONS), set(REL_MAP))
 
     def test_bahan_penanganan_dan_patogen_tidak_salah_tipe(self):
         nama = {t: {e["key"] for e in self.graph["entities"] if e["type"] == t}

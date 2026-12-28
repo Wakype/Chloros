@@ -8,6 +8,7 @@ LABELS = ["Penyakit", "Penyebab", "Penanganan"]
 REL_MAP = {
     "Disebabkan oleh": ("Penyakit", "Penyebab", "DISEBABKAN_OLEH"),
     "Ditangani dengan": ("Penyakit", "Penanganan", "DITANGANI_DENGAN"),
+    "Dicegah dengan": ("Penyakit", "Penanganan", "DICEGAH_DENGAN"),
 }
 
 
