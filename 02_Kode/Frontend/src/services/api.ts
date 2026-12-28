@@ -27,6 +27,8 @@ export interface PredictionLowConfidenceResponse {
   message: string;
   probabilities: PredictionProbabilities;
   knowledge_graph: null;
+  /** Set when the photo was rejected for blur; `confidence` is then not meaningful. */
+  reason?: 'blurry';
 }
 
 export type PredictionApiResponse =
@@ -111,16 +113,24 @@ function getFallbackErrorDetail(httpStatus: number): string {
       return 'Foto daun tidak valid atau format tidak didukung. Gunakan JPG, JPEG, atau PNG.';
     case 413:
       return 'Ukuran file foto melebihi batas maksimum 10 MB.';
+    case 500:
+      return 'Terjadi kesalahan pada server. Silakan coba lagi nanti.';
     case 502:
       return 'Gagal terhubung ke layanan klasifikasi atau Knowledge Graph.';
     case 504:
       return 'Layanan klasifikasi melewati batas waktu. Silakan coba lagi.';
     default:
-      return `Terjadi kesalahan pada server (HTTP ${httpStatus}).`;
+      return httpStatus > 500
+        ? 'Server sedang tidak aktif. Silakan coba lagi nanti.'
+        : `Permintaan tidak dapat diproses (HTTP ${httpStatus}).`;
   }
 }
 
 async function parseErrorDetail(response: Response): Promise<string> {
+  // 5xx bodies may come from the hosting proxy (e.g. Cloudflare) in English, so
+  // only client errors (4xx) show the server's own `detail`.
+  if (response.status >= 500) return getFallbackErrorDetail(response.status);
+
   try {
     const body = (await response.json()) as { detail?: unknown };
     if (typeof body?.detail === 'string' && body.detail.trim()) {
@@ -187,6 +197,7 @@ export function normalizePredictionResponse(
       message,
       probabilities: probs,
       knowledge_graph: null,
+      ...(raw.reason === 'blurry' ? { reason: 'blurry' as const } : {}),
     };
   }
 

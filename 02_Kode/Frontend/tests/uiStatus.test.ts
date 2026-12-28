@@ -92,6 +92,15 @@ describe('getHistoryDisplay', () => {
     assert.equal(low.plantName, null);
   });
 
+  it('hides the score for blurry photos', () => {
+    const d = getHistoryDisplay(
+      item({ status: 'low_confidence', predicted_label: null, candidate_label: 'sehat', confidence: 0.95, reason: 'blurry' })
+    );
+    assert.equal(d.title, 'Foto buram');
+    assert.equal(d.statusLabel, 'Perlu foto ulang');
+    assert.equal(d.confidencePct, null);
+  });
+
   it('falls back when labels are missing and clamps confidence', () => {
     const d = getHistoryDisplay(item({ status: 'low_confidence', predicted_label: null, candidate_label: null, confidence: 7 }));
     assert.equal(d.title, 'Tidak dikenali');

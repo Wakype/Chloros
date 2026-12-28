@@ -71,8 +71,8 @@ export interface HistoryDisplay {
   statusLabel: string;
   title: string;
   plantName: string | null;
-  /** 0..100, rounded */
-  confidencePct: number;
+  /** 0..100, rounded; null when the score is not meaningful (blurry photo) */
+  confidencePct: number | null;
 }
 
 /** Everything a history row needs to render, derived in one place. */
@@ -81,6 +81,16 @@ export function getHistoryDisplay(item: HistoryItem): HistoryDisplay {
   const confidencePct = Math.round(
     Math.max(0, Math.min(1, Number.isFinite(item.confidence) ? item.confidence : 0)) * 100
   );
+
+  if (item.status === 'low_confidence' && item.reason === 'blurry') {
+    return {
+      tone,
+      statusLabel: 'Perlu foto ulang',
+      title: 'Foto buram',
+      plantName: null,
+      confidencePct: null,
+    };
+  }
 
   if (tone === 'warning') {
     const candidate = formatPredictionLabel(item.candidate_label);

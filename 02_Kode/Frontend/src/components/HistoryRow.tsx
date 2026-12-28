@@ -32,7 +32,14 @@ export function HistoryRow({ item, onPress, onDelete }: Readonly<HistoryRowProps
         onPress={onPress}
         scaleTo={0.985}
         accessibilityRole="button"
-        accessibilityLabel={`${d.title}, ${d.statusLabel}, keyakinan ${d.confidencePct} persen, ${meta}`}
+        accessibilityLabel={[
+          d.title,
+          d.statusLabel,
+          d.confidencePct === null ? null : `keyakinan ${d.confidencePct} persen`,
+          meta,
+        ]
+          .filter(Boolean)
+          .join(', ')}
         style={styles.row}
       >
         {item.imageUri ? (
@@ -47,7 +54,11 @@ export function HistoryRow({ item, onPress, onDelete }: Readonly<HistoryRowProps
           <AppText variant="bodyStrong" numberOfLines={1} style={styles.title}>
             {d.title}
           </AppText>
-          <StatusLabel tone={d.tone} label={d.statusLabel} meta={`${d.confidencePct}% yakin`} />
+          <StatusLabel
+            tone={d.tone}
+            label={d.statusLabel}
+            meta={d.confidencePct === null ? undefined : `${d.confidencePct}% yakin`}
+          />
           <AppText variant="caption" numberOfLines={1}>
             {meta}
           </AppText>

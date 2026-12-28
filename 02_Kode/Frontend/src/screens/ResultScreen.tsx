@@ -252,7 +252,8 @@ function SummaryCard({
   statusLabel: string;
   plantName?: string | null;
   summary: string;
-  confidence: number;
+  /** Omitted when the score is not meaningful (blurry photo). */
+  confidence?: number;
   tone: StatusTone;
 }>) {
   return (
@@ -268,11 +269,13 @@ function SummaryCard({
               <StatusLabel tone={tone} label={statusLabel} meta={plantName ?? undefined} />
             </View>
           </View>
-          <ConfidenceMeter value={confidence} tone={tone} />
+          {confidence === undefined ? null : <ConfidenceMeter value={confidence} tone={tone} />}
         </View>
-        <View style={styles.summaryBar}>
-          <ProgressBar value={confidence} color={toneColors(tone).solid} height={4} />
-        </View>
+        {confidence === undefined ? null : (
+          <View style={styles.summaryBar}>
+            <ProgressBar value={confidence} color={toneColors(tone).solid} height={4} />
+          </View>
+        )}
         <AppText variant="body" style={styles.summaryText}>
           {summary}
         </AppText>
@@ -615,9 +618,10 @@ export function ResultScreen({
           {/* ----- STATE 2: LOW CONFIDENCE ----- */}
           {result.status === 'low_confidence' &&
             (() => {
+              const blurry = result.reason === 'blurry';
               const probabilities = sortProbabilities(result.probabilities);
               const sections: SectionSpec[] =
-                probabilities.length > 0
+                !blurry && probabilities.length > 0
                   ? [probabilitySection(probabilities, result.candidate_label, 'warning')]
                   : [];
 
@@ -625,11 +629,15 @@ export function ResultScreen({
                 <>
                   <SummaryCard
                     tone="warning"
-                    eyebrow="Dugaan terdekat"
-                    title={formatPredictionLabel(result.candidate_label)}
-                    statusLabel="Keyakinan rendah"
-                    summary="Skor belum melewati ambang keyakinan minimum, jadi detail penyakit dilewati."
-                    confidence={result.confidence}
+                    eyebrow={blurry ? 'Belum bisa dinilai' : 'Dugaan terdekat'}
+                    title={blurry ? 'Foto buram' : formatPredictionLabel(result.candidate_label)}
+                    statusLabel={blurry ? 'Perlu foto ulang' : 'Keyakinan rendah'}
+                    summary={
+                      blurry
+                        ? 'Foto kurang tajam, jadi kondisi daun belum dapat dinilai.'
+                        : 'Skor belum melewati ambang keyakinan minimum, jadi detail penyakit dilewati.'
+                    }
+                    confidence={blurry ? undefined : result.confidence}
                   />
 
                   <Animated.View entering={ENTER[1]} style={styles.stack}>

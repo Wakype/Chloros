@@ -142,6 +142,18 @@ describe('historyStore', () => {
     assert.equal(hydrated[1].predicted_label, 'Bercak Daun');
   });
 
+  it('keeps the blurry reason after a cache reset and when reopened', async () => {
+    setStorageAdapter(createMemoryStorage());
+    await addScanHistoryItem('', { ...sampleLowConfidence, reason: 'blurry' });
+    resetHistoryCacheForTesting();
+
+    const [saved] = getScanHistory();
+    assert.equal(saved.reason, 'blurry');
+    const reopened = historyItemToAnalysisResult(saved);
+    assert.ok(reopened.status === 'low_confidence');
+    assert.equal(reopened.reason, 'blurry');
+  });
+
   it('recovers safely to [] when localStorage contains corrupted JSON', () => {
     const storage = createMemoryStorage({
       [HISTORY_STORAGE_KEY]: 'not-json{{{',

@@ -27,6 +27,8 @@ export interface HistoryItem {
   probabilities: PredictionProbabilities;
   knowledge_graph: KnowledgeGraphData | null;
   imageUri: string;
+  /** Only present on low_confidence items rejected for blur. */
+  reason?: 'blurry';
 }
 
 export interface ImageStorageAdapter {
@@ -142,6 +144,7 @@ export async function addScanHistoryItem(
           probabilities: { ...result.probabilities },
           knowledge_graph: null,
           imageUri: storedImageUri,
+          ...(result.reason ? { reason: result.reason } : {}),
         };
 
   const current = loadHistory();
@@ -233,6 +236,7 @@ export function historyItemToAnalysisResult(
       'Citra kurang jelas atau tidak dikenali. Silakan foto ulang.',
     probabilities: { ...item.probabilities },
     knowledge_graph: null,
+    ...(item.reason === 'blurry' ? { reason: item.reason } : {}),
   };
 }
 

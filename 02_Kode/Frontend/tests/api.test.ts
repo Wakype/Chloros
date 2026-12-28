@@ -204,8 +204,7 @@ describe('analyzeLeafImage', () => {
   for (const [status, detail] of [
     [400, 'leaf_img wajib diisi!'],
     [413, 'Ukuran file melebihi batas 10 MB.'],
-    [502, 'Gagal terhubung ke layanan klasifikasi.'],
-    [504, 'Layanan klasifikasi melewati batas waktu.'],
+    [429, 'Terlalu banyak permintaan scan. Coba lagi sebentar lagi.'],
   ] as const) {
     it(`throws ChlorosApiError with detail on HTTP ${status}`, async () => {
       await assert.rejects(
@@ -222,6 +221,39 @@ describe('analyzeLeafImage', () => {
           if (!(err instanceof ChlorosApiError)) return false;
           assert.equal(err.httpStatus, status);
           assert.equal(err.detail, detail);
+          return true;
+        }
+      );
+    });
+  }
+
+  for (const [status, expected] of [
+    [500, /kesalahan pada server/i],
+    [502, /gagal terhubung ke layanan/i],
+    [503, /server sedang tidak aktif/i],
+    [504, /batas waktu/i],
+    [521, /server sedang tidak aktif/i],
+    [530, /server sedang tidak aktif/i],
+  ] as const) {
+    it(`never shows the raw server text on HTTP ${status}`, async () => {
+      await assert.rejects(
+        () =>
+          analyzeLeafImage('file:///tmp/leaf.jpg', {
+            baseUrl: 'https://chloros.example.test',
+            fetchImpl: async () =>
+              new Response(
+                JSON.stringify({
+                  detail:
+                    'The host is configured as a Cloudflare Tunnel, but Cloudflare is currently unable to reach it.',
+                }),
+                { status, headers: { 'Content-Type': 'application/json' } }
+              ),
+          }),
+        (err: unknown) => {
+          if (!(err instanceof ChlorosApiError)) return false;
+          assert.equal(err.httpStatus, status);
+          assert.match(err.detail, expected);
+          assert.doesNotMatch(err.detail, /cloudflare/i);
           return true;
         }
       );
@@ -307,6 +339,25 @@ describe('normalizePredictionResponse', () => {
       assert.fail(`Expected low_confidence, got ${normalized.status}`);
     }
     assert.equal(normalized.candidate_label, 'bercak_daun');
+  });
+
+  it('keeps the blurry reason and ignores unknown reasons', () => {
+    const base = {
+      status: 'low_confidence',
+      predicted_label: null,
+      candidate_label: 'sehat',
+      confidence: 0.95,
+      message: 'Foto terlalu buram.',
+      probabilities: { sehat: 0.95 },
+      knowledge_graph: null,
+    };
+    const blurry = normalizePredictionResponse({ ...base, reason: 'blurry' });
+    assert.ok(blurry?.status === 'low_confidence');
+    assert.equal(blurry.reason, 'blurry');
+
+    const other = normalizePredictionResponse({ ...base, reason: 'apa saja' });
+    assert.ok(other?.status === 'low_confidence');
+    assert.equal(other.reason, undefined);
   });
 
   it('unwraps the live `{ status: 200, data: {...} }` success envelope', () => {
