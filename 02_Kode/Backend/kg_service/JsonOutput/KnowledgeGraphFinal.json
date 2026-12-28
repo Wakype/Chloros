@@ -1,0 +1,598 @@
+{
+  "entities": [
+    {
+      "id": "1",
+      "type": "Penyakit",
+      "name": "Bercak Daun",
+      "key": "bercak daun"
+    },
+    {
+      "id": "2",
+      "type": "Penyakit",
+      "name": "Hawar Daun",
+      "key": "hawar daun"
+    },
+    {
+      "id": "3",
+      "type": "Penyakit",
+      "name": "Karat Daun",
+      "key": "karat daun"
+    },
+    {
+      "id": "4",
+      "type": "Penyakit",
+      "name": "Sehat",
+      "key": "sehat"
+    },
+    {
+      "id": "5",
+      "type": "Penyebab",
+      "name": "Cercospora",
+      "key": "cercospora"
+    },
+    {
+      "id": "6",
+      "type": "Penyebab",
+      "name": "Curvularia",
+      "key": "curvularia"
+    },
+    {
+      "id": "7",
+      "type": "Penyebab",
+      "name": "Alternaria brassicae",
+      "key": "alternaria brassicae"
+    },
+    {
+      "id": "8",
+      "type": "Penyebab",
+      "name": "Alternaria brassicola",
+      "key": "alternaria brassicola"
+    },
+    {
+      "id": "9",
+      "type": "Penyebab",
+      "name": "Pseudocercosporella capsellae",
+      "key": "pseudocercosporella capsellae"
+    },
+    {
+      "id": "10",
+      "type": "Penyebab",
+      "name": "Mycosphaerella brassicicola",
+      "key": "mycosphaerella brassicicola"
+    },
+    {
+      "id": "11",
+      "type": "Penyebab",
+      "name": "Xanthomonas",
+      "key": "xanthomonas"
+    },
+    {
+      "id": "12",
+      "type": "Penyebab",
+      "name": "Puccinia",
+      "key": "puccinia"
+    },
+    {
+      "id": "13",
+      "type": "Penanganan",
+      "name": "Fungisida",
+      "key": "fungisida"
+    },
+    {
+      "id": "14",
+      "type": "Penanganan",
+      "name": "Pemangkasan",
+      "key": "pemangkasan"
+    },
+    {
+      "id": "15",
+      "type": "Penanganan",
+      "name": "Sanitasi Lahan",
+      "key": "sanitasi lahan"
+    },
+    {
+      "id": "16",
+      "type": "Penanganan",
+      "name": "Rotasi Tanaman",
+      "key": "rotasi tanaman"
+    },
+    {
+      "id": "17",
+      "type": "Penanganan",
+      "name": "Varietas Tahan",
+      "key": "varietas tahan"
+    },
+    {
+      "id": "18",
+      "type": "Penyebab",
+      "name": "A. brassicola",
+      "key": "a. brassicola"
+    },
+    {
+      "id": "19",
+      "type": "Penyebab",
+      "name": "Myscosphaerella brassicicola",
+      "key": "myscosphaerella brassicicola"
+    },
+    {
+      "id": "20",
+      "type": "Penyakit",
+      "name": "Antraknosa",
+      "key": "antraknosa"
+    },
+    {
+      "id": "21",
+      "type": "Penyebab",
+      "name": "Cercospora capsici",
+      "key": "cercospora capsici"
+    },
+    {
+      "id": "22",
+      "type": "Penyebab",
+      "name": "Colletotrichum capsici",
+      "key": "colletotrichum capsici"
+    },
+    {
+      "id": "23",
+      "type": "Penyakit",
+      "name": "Karat",
+      "key": "karat"
+    },
+    {
+      "id": "24",
+      "type": "Penyebab",
+      "name": "Neem oil",
+      "key": "neem oil"
+    },
+    {
+      "id": "25",
+      "type": "Penyebab",
+      "name": "Sabun kalium",
+      "key": "sabun kalium"
+    },
+    {
+      "id": "26",
+      "type": "Penyebab",
+      "name": "Fungisida",
+      "key": "fungisida"
+    },
+    {
+      "id": "27",
+      "type": "Penanganan",
+      "name": "Neem Oil",
+      "key": "neem oil"
+    },
+    {
+      "id": "28",
+      "type": "Penanganan",
+      "name": "Sabun Kalium",
+      "key": "sabun kalium"
+    },
+    {
+      "id": "29",
+      "type": "Penanganan",
+      "name": "Fungisida Tembaga",
+      "key": "fungisida tembaga"
+    },
+    {
+      "id": "30",
+      "type": "Penyakit",
+      "name": "Phytophthora infestans",
+      "key": "phytophthora infestans"
+    },
+    {
+      "id": "31",
+      "type": "Penanganan",
+      "name": "Metalaxyl",
+      "key": "metalaxyl"
+    },
+    {
+      "id": "32",
+      "type": "Penanganan",
+      "name": "Mancozeb",
+      "key": "mancozeb"
+    },
+    {
+      "id": "33",
+      "type": "Penanganan",
+      "name": "Dimetomorph",
+      "key": "dimetomorph"
+    },
+    {
+      "id": "34",
+      "type": "Penanganan",
+      "name": "Chlorothalonil",
+      "key": "chlorothalonil"
+    },
+    {
+      "id": "35",
+      "type": "Penanganan",
+      "name": "Oxathiapiprolin",
+      "key": "oxathiapiprolin"
+    },
+    {
+      "id": "36",
+      "type": "Penyebab",
+      "name": "P. infestans",
+      "key": "p. infestans"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "5",
+      "sources": [
+        "Jurnal-Bercak-daun.pdf",
+        "Rancangan KG proyek (diagram)"
+      ]
+    },
+    {
+      "id": "r2",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "6",
+      "sources": [
+        "Jurnal-Bercak-daun-1.pdf",
+        "Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"
+      ]
+    },
+    {
+      "id": "r3",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "7",
+      "sources": [
+        "Jurnal-Bercak-daun-1.pdf",
+        "Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"
+      ]
+    },
+    {
+      "id": "r4",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "8",
+      "sources": [
+        "Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"
+      ]
+    },
+    {
+      "id": "r5",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "9",
+      "sources": [
+        "Jurnal-Bercak-daun-1.pdf",
+        "Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"
+      ]
+    },
+    {
+      "id": "r6",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "10",
+      "sources": [
+        "Suganda & Wulandari 2018, Jurnal Agrikultura 29(3): Curvularia sp. Jamur Patogen Baru Penyebab Penyakit Bercak Daun pada Tanaman Sawi"
+      ]
+    },
+    {
+      "id": "r7",
+      "subject": "2",
+      "predicate": "Disebabkan oleh",
+      "object": "11",
+      "sources": [
+        "Rancangan KG proyek (diagram)"
+      ]
+    },
+    {
+      "id": "r8",
+      "subject": "3",
+      "predicate": "Disebabkan oleh",
+      "object": "12",
+      "sources": [
+        "Jurnal-Karat-daun.pdf",
+        "Rancangan KG proyek (diagram)"
+      ]
+    },
+    {
+      "id": "r9",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "13",
+      "sources": [
+        "Ekstensi Univ. Idaho: Cercospora leaf spot",
+        "Rancangan KG proyek (diagram)"
+      ]
+    },
+    {
+      "id": "r10",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "15",
+      "sources": [
+        "Ekstensi Univ. Idaho: Cercospora leaf spot"
+      ]
+    },
+    {
+      "id": "r11",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "16",
+      "sources": [
+        "Ekstensi Univ. Idaho: Cercospora leaf spot",
+        "NDSU: Cercospora Leaf Spot in Sugarbeet"
+      ]
+    },
+    {
+      "id": "r12",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "17",
+      "sources": [
+        "NDSU: Cercospora Leaf Spot in Sugarbeet"
+      ]
+    },
+    {
+      "id": "r13",
+      "subject": "2",
+      "predicate": "Ditangani dengan",
+      "object": "13",
+      "sources": [
+        "Rancangan KG proyek (diagram)"
+      ]
+    },
+    {
+      "id": "r14",
+      "subject": "2",
+      "predicate": "Ditangani dengan",
+      "object": "14",
+      "sources": [
+        "Rancangan KG proyek (diagram)"
+      ]
+    },
+    {
+      "id": "r15",
+      "subject": "3",
+      "predicate": "Ditangani dengan",
+      "object": "14",
+      "sources": [
+        "Rancangan KG proyek (diagram)"
+      ]
+    },
+    {
+      "id": "r16",
+      "subject": "3",
+      "predicate": "Ditangani dengan",
+      "object": "15",
+      "sources": [
+        "Rancangan KG proyek (diagram)"
+      ]
+    },
+    {
+      "id": "r17",
+      "subject": "4",
+      "predicate": "Ditangani dengan",
+      "object": "15",
+      "sources": [
+        "Kurasi manual: tindakan pencegahan agar tanaman tetap sehat"
+      ]
+    },
+    {
+      "id": "r18",
+      "subject": "4",
+      "predicate": "Ditangani dengan",
+      "object": "16",
+      "sources": [
+        "Kurasi manual: tindakan pencegahan agar tanaman tetap sehat"
+      ]
+    },
+    {
+      "id": "r19",
+      "subject": "4",
+      "predicate": "Ditangani dengan",
+      "object": "17",
+      "sources": [
+        "Kurasi manual: tindakan pencegahan agar tanaman tetap sehat"
+      ]
+    },
+    {
+      "id": "r20",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "18",
+      "sources": [
+        "Jurnal-Bercak-daun-1.pdf"
+      ]
+    },
+    {
+      "id": "r21",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "19",
+      "sources": [
+        "Jurnal-Bercak-daun-1.pdf"
+      ]
+    },
+    {
+      "id": "r22",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "21",
+      "sources": [
+        "Jurnal-Bercak-daun.pdf"
+      ]
+    },
+    {
+      "id": "r23",
+      "subject": "20",
+      "predicate": "Disebabkan oleh",
+      "object": "21",
+      "sources": [
+        "Jurnal-Bercak-daun.pdf"
+      ]
+    },
+    {
+      "id": "r24",
+      "subject": "20",
+      "predicate": "Disebabkan oleh",
+      "object": "22",
+      "sources": [
+        "Jurnal-Bercak-daun.pdf"
+      ]
+    },
+    {
+      "id": "r25",
+      "subject": "23",
+      "predicate": "Disebabkan oleh",
+      "object": "12",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r26",
+      "subject": "23",
+      "predicate": "Disebabkan oleh",
+      "object": "24",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r27",
+      "subject": "23",
+      "predicate": "Disebabkan oleh",
+      "object": "25",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r28",
+      "subject": "23",
+      "predicate": "Disebabkan oleh",
+      "object": "26",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r29",
+      "subject": "3",
+      "predicate": "Ditangani dengan",
+      "object": "27",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r30",
+      "subject": "3",
+      "predicate": "Ditangani dengan",
+      "object": "28",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r31",
+      "subject": "3",
+      "predicate": "Ditangani dengan",
+      "object": "29",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r32",
+      "subject": "23",
+      "predicate": "Ditangani dengan",
+      "object": "27",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r33",
+      "subject": "23",
+      "predicate": "Ditangani dengan",
+      "object": "28",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r34",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "36",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r35",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "31",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r36",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "35",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r37",
+      "subject": "30",
+      "predicate": "Ditangani dengan",
+      "object": "31",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r38",
+      "subject": "30",
+      "predicate": "Ditangani dengan",
+      "object": "32",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r39",
+      "subject": "30",
+      "predicate": "Ditangani dengan",
+      "object": "33",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r40",
+      "subject": "30",
+      "predicate": "Ditangani dengan",
+      "object": "34",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    },
+    {
+      "id": "r41",
+      "subject": "30",
+      "predicate": "Ditangani dengan",
+      "object": "35",
+      "sources": [
+        "Jurnal-hawar-daun.pdf"
+      ]
+    }
+  ]
+}

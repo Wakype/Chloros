@@ -1,0 +1,150 @@
+{
+  "entities": [
+    {
+      "id": "1",
+      "type": "Penyakit",
+      "name": "Karat",
+      "key": "karat"
+    },
+    {
+      "id": "2",
+      "type": "Penyebab",
+      "name": "Puccinia",
+      "key": "puccinia"
+    },
+    {
+      "id": "3",
+      "type": "Penyebab",
+      "name": "Neem oil",
+      "key": "neem oil"
+    },
+    {
+      "id": "4",
+      "type": "Penyebab",
+      "name": "Sabun kalium",
+      "key": "sabun kalium"
+    },
+    {
+      "id": "5",
+      "type": "Penyebab",
+      "name": "Fungisida",
+      "key": "fungisida"
+    },
+    {
+      "id": "9",
+      "type": "Penyakit",
+      "name": "Karat Daun",
+      "key": "karat daun"
+    },
+    {
+      "id": "10",
+      "type": "Penanganan",
+      "name": "Neem Oil",
+      "key": "neem oil"
+    },
+    {
+      "id": "11",
+      "type": "Penanganan",
+      "name": "Sabun Kalium",
+      "key": "sabun kalium"
+    },
+    {
+      "id": "12",
+      "type": "Penanganan",
+      "name": "Fungisida Tembaga",
+      "key": "fungisida tembaga"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "2",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r2",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "3",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r3",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "4",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r4",
+      "subject": "1",
+      "predicate": "Disebabkan oleh",
+      "object": "5",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r5",
+      "subject": "9",
+      "predicate": "Disebabkan oleh",
+      "object": "2",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r6",
+      "subject": "9",
+      "predicate": "Ditangani dengan",
+      "object": "10",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r7",
+      "subject": "9",
+      "predicate": "Ditangani dengan",
+      "object": "11",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r8",
+      "subject": "9",
+      "predicate": "Ditangani dengan",
+      "object": "12",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r9",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "10",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    },
+    {
+      "id": "r10",
+      "subject": "1",
+      "predicate": "Ditangani dengan",
+      "object": "11",
+      "sources": [
+        "Jurnal-Karat-daun.pdf"
+      ]
+    }
+  ]
+}
