@@ -13,24 +13,6 @@
       "key": "puccinia"
     },
     {
-      "id": "3",
-      "type": "Penyebab",
-      "name": "Neem oil",
-      "key": "neem oil"
-    },
-    {
-      "id": "4",
-      "type": "Penyebab",
-      "name": "Sabun kalium",
-      "key": "sabun kalium"
-    },
-    {
-      "id": "5",
-      "type": "Penyebab",
-      "name": "Fungisida",
-      "key": "fungisida"
-    },
-    {
       "id": "9",
       "type": "Penyakit",
       "name": "Karat Daun",
@@ -67,33 +49,6 @@
     },
     {
       "id": "r2",
-      "subject": "1",
-      "predicate": "Disebabkan oleh",
-      "object": "3",
-      "sources": [
-        "Jurnal-Karat-daun.pdf"
-      ]
-    },
-    {
-      "id": "r3",
-      "subject": "1",
-      "predicate": "Disebabkan oleh",
-      "object": "4",
-      "sources": [
-        "Jurnal-Karat-daun.pdf"
-      ]
-    },
-    {
-      "id": "r4",
-      "subject": "1",
-      "predicate": "Disebabkan oleh",
-      "object": "5",
-      "sources": [
-        "Jurnal-Karat-daun.pdf"
-      ]
-    },
-    {
-      "id": "r5",
       "subject": "9",
       "predicate": "Disebabkan oleh",
       "object": "2",
@@ -102,7 +57,7 @@
       ]
     },
     {
-      "id": "r6",
+      "id": "r3",
       "subject": "9",
       "predicate": "Ditangani dengan",
       "object": "10",
@@ -111,7 +66,7 @@
       ]
     },
     {
-      "id": "r7",
+      "id": "r4",
       "subject": "9",
       "predicate": "Ditangani dengan",
       "object": "11",
@@ -120,7 +75,7 @@
       ]
     },
     {
-      "id": "r8",
+      "id": "r5",
       "subject": "9",
       "predicate": "Ditangani dengan",
       "object": "12",
@@ -129,7 +84,7 @@
       ]
     },
     {
-      "id": "r9",
+      "id": "r6",
       "subject": "1",
       "predicate": "Ditangani dengan",
       "object": "10",
@@ -138,7 +93,7 @@
       ]
     },
     {
-      "id": "r10",
+      "id": "r7",
       "subject": "1",
       "predicate": "Ditangani dengan",
       "object": "11",
