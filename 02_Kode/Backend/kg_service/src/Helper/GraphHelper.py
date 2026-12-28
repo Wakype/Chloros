@@ -11,8 +11,23 @@ ALLOWED_RELATIONS = {
 }
 
 # Daftar sinonim manual (kunci: nama ternormalisasi -> bentuk baku).
-# Biarkan kosong dulu, isi setelah melihat hasil merge yang nyata.
-SYNONYMS: dict[str, str] = {"bercak": "bercak daun"}
+SYNONYMS: dict[str, str] = {
+    "bercak": "bercak daun",
+    "karat": "karat daun",
+    "a. brassicola": "alternaria brassicicola",
+    "alternaria brassicola": "alternaria brassicicola",
+    "myscosphaerella brassicicola": "mycosphaerella brassicicola",
+    "p. infestans": "phytophthora infestans",
+}
+
+# Nama tampil untuk bentuk baku di atas, supaya singkatan/salah ketik tidak ikut tampil.
+CANONICAL_NAMES: dict[str, str] = {
+    "bercak daun": "Bercak Daun",
+    "karat daun": "Karat Daun",
+    "alternaria brassicicola": "Alternaria brassicicola",
+    "mycosphaerella brassicicola": "Mycosphaerella brassicicola",
+    "phytophthora infestans": "Phytophthora infestans",
+}
 
 MAX_NAME_LEN = 80
 
@@ -117,7 +132,7 @@ class GraphHelper:
                     entities.append({
                         "id": gid,
                         "type": e["type"],
-                        "name": e["name"].strip(),
+                        "name": CANONICAL_NAMES.get(key[1], e["name"].strip()),
                         "key": key[1],
                     })
                 localToGlobal[e["id"]] = entityIds[key]

@@ -3,8 +3,8 @@
     {
       "id": "1",
       "type": "Penyakit",
-      "name": "Phytophthora infestans",
-      "key": "phytophthora infestans"
+      "name": "Hawar Daun",
+      "key": "hawar daun"
     },
     {
       "id": "2",
@@ -41,18 +41,12 @@
       "type": "Penyebab",
       "name": "P. infestans",
       "key": "p. infestans"
-    },
-    {
-      "id": "11",
-      "type": "Penyakit",
-      "name": "Bercak Daun",
-      "key": "bercak daun"
     }
   ],
   "relations": [
     {
       "id": "r1",
-      "subject": "11",
+      "subject": "1",
       "predicate": "Disebabkan oleh",
       "object": "10",
       "sources": [
@@ -61,7 +55,7 @@
     },
     {
       "id": "r2",
-      "subject": "11",
+      "subject": "1",
       "predicate": "Ditangani dengan",
       "object": "2",
       "sources": [
@@ -70,7 +64,7 @@
     },
     {
       "id": "r3",
-      "subject": "11",
+      "subject": "1",
       "predicate": "Ditangani dengan",
       "object": "6",
       "sources": [
@@ -81,7 +75,7 @@
       "id": "r4",
       "subject": "1",
       "predicate": "Ditangani dengan",
-      "object": "2",
+      "object": "3",
       "sources": [
         "Jurnal-hawar-daun.pdf"
       ]
@@ -90,7 +84,7 @@
       "id": "r5",
       "subject": "1",
       "predicate": "Ditangani dengan",
-      "object": "3",
+      "object": "4",
       "sources": [
         "Jurnal-hawar-daun.pdf"
       ]
@@ -99,25 +93,7 @@
       "id": "r6",
       "subject": "1",
       "predicate": "Ditangani dengan",
-      "object": "4",
-      "sources": [
-        "Jurnal-hawar-daun.pdf"
-      ]
-    },
-    {
-      "id": "r7",
-      "subject": "1",
-      "predicate": "Ditangani dengan",
       "object": "5",
-      "sources": [
-        "Jurnal-hawar-daun.pdf"
-      ]
-    },
-    {
-      "id": "r8",
-      "subject": "1",
-      "predicate": "Ditangani dengan",
-      "object": "6",
       "sources": [
         "Jurnal-hawar-daun.pdf"
       ]
