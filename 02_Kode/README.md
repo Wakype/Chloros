@@ -5,8 +5,8 @@ Kode sumber Chloros, dibagi per komponen:
 | Folder | Isi | Status |
 | --- | --- | --- |
 | [`Frontend/`](Frontend/) | Aplikasi mobile Chloros (Expo SDK 58, React Native 0.88, TypeScript). | Tersedia |
-| [`Backend/`](Backend/) | Layanan API klasifikasi dan Knowledge Graph. | Belum ditambahkan |
-| [`LLM/`](LLM/) | Komponen model bahasa. | Belum ditambahkan |
+| [`Backend/`](Backend/) | Layanan API klasifikasi dan Knowledge Graph. | Tersedia |
+| [`Backend/kg_service/src/`](Backend/kg_service/src/) | Skrip ekstraksi pengetahuan dari jurnal dengan LLM. | Tersedia |
 
 Aplikasi mobile terhubung ke API Chloros lewat `EXPO_PUBLIC_API_URL` (bawaan: server Chloros publik). Detail endpoint ada di [`Frontend/README.md`](Frontend/README.md#konfigurasi-api).
 
@@ -63,4 +63,4 @@ Prasyarat alat: Node.js versi LTS dan pnpm 11 (tercantum di `packageManager` pad
 
 ### Backend dan LLM
 
-Akan dicantumkan saat kode masing-masing ditambahkan ke folder ini.
+Dependensi dan cara menjalankan tiap layanan ada di [`Backend/README.md`](Backend/README.md).
